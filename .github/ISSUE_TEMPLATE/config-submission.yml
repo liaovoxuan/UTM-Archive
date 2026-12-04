@@ -1,0 +1,128 @@
+{
+  "name": "上传 UTM 配置",
+  "description": "投稿纯配置 ZIP，由维护者查看、验证后决定是否上架。",
+  "title": "[配置投稿] ",
+  "labels": [
+    "submission",
+    "needs-validation"
+  ],
+  "assignees": [
+    "liaovoxuan"
+  ],
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "## 投稿说明\n上传内容与讨论将公开。仅接收纯配置 ZIP（不超过 25 MB），不要上传 ISO、DMG、IPSW、任何虚拟磁盘、ROM 或个人数据。正式下载中的空白目标盘由维护者重新生成；投稿不会自动上架。"
+      }
+    },
+    {
+      "type": "input",
+      "id": "config-name",
+      "attributes": {
+        "label": "配置名称与系统版本",
+        "placeholder": "例如：FreeBSD 15.1 / Windows 98 SE"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "dropdown",
+      "id": "architecture",
+      "attributes": {
+        "label": "客户机架构",
+        "options": [
+          "ARM64 / aarch64",
+          "x86_64 / amd64",
+          "x86 / i386",
+          "PowerPC / ppc",
+          "m68k",
+          "其他（请在说明中注明）"
+        ]
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "dropdown",
+      "id": "backend",
+      "attributes": {
+        "label": "UTM 后端",
+        "options": [
+          "QEMU",
+          "Apple Virtualization"
+        ]
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "input",
+      "id": "disk-layout",
+      "attributes": {
+        "label": "空白目标盘布局",
+        "description": "写出配置引用的目标盘文件名、容量和接口；ZIP 中不要附带磁盘文件。",
+        "placeholder": "例如：disk-0.qcow2 / 64 GiB / VirtIO"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "upload",
+      "id": "configuration-archive",
+      "attributes": {
+        "label": "上传纯配置 ZIP",
+        "description": "ZIP 内只放 config.plist、说明、许可证与可选 PNG/ICNS 图标，不放任何系统或磁盘文件。"
+      },
+      "validations": {
+        "required": true,
+        "accept": ".zip"
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "environment",
+      "attributes": {
+        "label": "测试环境与结果",
+        "description": "注明 UTM 版本、宿主系统与芯片、安装介质版本。未测试也可以投稿，请如实标注。",
+        "placeholder": "UTM：\n宿主系统与芯片：\n安装介质版本（仅名称，不上传）：\n能否进入安装器：\n键盘输入、鼠标移动及点击：\n已知问题："
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "source-license",
+      "attributes": {
+        "label": "作者、来源与许可",
+        "description": "原创请注明作者与配置许可；修改他人配置请给出上游链接、许可与修改内容。",
+        "placeholder": "作者：\n来源链接：\n许可：\n修改内容："
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "checkboxes",
+      "id": "package-content",
+      "attributes": {
+        "label": "确认包内容",
+        "options": [
+          {
+            "label": "ZIP 仅包含配置、说明、许可与可选图标，不包含安装镜像、虚拟磁盘、ROM 或个人数据。",
+            "required": true
+          },
+          {
+            "label": "我已如实填写来源、许可与测试结果；同意投稿先进入待验证队列。",
+            "required": true
+          }
+        ]
+      }
+    }
+  ]
+}

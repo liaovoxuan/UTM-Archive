@@ -10,7 +10,7 @@ def sha(data):return hashlib.sha256(data).hexdigest()
 
 def main():
     catalog=json.loads((ROOT/'catalog.json').read_text())
-    entries=catalog['items'];seen=set();identities=set();checked=0
+    entries=catalog['items']+catalog.get('legacyDownloads',[]);seen=set();identities=set();checked=0
     for m in entries:
         assert m['id'] not in seen;seen.add(m['id'])
         if m['status']=='blocked':
@@ -25,7 +25,7 @@ def main():
             assert all(n.startswith(prefix) and '..' not in Path(n).parts for n in names)
             relative=[n[len(prefix):] for n in names]
             expected={'config.plist','README.md','CONTENT-MANIFEST.json',m['diskFile']}
-            recipe=ROOT/'templates'/(m['id']+'.utm')
+            recipe=ROOT/m['recipePath'] if m.get('recipePath') else ROOT/'templates'/(m['id']+'.utm')
             expected|={p.name for p in recipe.iterdir() if p.name not in ['recipe.json','config.plist']}
             if m['license']=='MIT':expected.add('LICENSE')
             assert set(relative)==expected, (m['id'],set(relative)^expected)

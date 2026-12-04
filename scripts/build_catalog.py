@@ -93,10 +93,12 @@ ARM64 QEMU/HVF 模板面向 Apple Silicon Mac；跨架构模板使用模拟，�
         'source':'UTM Archive · 诊断中','sourceUrl':'https://github.com/liaovoxuan/UTM-Archive/issues',
         'memoryMiB':4096,'cores':4,'diskBytes':64*1024**3,'updated':'2026-12-05'})
     entries.sort(key=lambda m:(m['status']!='verified',m['family'],m['name'],m['architecture']))
-    payload={'updated':'2026-12-05','utmVersion':'5.0.9','items':entries}
+    legacy_path=ROOT/'archive/legacy-downloads.json'
+    legacy=json.loads(legacy_path.read_text()) if legacy_path.exists() else []
+    payload={'updated':'2026-12-05','utmVersion':'5.0.9','items':entries,'legacyDownloads':legacy}
     (ROOT/'catalog.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n')
     (ROOT/'assets/catalog.js').write_text('window.UTM_CATALOG='+json.dumps(payload,ensure_ascii=False)+';\n')
-    (ROOT/'downloads/SHA256SUMS.txt').write_text(''.join(m['sha256']+'  '+m['download'].split('/')[-1]+'\n' for m in entries if m.get('download')))
+    (ROOT/'downloads/SHA256SUMS.txt').write_text(''.join(m['sha256']+'  '+m['download'].split('/')[-1]+'\n' for m in entries+legacy if m.get('download')))
     print('Built',sum(bool(m.get('download')) for m in entries),'downloads;',len(entries),'catalog entries')
 
 if __name__=='__main__':

@@ -4,10 +4,12 @@
 
 网站：https://liaovoxuan.github.io/UTM-Archive/
 
-- 54 个目录项，52 个可下载配置；Sierra 与 Arch Linux ARM 暂停下载。
+- 38 个目录项，37 个可下载配置；Sierra 暂停下载。Linux 只保留 ARM64 / x86_64 两个通用模板，旧发行版下载保留兼容链接。
 - Windows、Linux、经典 PowerPC Mac、BSD，支持系统分类、搜索、架构和验证状态筛选。
 - 每个包包含配置、说明、可选图标与新建空白 QCOW2 目标盘，提供 SHA-256。
-- Puma 的安装器操控由用户确认；其他包**安装器待实测**，不把内容检查当作启动成功。
+- 用户确认实测：Puma、Windows 3.11 / 98 i386、Windows 10 x86_64、Windows 11 ARM64 图形加速版；其他变体与模板**安装器待实测**。
+- [公开上传配置](https://liaovoxuan.github.io/UTM-Archive/submit.html)：GitHub 表单接收纯配置 ZIP，由维护者验证后手动上架。
+- [查看与验证投稿](docs/REVIEW.md)。
 - 公众号：**UTM老玩家**。
 
 ## 内容

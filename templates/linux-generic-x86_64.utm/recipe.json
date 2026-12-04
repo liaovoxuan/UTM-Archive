@@ -1,0 +1,33 @@
+{
+  "id": "linux-generic-x86_64",
+  "name": "Linux 通用 · x86_64",
+  "family": "Linux",
+  "architecture": "x86_64",
+  "backend": "QEMU / TCG",
+  "description": "适用于 Ubuntu、Debian、Fedora、Kali、openSUSE、Alpine 等支持 UEFI / VirtIO 的安装介质。",
+  "note": "选择对应架构的安装 ISO；各发行版共用这套硬件预设，无需重复下载模板。按实际安装需求调整内存与磁盘。ARM64 方案面向 Apple Silicon；Arch Linux ARM 等没有通用安装 ISO 的系统仍需手工部署。通用性不等于每个发行版都已实测。",
+  "status": "static",
+  "statusText": "结构与空盘检查通过；安装器待实测",
+  "source": "UTM Archive · Linux 通用硬件预设",
+  "sourceUrl": "https://docs.getutm.app/guides/ubuntu/",
+  "license": "MIT",
+  "diskFile": "Data/disk-0.qcow2",
+  "diskBytes": 68719476736,
+  "memoryMiB": 4096,
+  "cores": 4,
+  "changes": [
+    "按架构合并 Linux 发行版重复模板；UTM 自动 UEFI、VirtIO 磁盘与网卡"
+  ],
+  "updated": "2026-12-05",
+  "aliases": [
+    "Ubuntu",
+    "Debian",
+    "Fedora",
+    "Kali",
+    "openSUSE",
+    "Alpine",
+    "Arch",
+    "Linux",
+    "Linux通用"
+  ]
+}

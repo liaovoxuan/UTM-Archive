@@ -72,8 +72,8 @@
 		<string>Windows 11 · 图形加速实验配置</string>
 		<key>Notes</key>
 		<string>从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。
-需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 使用微软 ARM64 ISO；通过 UTM 单独下载并挂载 Windows 客户机工具。图形加速需相应驱动和渲染器，尚未实测。
-安装器实测状态：结构与空盘检查通过；安装器待实测</string>
+需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 使用微软 ARM64 ISO；通过 UTM 单独下载并挂载 Windows 客户机工具。该 ARM64 图形加速配置已由用户实测确认；使用图形加速需安装相应驱动并选择支持的渲染器。
+安装器与操控通过（用户确认）</string>
 		<key>UUID</key>
 		<string>59751D05-B06D-5485-A675-69811998B09D</string>
 	</dict>

@@ -75,7 +75,7 @@
 		<key>Notes</key>
 		<string>从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。
 需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 这是历史版本模板，请自行核对目标版本维护状态。
-安装器实测状态：结构与空盘检查通过；安装器待实测</string>
+安装器与操控通过（用户确认）</string>
 		<key>UUID</key>
 		<string>8C7DE218-516C-5468-96A2-43FBD8FE5EB7</string>
 	</dict>
