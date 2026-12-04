@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Build downloads only from checked-in configs and newly created zero-data disks."""
+import hashlib, json, plistlib, shutil, subprocess, zipfile
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+FORBIDDEN={'.iso','.dmg','.cdr','.vhd','.vhdx','.vdi','.vmdk','.ova','.ovf','.ipsw'}
+
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+def main():
+    entries=[]
+    for folder in sorted((ROOT/'templates').glob('*.utm')):
+        m=json.loads((folder/'recipe.json').read_text())
+        if m['status']=='blocked':
+            entries.append(m)
+            continue
+        config=plistlib.loads((folder/'config.plist').read_bytes())
+        dest=ROOT/'build'/folder.name
+        if dest.exists():
+            shutil.rmtree(dest)  # Only this script's disposable build directory.
+        dest.mkdir(parents=True)
+        for src in folder.iterdir():
+            if src.name!='recipe.json':
+                assert src.is_file() and not src.is_symlink()
+                assert src.suffix not in FORBIDDEN
+                shutil.copyfile(src,dest/src.name)
+        disk=dest/m['diskFile']
+        disk.parent.mkdir(exist_ok=True)
+        subprocess.run(['qemu-img','create','-q','-f','qcow2',str(disk),str(m['diskBytes'])],check=True)
+        extents=json.loads(subprocess.check_output(['qemu-img','map','--output=json',str(disk)]))
+        assert all(e.get('zero') for e in extents), 'Never package nonzero guest storage'
+        subprocess.run(['qemu-img','check','-q',str(disk)],check=True)
+        subprocess.run(['plutil','-lint',str(dest/'config.plist')],check=True,stdout=subprocess.DEVNULL)
+        drives=config.get('Drive',config.get('Drives',[]))
+        prefix='Data' if config.get('ConfigurationVersion')==4 else 'Images'
+        for d in drives:
+            name=d.get('ImageName',d.get('ImagePath'))
+            if name:
+                assert Path(name).name==name and (dest/prefix/name).is_file(),name
+        if config.get('Info',{}).get('IconCustom'):
+            assert (dest/config['Info']['Icon']).is_file()
+        readme=f"""# {m['name']} — UTM Archive
+
+{m['description']}
+
+- 架构：{m['architecture']}；后端：{m['backend']}
+- 内存：{m['memoryMiB']} MiB；CPU：{m['cores']}；目标盘：{m['diskBytes']//1024**2} MiB（稀疏空盘）
+- 验证：{m['statusText']}
+- 来源：{m['source']}\n  {m['sourceUrl']}
+- 许可：{m['license']}
+
+## 使用
+
+解压并双击 .utm 导入 UTM。通过虚拟机的可移动驱动器菜单选择自己的安装介质，
+确认架构匹配后启动。空白目标盘可能需要在安装器中分区或格式化。
+ARM64 QEMU/HVF 模板面向 Apple Silicon Mac；跨架构模板使用模拟，速度较慢。
+
+{m['note']}
+
+## 包内容
+
+本包仅有配置、说明、可选图标和新建的空白 QCOW2 目标盘。
+没有安装镜像、预装操作系统、内核、根文件系统、激活信息、账户数据、
+宿主路径、现有 NVRAM 或 TPM 状态。UEFI 模板由 UTM 使用其配套固件和工厂变量模板。
+不能将空盘与结构检查通过当作安装器实测通过。
+
+## 修订
+
+"""+'\n'.join('- '+x for x in m['changes'])+'\n'
+        (dest/'README.md').write_text(readme)
+        if m['license']=='MIT':
+            shutil.copyfile(ROOT/'LICENSE',dest/'LICENSE')
+        files={str(f.relative_to(dest)):sha(f) for f in sorted(dest.rglob('*')) if f.is_file()}
+        (dest/'CONTENT-MANIFEST.json').write_text(json.dumps({'no_installer_image':True,
+            'no_installed_disk':True,'disk_guest_data_all_zero':True,'files':files},indent=2)+'\n')
+        archive=ROOT/'downloads'/(m['id']+'.utm.zip')
+        with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+            for f in sorted(dest.rglob('*')):
+                if f.is_file():
+                    z.write(f,Path(folder.name)/f.relative_to(dest))
+        with zipfile.ZipFile(archive) as z:
+            assert z.testzip() is None
+            assert not any(Path(n).suffix.lower() in FORBIDDEN for n in z.namelist())
+        m.update(download='downloads/'+archive.name,sha256=sha(archive),bytes=archive.stat().st_size,
+                 checks={'plist':True,'references':True,'emptyDisk':True,'archiveCRC':True})
+        entries.append(m)
+    entries.append({'id':'sierra-10-12','name':'macOS 10.12 Sierra','family':'macOS','architecture':'x86_64',
+        'backend':'QEMU / TCG','status':'blocked','statusText':'启动异常，暂停下载',
+        'description':'同款 Virtual Intel Mac EFI / OpenCore 已复用，安装器尚未显示。',
+        'note':'首次原生测试出现内核崩溃；CPU 参数对照仍未进入安装器。修复完成前不提供下载。',
+        'source':'UTM Archive · 诊断中','sourceUrl':'https://github.com/liaovoxuan/UTM-Archive/issues',
+        'memoryMiB':4096,'cores':4,'diskBytes':64*1024**3,'updated':'2026-12-05'})
+    entries.sort(key=lambda m:(m['status']!='verified',m['family'],m['name'],m['architecture']))
+    payload={'updated':'2026-12-05','utmVersion':'5.0.9','items':entries}
+    (ROOT/'catalog.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n')
+    (ROOT/'assets/catalog.js').write_text('window.UTM_CATALOG='+json.dumps(payload,ensure_ascii=False)+';\n')
+    (ROOT/'downloads/SHA256SUMS.txt').write_text(''.join(m['sha256']+'  '+m['download'].split('/')[-1]+'\n' for m in entries if m.get('download')))
+    print('Built',sum(bool(m.get('download')) for m in entries),'downloads;',len(entries),'catalog entries')
+
+if __name__=='__main__':
+    main()

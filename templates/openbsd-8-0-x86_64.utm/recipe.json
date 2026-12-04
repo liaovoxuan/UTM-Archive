@@ -1,0 +1,22 @@
+{
+  "id": "openbsd-8-0-x86_64",
+  "name": "OpenBSD 8.0",
+  "family": "BSD",
+  "architecture": "x86_64",
+  "backend": "QEMU / TCG",
+  "description": "标准 PC 硬件、BIOS 引导、IDE 安装目标盘，面向 BSD 体验。",
+  "note": "自行准备 amd64 安装 ISO。仅完成模板与设备初始化检查，尚未验证 BSD 安装器。",
+  "status": "static",
+  "statusText": "结构与空盘检查通过；安装器待实测",
+  "source": "UTM Archive · 依据官方安装说明编写",
+  "sourceUrl": "https://www.openbsd.org/80.html",
+  "license": "MIT",
+  "diskFile": "Data/disk-0.qcow2",
+  "diskBytes": 34359738368,
+  "memoryMiB": 4096,
+  "cores": 2,
+  "changes": [
+    "新增 BSD 配置；标准 VGA/e1000/IDE，不含系统"
+  ],
+  "updated": "2026-12-05"
+}

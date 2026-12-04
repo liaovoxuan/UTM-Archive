@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-05",
+  "browser": "ChatGPT in-app browser",
+  "checks": {
+    "desktop_layout": "visually checked",
+    "mobile_390px": "visually checked; document and scroll widths both 390px",
+    "search_windows_11": "3 matching entries; ARM64 filter reduces to 2",
+    "verified_filter": "only Puma, 4 GiB target",
+    "blocked_filter": "Arch Linux ARM and Sierra; no download controls",
+    "empty_search": "empty result state and reset control work",
+    "download": "Windows 11 ARM64 ZIP actually downloaded through browser",
+    "sha256_copy": "UI reports copied",
+    "console": "no warnings or errors observed"
+  },
+  "installer_acceptance": "Only Puma is user-confirmed. Other packages have no installer acceptance claim."
+}

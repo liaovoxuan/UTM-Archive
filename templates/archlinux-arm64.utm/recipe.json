@@ -1,0 +1,22 @@
+{
+  "id": "archlinux-arm64",
+  "name": "Arch Linux ARM",
+  "family": "Linux",
+  "architecture": "aarch64",
+  "backend": "QEMU / HVF",
+  "description": "预设处理器、显示、网络与空白安装目标盘。",
+  "note": "需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 Arch Linux ARM 没有这里可直接挂载的通用安装 ISO，需要手动部署根文件系统；不视为可直接启动的安装器模板。",
+  "status": "blocked",
+  "statusText": "需手工部署，暂停下载",
+  "source": "WorkBuddy 整理，UTM Archive 复核修订",
+  "sourceUrl": "https://docs.getutm.app/guides/ubuntu/",
+  "license": "MIT",
+  "diskFile": "Data/disk-0.qcow2",
+  "diskBytes": 42949672960,
+  "memoryMiB": 4096,
+  "cores": 4,
+  "changes": [
+    "Apple 后端替换为 QEMU/HVF；Windows 的 None 引导器无效，Linux 使用便于分发的空白 QCOW2"
+  ],
+  "updated": "2026-12-05"
+}

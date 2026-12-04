@@ -1,0 +1,23 @@
+{
+  "id": "windows-95-i386",
+  "name": "Windows 95",
+  "family": "Windows",
+  "architecture": "i386",
+  "backend": "QEMU / TCG",
+  "description": "从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。",
+  "note": "需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。",
+  "status": "static",
+  "statusText": "结构与空盘检查通过；安装器待实测",
+  "source": "WorkBuddy 整理，UTM Archive 复核修订",
+  "sourceUrl": "https://docs.getutm.app/guides/windows/",
+  "license": "MIT",
+  "diskFile": "Data/disk-0.qcow2",
+  "diskBytes": 1073741824,
+  "memoryMiB": 64,
+  "cores": 1,
+  "changes": [
+    "软驱介质类型由 CD 改为 Disk",
+    "经典 Windows 使用年代相符 CPU 和 PS/2，禁用自动 USB 与随机数设备"
+  ],
+  "updated": "2026-12-05"
+}

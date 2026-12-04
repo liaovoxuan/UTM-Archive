@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Independently verify published archives, not just their source recipes."""
+import hashlib,json,plistlib,subprocess,tempfile,zipfile
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit,unquote
+ROOT=Path(__file__).resolve().parents[1]
+
+def sha(data):return hashlib.sha256(data).hexdigest()
+
+def main():
+    catalog=json.loads((ROOT/'catalog.json').read_text())
+    entries=catalog['items'];seen=set();identities=set();checked=0
+    for m in entries:
+        assert m['id'] not in seen;seen.add(m['id'])
+        if m['status']=='blocked':
+            assert not m.get('download'), 'Blocked packages must have no download'
+            continue
+        archive=ROOT/m['download']
+        assert archive.is_file() and sha(archive.read_bytes())==m['sha256']
+        with zipfile.ZipFile(archive) as z:
+            assert z.testzip() is None
+            prefix=m['id']+'.utm/'
+            names=z.namelist()
+            assert all(n.startswith(prefix) and '..' not in Path(n).parts for n in names)
+            relative=[n[len(prefix):] for n in names]
+            expected={'config.plist','README.md','CONTENT-MANIFEST.json',m['diskFile']}
+            recipe=ROOT/'templates'/(m['id']+'.utm')
+            expected|={p.name for p in recipe.iterdir() if p.name not in ['recipe.json','config.plist']}
+            if m['license']=='MIT':expected.add('LICENSE')
+            assert set(relative)==expected, (m['id'],set(relative)^expected)
+            c=plistlib.loads(z.read(prefix+'config.plist'))
+            manifest=json.loads(z.read(prefix+'CONTENT-MANIFEST.json'))
+            assert manifest['no_installed_disk'] and manifest['no_installer_image']
+            assert set(manifest['files'])==set(relative)-{'CONTENT-MANIFEST.json'}
+            for name,digest in manifest['files'].items():assert sha(z.read(prefix+name))==digest
+            for n in names:
+                assert not n.lower().endswith(('.iso','.dmg','.cdr','.vhd','.vhdx','.vdi','.vmdk','.ova','.ovf','.ipsw','.img'))
+            uid=c.get('Information',{}).get('UUID') or c.get('System',{}).get('SystemUUID')
+            assert uid not in identities;identities.add(uid)
+            assert b'/Users/' not in z.read(prefix+'config.plist') and b'/Volumes/' not in z.read(prefix+'config.plist')
+            with tempfile.TemporaryDirectory(prefix='utm-archive-check-') as td:
+                target=Path(td)/'target.qcow2';target.write_bytes(z.read(prefix+m['diskFile']))
+                info=json.loads(subprocess.check_output(['qemu-img','info','--output=json',str(target)]))
+                assert info['format']=='qcow2' and not info.get('backing-filename')
+                assert info['virtual-size']==m['diskBytes']
+                mapping=json.loads(subprocess.check_output(['qemu-img','map','--output=json',str(target)]))
+                assert all(x.get('zero') for x in mapping), m['id']+' contains nonzero guest bytes'
+                subprocess.run(['qemu-img','check','-q',str(target)],check=True)
+        checked+=1
+    class Links(HTMLParser):
+        def handle_starttag(self,tag,attrs):
+            for key,val in attrs:
+                if key in ['href','src'] and val and not urlsplit(val).scheme and not val.startswith('#'):
+                    assert (ROOT/unquote(urlsplit(val).path)).exists(), val
+    Links().feed((ROOT/'index.html').read_text())
+    checksum_lines=(ROOT/'downloads/SHA256SUMS.txt').read_text().splitlines()
+    assert len(checksum_lines)==checked
+    actual_archives={p.name for p in (ROOT/'downloads').glob('*.zip')}
+    assert actual_archives=={Path(m['download']).name for m in entries if m.get('download')}
+    print(f'PASS: {checked} archives, every checksum and content-manifest entry; all target disks zero, no OS media, unique identities, local links.')
+
+if __name__=='__main__':main()

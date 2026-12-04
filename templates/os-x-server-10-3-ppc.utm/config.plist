@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ConfigurationVersion</key>
+	<integer>2</integer>
+	<key>Debug</key>
+	<dict/>
+	<key>Display</key>
+	<dict>
+		<key>ConsoleFont</key>
+		<string>Menlo</string>
+		<key>ConsoleFontSize</key>
+		<integer>12</integer>
+		<key>ConsoleOnly</key>
+		<false/>
+		<key>ConsoleTheme</key>
+		<string>Default</string>
+		<key>DisplayCard</key>
+		<string>VGA</string>
+		<key>DisplayDownscaler</key>
+		<string>linear</string>
+		<key>DisplayUpscaler</key>
+		<string>linear</string>
+	</dict>
+	<key>Drives</key>
+	<array>
+		<dict>
+			<key>DriveName</key>
+			<string>drive1</string>
+			<key>ImageType</key>
+			<string>cd</string>
+			<key>InterfaceType</key>
+			<string>ide</string>
+			<key>Removable</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>DriveName</key>
+			<string>drive0</string>
+			<key>ImagePath</key>
+			<string>disk-0.qcow2</string>
+			<key>ImageType</key>
+			<string>disk</string>
+			<key>InterfaceType</key>
+			<string>ide</string>
+		</dict>
+	</array>
+	<key>Info</key>
+	<dict>
+		<key>Icon</key>
+		<string>10.3 server.png</string>
+		<key>IconCustom</key>
+		<true/>
+		<key>Notes</key>
+		<string>UTM Archive 修订候选版，2026-11-28。原作者 adespoton，来源 https://github.com/adespoton/utmconfigs 。
+本包完成配置修复与结构检查，除单独说明外尚未完成逐系统安装和功能验收。
+更改：独立 UUID，避免与原包及其他模板重复；独立本地管理 MAC 地址（有网卡时）；保留 PMU/USB，补齐明确的 USB 键盘；去除重复 tablet；移除上游历史截图、调试日志和窗口状态，避免冒充本次启动结果。
+
+原作者说明：
+Mac OS X Server 10.3.9
+
+To configure, use the CD/DVD drop-down to select a retail Mac OS X Server 10.3 DVD image.  ISO, CDR and uncompressed DMG are accepted formats.
+
+Then boot from the image, install onto the existing virtual HD, and shut down the guest VM.  Edit this configuration, select the top IDE drive, and click Move Down.  Save and boot into your new OS.
+
+If the VM won’t start, your device may not support the audio sampling rate used by the emulator. You can disable sound and try again.</string>
+	</dict>
+	<key>Input</key>
+	<dict>
+		<key>InputLegacy</key>
+		<false/>
+	</dict>
+	<key>Networking</key>
+	<dict>
+		<key>NetworkCard</key>
+		<string>sungem</string>
+		<key>NetworkCardMAC</key>
+		<string>02:0E:75:F3:41:EB</string>
+		<key>NetworkMode</key>
+		<string>emulated</string>
+	</dict>
+	<key>Printing</key>
+	<dict/>
+	<key>Sharing</key>
+	<dict>
+		<key>ClipboardSharing</key>
+		<false/>
+		<key>UsbRedirectMax</key>
+		<integer>0</integer>
+	</dict>
+	<key>Sound</key>
+	<dict>
+		<key>SoundCard</key>
+		<string>screamer</string>
+		<key>SoundEnabled</key>
+		<true/>
+	</dict>
+	<key>System</key>
+	<dict>
+		<key>AddArgs</key>
+		<array>
+			<string>-g 1280x720x32</string>
+			<string>-usbdevice keyboard</string>
+		</array>
+		<key>Architecture</key>
+		<string>ppc</string>
+		<key>BootDevice</key>
+		<string></string>
+		<key>BootUefi</key>
+		<false/>
+		<key>CPU</key>
+		<string>default</string>
+		<key>CPUCount</key>
+		<integer>1</integer>
+		<key>ForceMulticore</key>
+		<false/>
+		<key>MachineProperties</key>
+		<string>via=pmu</string>
+		<key>Memory</key>
+		<integer>256</integer>
+		<key>RngEnabled</key>
+		<false/>
+		<key>SystemUUID</key>
+		<string>A3388949-23A4-4FBE-9CB1-F8FE684991EE</string>
+		<key>Target</key>
+		<string>mac99</string>
+		<key>UseHypervisor</key>
+		<false/>
+	</dict>
+</dict>
+</plist>

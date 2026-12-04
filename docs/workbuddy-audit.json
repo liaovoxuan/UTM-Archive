@@ -1,0 +1,592 @@
+{
+  "date": "2026-12-05",
+  "source_count": 33,
+  "sources_unchanged": true,
+  "raw_map_note": "raw qemu-img map alone does not prove nonzero data; allocated extents were actually read.",
+  "packages": [
+    {
+      "package": "Linux/ARM64/Alpine-3.21-ARM64.utm",
+      "config_sha256": "73f6b77165e459eefe96a41b6e939146e3d2328d6b4c115f9be8857b6aad48fc",
+      "source_backend": "Apple",
+      "missing_files": [],
+      "disk": {
+        "format": "raw",
+        "virtual_bytes": 8589934592,
+        "guest_data_all_zero": true,
+        "method": "SEEK_DATA/SEEK_HOLE: all allocated ranges read and checked zero"
+      },
+      "corrections": [
+        "Apple 后端替换为 QEMU/HVF；Windows 的 None 引导器无效，Linux 使用便于分发的空白 QCOW2"
+      ],
+      "release_id": "alpine-3-21-arm64",
+      "installer_tested": false
+    },
+    {
+      "package": "Linux/ARM64/ArchLinux-ARM64.utm",
+      "config_sha256": "538a10712e486d6cd0274179befe131d76aa50b0f240100da15d4e4cd5faa7fe",
+      "source_backend": "Apple",
+      "missing_files": [],
+      "disk": {
+        "format": "raw",
+        "virtual_bytes": 42949672960,
+        "guest_data_all_zero": true,
+        "method": "SEEK_DATA/SEEK_HOLE: all allocated ranges read and checked zero"
+      },
+      "corrections": [
+        "Apple 后端替换为 QEMU/HVF；Windows 的 None 引导器无效，Linux 使用便于分发的空白 QCOW2"
+      ],
+      "release_id": "archlinux-arm64",
+      "installer_tested": false
+    },
+    {
+      "package": "Linux/ARM64/Debian-12-ARM64-QEMU.utm",
+      "config_sha256": "27f77ea7128cbe0f8d04c1374e89a55129792553ffe1cc27240acf0746a0dcaa",
+      "source_backend": "QEMU",
+      "missing_files": [
+        "OVMF.bin"
+      ],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 64424509440,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+      ],
+      "release_id": "debian-12-arm64-qemu",
+      "installer_tested": false
+    },
+    {
+      "package": "Linux/ARM64/Debian-12-ARM64.utm",
+      "config_sha256": "5f92cc1a78b0a582e87a049f33cf7983f28e3124c4791e8a0c7cb454087ccd43",
+      "source_backend": "Apple",
+      "missing_files": [],
+      "disk": {
+        "format": "raw",
+        "virtual_bytes": 64424509440,
+        "guest_data_all_zero": true,
+        "method": "SEEK_DATA/SEEK_HOLE: all allocated ranges read and checked zero"
+      },
+      "corrections": [
+        "Apple 后端替换为 QEMU/HVF；Windows 的 None 引导器无效，Linux 使用便于分发的空白 QCOW2"
+      ],
+      "release_id": "debian-12-arm64",
+      "installer_tested": false
+    },
+    {
+      "package": "Linux/ARM64/Fedora-41-ARM64.utm",
+      "config_sha256": "7502b82e174c9bb9e7e016430954df98920c85894fdd2d347fe82ad7b194448c",
+      "source_backend": "Apple",
+      "missing_files": [],
+      "disk": {
+        "format": "raw",
+        "virtual_bytes": 53687091200,
+        "guest_data_all_zero": true,
+        "method": "SEEK_DATA/SEEK_HOLE: all allocated ranges read and checked zero"
+      },
+      "corrections": [
+        "Apple 后端替换为 QEMU/HVF；Windows 的 None 引导器无效，Linux 使用便于分发的空白 QCOW2"
+      ],
+      "release_id": "fedora-41-arm64",
+      "installer_tested": false
+    },
+    {
+      "package": "Linux/ARM64/Kali-2025-ARM64.utm",
+      "config_sha256": "053abb2acf7401627816b2cf4f72f375ccf7537e3cf11138edf2551eaf36304b",
+      "source_backend": "Apple",
+      "missing_files": [],
+      "disk": {
+        "format": "raw",
+        "virtual_bytes": 85899345920,
+        "guest_data_all_zero": true,
+        "method": "SEEK_DATA/SEEK_HOLE: all allocated ranges read and checked zero"
+      },
+      "corrections": [
+        "Apple 后端替换为 QEMU/HVF；Windows 的 None 引导器无效，Linux 使用便于分发的空白 QCOW2"
+      ],
+      "release_id": "kali-2025-arm64",
+      "installer_tested": false
+    },
+    {
+      "package": "Linux/ARM64/Ubuntu-22.04-ARM64.utm",
+      "config_sha256": "33feb37462a94bcd87b02e870df86522c79827c36d155b7baeaf9ea191539fbc",
+      "source_backend": "Apple",
+      "missing_files": [],
+      "disk": {
+        "format": "raw",
+        "virtual_bytes": 64424509440,
+        "guest_data_all_zero": true,
+        "method": "SEEK_DATA/SEEK_HOLE: all allocated ranges read and checked zero"
+      },
+      "corrections": [
+        "Apple 后端替换为 QEMU/HVF；Windows 的 None 引导器无效，Linux 使用便于分发的空白 QCOW2"
+      ],
+      "release_id": "ubuntu-22-04-arm64",
+      "installer_tested": false
+    },
+    {
+      "package": "Linux/ARM64/Ubuntu-24.04-ARM64.utm",
+      "config_sha256": "4c4d36a3f86624ca01a8d8b53a29e0c5b151d00986fe5f0c2bc1792f6efdc7a8",
+      "source_backend": "Apple",
+      "missing_files": [],
+      "disk": {
+        "format": "raw",
+        "virtual_bytes": 64424509440,
+        "guest_data_all_zero": true,
+        "method": "SEEK_DATA/SEEK_HOLE: all allocated ranges read and checked zero"
+      },
+      "corrections": [
+        "Apple 后端替换为 QEMU/HVF；Windows 的 None 引导器无效，Linux 使用便于分发的空白 QCOW2"
+      ],
+      "release_id": "ubuntu-24-04-arm64",
+      "installer_tested": false
+    },
+    {
+      "package": "Linux/ARM64/openSUSE-Tumbleweed-ARM64.utm",
+      "config_sha256": "eb4025851603f11eabc96027181c604d56a805d3b6c54a122f6f90f5bff11e7b",
+      "source_backend": "Apple",
+      "missing_files": [],
+      "disk": {
+        "format": "raw",
+        "virtual_bytes": 64424509440,
+        "guest_data_all_zero": true,
+        "method": "SEEK_DATA/SEEK_HOLE: all allocated ranges read and checked zero"
+      },
+      "corrections": [
+        "Apple 后端替换为 QEMU/HVF；Windows 的 None 引导器无效，Linux 使用便于分发的空白 QCOW2"
+      ],
+      "release_id": "opensuse-tumbleweed-arm64",
+      "installer_tested": false
+    },
+    {
+      "package": "Linux/x86_64/Alpine-3.21-x86_64.utm",
+      "config_sha256": "9a698059f9db425d4329e586faea0daba6d88aec840c7398d53c908b64f43806",
+      "source_backend": "QEMU",
+      "missing_files": [
+        "OVMF.bin"
+      ],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 8589934592,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+      ],
+      "release_id": "alpine-3-21-x86_64",
+      "installer_tested": false
+    },
+    {
+      "package": "Linux/x86_64/ArchLinux-x86_64.utm",
+      "config_sha256": "7797799ded339a58842679eb066f459a5387bd9231b1e1d0a008cf9301ead4f4",
+      "source_backend": "QEMU",
+      "missing_files": [
+        "OVMF.bin"
+      ],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 42949672960,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+      ],
+      "release_id": "archlinux-x86_64",
+      "installer_tested": false
+    },
+    {
+      "package": "Linux/x86_64/Debian-12-x86_64.utm",
+      "config_sha256": "4eaf9939e5db90fdf16cb18dcf71f1a2eb1b9ccd0145b1bd798bd9c45c856073",
+      "source_backend": "QEMU",
+      "missing_files": [
+        "OVMF.bin"
+      ],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 64424509440,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+      ],
+      "release_id": "debian-12-x86_64",
+      "installer_tested": false
+    },
+    {
+      "package": "Linux/x86_64/Fedora-41-x86_64.utm",
+      "config_sha256": "575aef1fa14fdc1a70a5e00d7d4f869cd63795fd125f7e75f9cf845276d1d9ac",
+      "source_backend": "QEMU",
+      "missing_files": [
+        "OVMF.bin"
+      ],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 53687091200,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+      ],
+      "release_id": "fedora-41-x86_64",
+      "installer_tested": false
+    },
+    {
+      "package": "Linux/x86_64/Kali-2025-x86_64.utm",
+      "config_sha256": "20dd75bceadc9319282bfe256550f98deda3045f984781406ea47e2125f08cf6",
+      "source_backend": "QEMU",
+      "missing_files": [
+        "OVMF.bin"
+      ],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 85899345920,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+      ],
+      "release_id": "kali-2025-x86_64",
+      "installer_tested": false
+    },
+    {
+      "package": "Linux/x86_64/Ubuntu-24.04-x86_64.utm",
+      "config_sha256": "059118529c61c5809031ad432c5810b398d74a4210466226288a25e145d447e1",
+      "source_backend": "QEMU",
+      "missing_files": [
+        "OVMF.bin"
+      ],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 64424509440,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+      ],
+      "release_id": "ubuntu-24-04-x86_64",
+      "installer_tested": false
+    },
+    {
+      "package": "Linux/x86_64/openSUSE-Tumbleweed-x86_64.utm",
+      "config_sha256": "e0c14dc83e9bbd127a90cc7b8845f870927620b015c003ff3b5c63f58339b41d",
+      "source_backend": "QEMU",
+      "missing_files": [
+        "OVMF.bin"
+      ],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 64424509440,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+      ],
+      "release_id": "opensuse-tumbleweed-x86_64",
+      "installer_tested": false
+    },
+    {
+      "package": "Windows/ARM64/Windows-10-ARM64.utm",
+      "config_sha256": "d51a7ff039aa55304b5b5bf369ed361ac9d490a7222af3dee44ee0fb40381f72",
+      "source_backend": "Apple",
+      "missing_files": [],
+      "disk": {
+        "format": "raw",
+        "virtual_bytes": 137438953472,
+        "guest_data_all_zero": true,
+        "method": "SEEK_DATA/SEEK_HOLE: all allocated ranges read and checked zero"
+      },
+      "corrections": [
+        "Apple 后端替换为 QEMU/HVF；Windows 的 None 引导器无效，Linux 使用便于分发的空白 QCOW2"
+      ],
+      "release_id": "windows-10-arm64",
+      "installer_tested": false
+    },
+    {
+      "package": "Windows/ARM64/Windows-11-ARM64-QEMU-DX11.utm",
+      "config_sha256": "26db7ab1fb78874e4addee4c9c1a0638a96218a36efde52aaac7bf5e5503d53b",
+      "source_backend": "QEMU",
+      "missing_files": [
+        "OVMF.bin"
+      ],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 137438953472,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+      ],
+      "release_id": "windows-11-arm64-qemu-dx11",
+      "installer_tested": false
+    },
+    {
+      "package": "Windows/ARM64/Windows-11-ARM64.utm",
+      "config_sha256": "c215776f948f1115f180cf7e45ac453466547ca1aed789c48d7887a276735805",
+      "source_backend": "Apple",
+      "missing_files": [],
+      "disk": {
+        "format": "raw",
+        "virtual_bytes": 137438953472,
+        "guest_data_all_zero": true,
+        "method": "SEEK_DATA/SEEK_HOLE: all allocated ranges read and checked zero"
+      },
+      "corrections": [
+        "Apple 后端替换为 QEMU/HVF；Windows 的 None 引导器无效，Linux 使用便于分发的空白 QCOW2"
+      ],
+      "release_id": "windows-11-arm64",
+      "installer_tested": false
+    },
+    {
+      "package": "Windows/x86/Windows-2000-i386.utm",
+      "config_sha256": "f77fb9be54254d762f353b72957c4d7e6472072123ecd74dc2abfcd3e6b829d0",
+      "source_backend": "QEMU",
+      "missing_files": [],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 8589934592,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "经典 Windows 使用年代相符 CPU 和 PS/2，禁用自动 USB 与随机数设备"
+      ],
+      "release_id": "windows-2000-i386",
+      "installer_tested": false
+    },
+    {
+      "package": "Windows/x86/Windows-3.11-i386.utm",
+      "config_sha256": "61b6e6e718feaed3cba0658093f5eb5aaba92d083ff7968005522a34ee71f479",
+      "source_backend": "QEMU",
+      "missing_files": [],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 536870912,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "软驱介质类型由 CD 改为 Disk",
+        "经典 Windows 使用年代相符 CPU 和 PS/2，禁用自动 USB 与随机数设备"
+      ],
+      "release_id": "windows-3-11-i386",
+      "installer_tested": false
+    },
+    {
+      "package": "Windows/x86/Windows-95-i386.utm",
+      "config_sha256": "9d925c64cd39b81934b351bd55be443e31e6f42041932bdc92ad3cec5693b912",
+      "source_backend": "QEMU",
+      "missing_files": [],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 1073741824,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "软驱介质类型由 CD 改为 Disk",
+        "经典 Windows 使用年代相符 CPU 和 PS/2，禁用自动 USB 与随机数设备"
+      ],
+      "release_id": "windows-95-i386",
+      "installer_tested": false
+    },
+    {
+      "package": "Windows/x86/Windows-98SE-i386.utm",
+      "config_sha256": "353d7d84917311425504f47560bcd5e85f916db8294b54148a98ada2fbe94019",
+      "source_backend": "QEMU",
+      "missing_files": [],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 2147483648,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "软驱介质类型由 CD 改为 Disk",
+        "经典 Windows 使用年代相符 CPU 和 PS/2，禁用自动 USB 与随机数设备"
+      ],
+      "release_id": "windows-98se-i386",
+      "installer_tested": false
+    },
+    {
+      "package": "Windows/x86/Windows-ME-i386.utm",
+      "config_sha256": "642798ce78b131ba73271b024197d351254b5eeeb88c81165f8394a8ffb71a56",
+      "source_backend": "QEMU",
+      "missing_files": [],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 4294967296,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "经典 Windows 使用年代相符 CPU 和 PS/2，禁用自动 USB 与随机数设备"
+      ],
+      "release_id": "windows-me-i386",
+      "installer_tested": false
+    },
+    {
+      "package": "Windows/x86/Windows-NT4-i386.utm",
+      "config_sha256": "53f670697fa37e3f9dbc2a472fcdd875260cef9c2ea16acedf67832c60987c1b",
+      "source_backend": "QEMU",
+      "missing_files": [],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 2147483648,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "经典 Windows 使用年代相符 CPU 和 PS/2，禁用自动 USB 与随机数设备"
+      ],
+      "release_id": "windows-nt4-i386",
+      "installer_tested": false
+    },
+    {
+      "package": "Windows/x86/Windows-XP-i386.utm",
+      "config_sha256": "2e26127f67bd0daf1054f355317a91bf3bca2748f539a6eaff75e3a00dba8210",
+      "source_backend": "QEMU",
+      "missing_files": [],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 21474836480,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "经典 Windows 使用年代相符 CPU 和 PS/2，禁用自动 USB 与随机数设备"
+      ],
+      "release_id": "windows-xp-i386",
+      "installer_tested": false
+    },
+    {
+      "package": "Windows/x86_64/Windows-10-x86_64.utm",
+      "config_sha256": "ea268a74e9942c65581ad35a8c5ff00fe88329939f0de5b0d742042346d7fe2c",
+      "source_backend": "QEMU",
+      "missing_files": [
+        "OVMF.bin"
+      ],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 85899345920,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+      ],
+      "release_id": "windows-10-x86_64",
+      "installer_tested": false
+    },
+    {
+      "package": "Windows/x86_64/Windows-11-x86_64.utm",
+      "config_sha256": "7cfced2b46c45f967612dc40523292c4a6554385c0784ef85feb548e6d3a1d67",
+      "source_backend": "QEMU",
+      "missing_files": [
+        "OVMF.bin"
+      ],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 137438953472,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+      ],
+      "release_id": "windows-11-x86_64",
+      "installer_tested": false
+    },
+    {
+      "package": "Windows/x86_64/Windows-7-x86_64.utm",
+      "config_sha256": "79354d1c930ad3342ec33f772385d1b91f323eae9577e686cbd7b4b0580053ec",
+      "source_backend": "QEMU",
+      "missing_files": [],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 68719476736,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [],
+      "release_id": "windows-7-x86_64",
+      "installer_tested": false
+    },
+    {
+      "package": "Windows/x86_64/Windows-8-x86_64.utm",
+      "config_sha256": "d5bdd91d4389da3148ebcf001cd83d3fec6efb21490cd68cefeef6dd35366151",
+      "source_backend": "QEMU",
+      "missing_files": [
+        "OVMF.bin"
+      ],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 68719476736,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+      ],
+      "release_id": "windows-8-x86_64",
+      "installer_tested": false
+    },
+    {
+      "package": "Windows/x86_64/Windows-8.1-x86_64.utm",
+      "config_sha256": "18e0988d7bf866e70d59ea8325df44612f649177a64b0b0a92fbf18b6324d8aa",
+      "source_backend": "QEMU",
+      "missing_files": [
+        "OVMF.bin"
+      ],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 68719476736,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [
+        "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+      ],
+      "release_id": "windows-8-1-x86_64",
+      "installer_tested": false
+    },
+    {
+      "package": "Windows/x86_64/Windows-Vista-x86_64.utm",
+      "config_sha256": "12f4876b330a0833ce73265c717ceaf28cbc524bf383cf866fcf36c77f8ef001",
+      "source_backend": "QEMU",
+      "missing_files": [],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 42949672960,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [],
+      "release_id": "windows-vista-x86_64",
+      "installer_tested": false
+    },
+    {
+      "package": "Windows/x86_64/Windows-XP-x86_64.utm",
+      "config_sha256": "1f9cad15c69f051b8f1772b9cccf4350255c23ca3e685bc958aeca1bb7e261b4",
+      "source_backend": "QEMU",
+      "missing_files": [],
+      "disk": {
+        "format": "qcow2",
+        "virtual_bytes": 34359738368,
+        "guest_data_all_zero": true,
+        "method": "qemu-img map: every guest extent is zero"
+      },
+      "corrections": [],
+      "release_id": "windows-xp-x86_64",
+      "installer_tested": false
+    }
+  ]
+}

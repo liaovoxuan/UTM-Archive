@@ -1,0 +1,22 @@
+{
+  "id": "debian-13-aarch64",
+  "name": "Debian 13",
+  "family": "Linux",
+  "architecture": "aarch64",
+  "backend": "QEMU / HVF",
+  "description": "预设处理器、显示、网络与空白安装目标盘。",
+  "note": "自行准备 Debian 13 对应架构 netinst ISO；不包含 ISO、内核或预装根文件系统。",
+  "status": "static",
+  "statusText": "结构与空盘检查通过；安装器待实测",
+  "source": "UTM Archive · 依据 Debian 官方安装手册编写",
+  "sourceUrl": "https://www.debian.org/releases/trixie/arm64/index.en.html",
+  "license": "MIT",
+  "diskFile": "Data/disk-0.qcow2",
+  "diskBytes": 64424509440,
+  "memoryMiB": 4096,
+  "cores": 4,
+  "changes": [
+    "新增 Debian 13 安装目标配置"
+  ],
+  "updated": "2026-12-05"
+}

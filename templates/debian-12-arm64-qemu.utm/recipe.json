@@ -1,0 +1,22 @@
+{
+  "id": "debian-12-arm64-qemu",
+  "name": "Debian 12 · QEMU",
+  "family": "Linux",
+  "architecture": "aarch64",
+  "backend": "QEMU / HVF",
+  "description": "预设处理器、显示、网络与空白安装目标盘。",
+  "note": "需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。",
+  "status": "static",
+  "statusText": "结构与空盘检查通过；安装器待实测",
+  "source": "WorkBuddy 整理，UTM Archive 复核修订",
+  "sourceUrl": "https://docs.getutm.app/guides/ubuntu/",
+  "license": "MIT",
+  "diskFile": "Data/disk-0.qcow2",
+  "diskBytes": 64424509440,
+  "memoryMiB": 4096,
+  "cores": 4,
+  "changes": [
+    "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+  ],
+  "updated": "2026-12-05"
+}

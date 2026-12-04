@@ -1,0 +1,22 @@
+{
+  "id": "os-x-server-10-1-ppc",
+  "name": "OS X Server 10.1",
+  "family": "macOS",
+  "architecture": "ppc",
+  "backend": "QEMU / TCG",
+  "description": "经典 PowerPC Mac 配置，保留对应年代的输入与机器设置。",
+  "note": "需自行准备对应的零售安装介质；安装前可能需在磁盘工具中格式化空盘。",
+  "status": "static",
+  "statusText": "结构检查通过；安装器待实测",
+  "source": "adespoton / utmconfigs · UTM Archive 修订",
+  "sourceUrl": "https://github.com/adespoton/utmconfigs",
+  "license": "Unlicense",
+  "diskFile": "Images/OS X 10.1 Server.qcow2",
+  "diskBytes": 34359738368,
+  "memoryMiB": 256,
+  "cores": 1,
+  "changes": [
+    "保留既有修订设置；安装目标盘为空白盘；不带安装介质"
+  ],
+  "updated": "2026-12-05"
+}

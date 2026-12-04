@@ -1,0 +1,22 @@
+{
+  "id": "windows-10-arm64",
+  "name": "Windows 10",
+  "family": "Windows",
+  "architecture": "aarch64",
+  "backend": "QEMU / HVF",
+  "description": "从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。",
+  "note": "需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 使用微软 ARM64 ISO；通过 UTM 单独下载并挂载 Windows 客户机工具。图形加速需相应驱动和渲染器，尚未实测。 这是历史版本模板，请自行核对目标版本维护状态。",
+  "status": "static",
+  "statusText": "结构与空盘检查通过；安装器待实测",
+  "source": "WorkBuddy 整理，UTM Archive 复核修订",
+  "sourceUrl": "https://docs.getutm.app/guides/windows/",
+  "license": "MIT",
+  "diskFile": "Data/disk-0.qcow2",
+  "diskBytes": 137438953472,
+  "memoryMiB": 8192,
+  "cores": 4,
+  "changes": [
+    "Apple 后端替换为 QEMU/HVF；Windows 的 None 引导器无效，Linux 使用便于分发的空白 QCOW2"
+  ],
+  "updated": "2026-12-05"
+}
