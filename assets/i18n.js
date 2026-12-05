@@ -1,6 +1,6 @@
 'use strict';
 (() => {
-  const dictionary = window.UTM_TRANSLATIONS || {};
+  const dictionary = {...(window.UTM_TRANSLATIONS || {}), ...(window.UTM_DOC_TRANSLATIONS || {})};
   const storageKey = 'utm-archive-language';
   const supported = value => value === 'en' ? 'en' : 'zh';
   let language = 'zh';

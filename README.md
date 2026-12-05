@@ -14,6 +14,8 @@
 - [查看与验证投稿](docs/REVIEW.md)。
 - 公众号：**UTM老玩家**。
 
+- [文档中心](https://liaovoxuan.github.io/UTM-Archive/docs/)：11 篇中英文配置教程，支持搜索、后端筛选及章节直达；按 UTM 官方应用入口操作，注明版本要求和来源。
+
 ## 内容
 
 `templates/` 保存普通模板与 recipe；`presets/apple/` 保存 Apple 硬件预设，`scripts/apple-kit/` 是本机创建脚本；`downloads/` 提供实际 ZIP 与校验值；`catalog.json` 是公开索引；`docs/AUDIT.md` 记录来源、修订与验证限制。
@@ -24,6 +26,7 @@
 python3 scripts/build_catalog.py
 python3 scripts/verify_catalog.py
 python3 scripts/test_i18n.py
+python3 scripts/test_docs.py
 python3 scripts/test_apple_presets.py
 python3 scripts/test_mountain_lion.py
 python3 -m http.server 8768 --bind 127.0.0.1

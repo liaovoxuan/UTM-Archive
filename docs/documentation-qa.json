@@ -1,0 +1,23 @@
+{
+  "checked": "2026-12-05",
+  "guideCount": 11,
+  "sourceScope": "Official UTM GUI for macOS, linked official references, backend/version requirements; Archive resource values are explicitly community recommendations.",
+  "checks": {
+    "translationCoverage": true,
+    "localLinksAndAnchors": true,
+    "guideSourceManifest": true,
+    "javascriptSyntax": true,
+    "bilingualSearch": true,
+    "backendFiltering": true,
+    "emptyStateAndReset": true,
+    "sectionNavigation": true,
+    "conflictingBackendDeepLinkRecovery": true,
+    "catalogDetailContextLink": true,
+    "mobile390pxNoPageOverflow": true,
+    "mobileTableScrollContained": true,
+    "homepageAndSubmissionNavMobile": true,
+    "browserConsoleErrors": 0
+  },
+  "downloadPackagesModified": false,
+  "virtualMachinesModified": false
+}

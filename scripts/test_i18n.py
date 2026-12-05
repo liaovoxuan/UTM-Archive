@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CHINESE = re.compile(r'[\u3400-\u9fff]')
 source = (ROOT / 'assets/translations.js').read_text()
 TRANSLATIONS = json.loads(source.split('=', 1)[1].rstrip(';\n'))
+DOC_TRANSLATIONS = json.loads((ROOT / 'assets/docs-translations.js').read_text().split('=', 1)[1].rstrip(';\n'))
+TRANSLATIONS.update(DOC_TRANSLATIONS)
 
 
 class InterfaceText(HTMLParser):
@@ -35,11 +37,11 @@ class InterfaceText(HTMLParser):
 class TranslationTests(unittest.TestCase):
     def assert_translated(self, text):
         if CHINESE.search(text):
-            self.assertIn(text, TRANSLATIONS)
+            self.assertTrue(text in TRANSLATIONS, f'Missing translation: {text}')
             self.assertFalse(CHINESE.search(TRANSLATIONS[text]), text)
 
     def test_public_pages(self):
-        for name in ('index.html', 'submit.html', 'docs/audit.html', 'docs/macd-comparison.html'):
+        for name in ('index.html', 'submit.html', 'docs/audit.html', 'docs/macd-comparison.html', 'docs/index.html'):
             with self.subTest(page=name):
                 content = (ROOT / name).read_text()
                 parser = InterfaceText()

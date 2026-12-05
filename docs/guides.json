@@ -1,0 +1,176 @@
+{
+  "updated": "2026-12-05",
+  "scope": "Official UTM GUI for macOS; backend and version requirements are stated per guide.",
+  "recommendations": "Community starting points, not official minimum requirements or benchmark guarantees.",
+  "guides": [
+    {
+      "id": "start",
+      "title": "先做好副本，再打开设置",
+      "titleEn": "Make a copy and open settings",
+      "backends": [
+        "qemu",
+        "apple"
+      ],
+      "officialSources": [
+        "https://docs.getutm.app/basics/actions/",
+        "https://docs.getutm.app/basics/basics/"
+      ],
+      "checked": "2026-12-05",
+      "keywords": "备份 克隆 复制 配置备份 backup clone edit"
+    },
+    {
+      "id": "backend",
+      "title": "辨认后端、架构与安装介质",
+      "titleEn": "Identify the backend, architecture and media",
+      "backends": [
+        "qemu",
+        "apple"
+      ],
+      "officialSources": [
+        "https://docs.getutm.app/settings-qemu/system/",
+        "https://docs.getutm.app/settings-apple/boot/",
+        "https://docs.getutm.app/guest-support/macos/"
+      ],
+      "checked": "2026-12-05",
+      "keywords": "架构 CPU ARM64 aarch64 x86 虚拟化 模拟 安装镜像 ISO IPSW architecture boot"
+    },
+    {
+      "id": "resources",
+      "title": "按任务调整 CPU 与内存",
+      "titleEn": "Size CPU and memory for the task",
+      "backends": [
+        "qemu",
+        "apple"
+      ],
+      "officialSources": [
+        "https://docs.getutm.app/settings-qemu/system/",
+        "https://docs.getutm.app/settings-apple/system/"
+      ],
+      "checked": "2026-12-05",
+      "keywords": "内存分配 内存大小 CPU核心 性能调优 卡顿 RAM memory CPU cores performance"
+    },
+    {
+      "id": "blank-disk",
+      "title": "尚未安装：选择合适的空盘容量",
+      "titleEn": "Before installation: choose a blank-disk size",
+      "backends": [
+        "qemu",
+        "apple"
+      ],
+      "officialSources": [
+        "https://docs.getutm.app/settings-qemu/drive/drive/",
+        "https://docs.getutm.app/settings-apple/drive/"
+      ],
+      "checked": "2026-12-05",
+      "keywords": "空白磁盘 磁盘容量 硬盘容量 缩小空盘 blank disk capacity size"
+    },
+    {
+      "id": "resize-disk",
+      "title": "已经安装：扩容磁盘与分区",
+      "titleEn": "After installation: grow the disk and volume",
+      "backends": [
+        "qemu",
+        "apple"
+      ],
+      "officialSources": [
+        "https://docs.getutm.app/settings-qemu/drive/resize-and-compress/",
+        "https://docs.getutm.app/settings-apple/drive/"
+      ],
+      "checked": "2026-12-05",
+      "keywords": "磁盘扩容 硬盘扩容 扩大分区 调整容量 resize expand grow partition volume"
+    },
+    {
+      "id": "display",
+      "title": "调整分辨率、缩放与图形加速",
+      "titleEn": "Adjust resolution, scaling and graphics",
+      "backends": [
+        "qemu",
+        "apple"
+      ],
+      "officialSources": [
+        "https://docs.getutm.app/settings-qemu/devices/display/",
+        "https://docs.getutm.app/settings-apple/devices/display/",
+        "https://docs.getutm.app/guest-support/dynamic-resolution/",
+        "https://docs.getutm.app/guest-support/windows/"
+      ],
+      "checked": "2026-12-05",
+      "keywords": "分辨率 显示缩放 显卡 图形加速 黑屏 GPU Retina HiDPI resolution display"
+    },
+    {
+      "id": "network",
+      "title": "上网、局域网与隔离网络",
+      "titleEn": "Choose internet, LAN or isolated networking",
+      "backends": [
+        "qemu",
+        "apple"
+      ],
+      "officialSources": [
+        "https://docs.getutm.app/settings-qemu/devices/network/network/",
+        "https://docs.getutm.app/settings-apple/devices/network/"
+      ],
+      "checked": "2026-12-05",
+      "keywords": "网络配置 上网 联网 桥接 断网 局域网 SSH HTTP network internet bridged"
+    },
+    {
+      "id": "port-forwarding",
+      "title": "把虚拟机服务映射到本机端口",
+      "titleEn": "Forward a guest service to a host port",
+      "backends": [
+        "qemu"
+      ],
+      "officialSources": [
+        "https://docs.getutm.app/settings-qemu/devices/network/port-forwarding/"
+      ],
+      "checked": "2026-12-05",
+      "keywords": "端口转发 SSH HTTP web localhost 2222 port forwarding"
+    },
+    {
+      "id": "sharing",
+      "title": "共享文件夹与剪贴板",
+      "titleEn": "Share folders and the clipboard",
+      "backends": [
+        "qemu",
+        "apple"
+      ],
+      "officialSources": [
+        "https://docs.getutm.app/settings-qemu/sharing/",
+        "https://docs.getutm.app/guest-support/sharing/directory/",
+        "https://docs.getutm.app/guest-support/linux/",
+        "https://docs.getutm.app/guest-support/macos/"
+      ],
+      "checked": "2026-12-05",
+      "keywords": "共享文件夹 文件共享 复制粘贴 剪贴板 clipboard shared folders WebDAV VirtFS VirtioFS"
+    },
+    {
+      "id": "input-audio",
+      "title": "调整键鼠、声音与输入体验",
+      "titleEn": "Adjust keyboard, pointer and audio",
+      "backends": [
+        "qemu",
+        "apple"
+      ],
+      "officialSources": [
+        "https://docs.getutm.app/settings-qemu/input/",
+        "https://docs.getutm.app/settings-apple/virtualization/"
+      ],
+      "checked": "2026-12-05",
+      "keywords": "鼠标 键盘 输入 声音 麦克风 音频 keyboard mouse audio sound"
+    },
+    {
+      "id": "apple-features",
+      "title": "核对 Apple 后端的版本门槛",
+      "titleEn": "Check Apple-backend version requirements",
+      "backends": [
+        "apple"
+      ],
+      "officialSources": [
+        "https://docs.getutm.app/settings-apple/boot/",
+        "https://docs.getutm.app/settings-apple/drive/",
+        "https://docs.getutm.app/guest-support/macos/",
+        "https://docs.getutm.app/advanced/rosetta/"
+      ],
+      "checked": "2026-12-05",
+      "keywords": "Rosetta Apple macOS 版本限制 兼容性 clipboard 剪贴板"
+    }
+  ]
+}
