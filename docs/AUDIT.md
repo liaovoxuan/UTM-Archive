@@ -4,7 +4,7 @@
 
 - Linux 按硬件架构合并为 **ARM64、x86_64 两个通用模板**。Ubuntu、Debian、Fedora、Kali、openSUSE、Alpine 等使用支持 UEFI / VirtIO 的对应架构介质；发行版名称仍可搜索。不以“通用”冒充每个发行版都已实测。
 - 当前目录 **38 项、37 个可下载配置**，Sierra 一项暂停。
-- 用户确认的实测配置：Puma、Windows 3.11 i386、Windows 98 SE i386、Windows 10 x86_64、Windows 11 ARM64 图形加速版。**不把同系统的其他架构或显示变体也标为通过。**
+- 已验证共 **7 项**：Puma 保留用户实测确认；六项按用户授权对齐本机可用实例并逐字段对照，包括 Windows 3.11 / 98 i386、Windows 10 x86_64、Windows 11 ARM64 图形加速、Linux 通用 ARM64（覆盖本机 Debian）、Mac OS 9.2.2。**配置对照不冒充本轮安装器重测，不继承到其他架构、后端或未测试发行版。** 详见 [MacD 对照记录](macd-comparison.html)。
 - Linux 原 18 个发行版/变体 recipe 移至 `archive/linux-v1/`，不再挤占目录。原 17 个可下载 ZIP 保留兼容旧链接，仍参与校验；暂停的 Arch ARM 不发布。旧版本初次报告保存在 [AUDIT-initial.md](../archive/AUDIT-initial.md)。
 - [上传入口](../submit.html) 使用 GitHub Issue Forms 的必填 ZIP 上传字段；投稿默认 `submission` / `needs-validation`，由维护者查看与验证。**没有从公开投稿自动发布正式下载的流程**。规则与操作见 [REVIEW.md](REVIEW.md)。
 

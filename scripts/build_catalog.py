@@ -83,7 +83,7 @@ ARM64 QEMU/HVF 模板面向 Apple Silicon Mac；跨架构模板使用模拟，�
         with zipfile.ZipFile(archive) as z:
             assert z.testzip() is None
             assert not any(Path(n).suffix.lower() in FORBIDDEN for n in z.namelist())
-        m.update(download='downloads/'+archive.name,sha256=sha(archive),bytes=archive.stat().st_size,
+        m.update(download='downloads/'+archive.name,sha256=sha(archive),bytes=archive.stat().st_size,configurationVersion=config['ConfigurationVersion'],
                  checks={'plist':True,'references':True,'emptyDisk':True,'archiveCRC':True})
         entries.append(m)
     entries.append({'id':'sierra-10-12','name':'macOS 10.12 Sierra','family':'macOS','architecture':'x86_64',

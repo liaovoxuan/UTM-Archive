@@ -1,0 +1,1205 @@
+{
+  "date": "2026-12-05",
+  "basis": "User confirms working MacD VMs; explicitly authorizes aligning Archive templates and marking matching profiles verified.",
+  "sources_untouched": true,
+  "installed_disks_copied": false,
+  "excluded_from_equality": [
+    "虚拟机 UUID、MAC 地址、设备 Identifier、名称、图标与说明",
+    "实际系统盘内容、盘文件名和宿主存储路径",
+    "安装介质挂载、现有 NVRAM / TPM / 保存状态和窗口状态"
+  ],
+  "equality_includes": [
+    "backend / architecture / CPU / flags / core count / memory / JIT",
+    "QEMU boot options and extra arguments",
+    "display / input / sound",
+    "ordered drive types, interfaces, interface versions, read-only flags, target capacity",
+    "network settings except MAC, sharing modes, serial devices"
+  ],
+  "unmapped": [
+    {
+      "reference": "Ubuntu / Ubuntu Live / Kali 的三个 Apple 后端实例",
+      "reason": "现有 Linux 通用 ARM64 包是 QEMU 后端，不能跨后端继承验证；不按发行版重复增加模板。"
+    },
+    {
+      "reference": "macOS Apple 后端实例",
+      "reason": "当前 Archive 没有对应 Apple macOS 模板；不把它套用到 Intel macOS。"
+    },
+    {
+      "reference": "名称仅为 Mac OS 的 PowerPC 实例",
+      "reason": "配置未标明系统版本，不能据此把多个 Mac OS X 版本标为已验证。"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "windows-3-11-i386",
+      "reference": "Windows 3.11 i386",
+      "source_config_sha256": "afb3cd4c719e6f6cb22bf3231a506c50eaef63c2c13fdd052a4af4a45b1b48e5",
+      "before_differences": [
+        {
+          "field": "Drive",
+          "reference": [
+            {
+              "ImageType": "CD",
+              "Interface": "Floppy",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            },
+            {
+              "ImageType": "Disk",
+              "Interface": "IDE",
+              "InterfaceVersion": 1,
+              "ReadOnly": false,
+              "VirtualSizeBytes": 1073741824
+            },
+            {
+              "ImageType": "CD",
+              "Interface": "IDE",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            }
+          ],
+          "archive": [
+            {
+              "ImageType": "Disk",
+              "Interface": "IDE",
+              "InterfaceVersion": 1,
+              "ReadOnly": false,
+              "VirtualSizeBytes": 536870912
+            },
+            {
+              "ImageType": "Disk",
+              "Interface": "Floppy",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            },
+            {
+              "ImageType": "CD",
+              "Interface": "IDE",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            }
+          ]
+        },
+        {
+          "field": "Input.UsbBusSupport",
+          "reference": "2.0",
+          "archive": "Disabled"
+        },
+        {
+          "field": "Network",
+          "reference": [
+            {
+              "Hardware": "ne2k_isa",
+              "IsolateFromHost": false,
+              "Mode": "Shared",
+              "PortForward": []
+            }
+          ],
+          "archive": [
+            {
+              "Hardware": "ne2k_isa",
+              "IsolateFromHost": false,
+              "Mode": "Emulated",
+              "PortForward": []
+            }
+          ]
+        },
+        {
+          "field": "QEMU.RNGDevice",
+          "reference": true,
+          "archive": false
+        },
+        {
+          "field": "Sharing.ClipboardSharing",
+          "reference": true,
+          "archive": false
+        },
+        {
+          "field": "Sharing.DirectoryShareMode",
+          "reference": "WebDAV",
+          "archive": "None"
+        },
+        {
+          "field": "Sharing.DirectoryShareReadOnly",
+          "reference": false,
+          "archive": true
+        },
+        {
+          "field": "System.CPU",
+          "reference": "default",
+          "archive": "486"
+        }
+      ],
+      "after_result": "matched",
+      "after_differences": [],
+      "hardware_and_boot_profile": {
+        "Backend": "QEMU",
+        "ConfigurationVersion": 4,
+        "System": {
+          "Architecture": "i386",
+          "CPU": "default",
+          "CPUCount": 1,
+          "CPUFlagsAdd": [],
+          "CPUFlagsRemove": [],
+          "ForceMulticore": false,
+          "JITCacheSize": 0,
+          "MemorySize": 32,
+          "Target": "pc"
+        },
+        "QEMU": {
+          "AdditionalArguments": [],
+          "BalloonDevice": false,
+          "DebugLog": false,
+          "Hypervisor": false,
+          "PS2Controller": true,
+          "RNGDevice": true,
+          "RTCLocalTime": false,
+          "TPMDevice": false,
+          "TSO": false,
+          "UEFIBoot": false
+        },
+        "Input": {
+          "MaximumUsbShare": 3,
+          "UsbBusSupport": "2.0",
+          "UsbSharing": false
+        },
+        "Display": [
+          {
+            "DownscalingFilter": "Linear",
+            "DynamicResolution": false,
+            "Hardware": "cirrus-vga",
+            "NativeResolution": false,
+            "UpscalingFilter": "Nearest"
+          }
+        ],
+        "Sound": [
+          {
+            "Hardware": "sb16"
+          }
+        ],
+        "Sharing": {
+          "ClipboardSharing": true,
+          "DirectoryShareMode": "WebDAV",
+          "DirectoryShareReadOnly": false
+        },
+        "Serial": [],
+        "Network": [
+          {
+            "Hardware": "ne2k_isa",
+            "IsolateFromHost": false,
+            "Mode": "Shared",
+            "PortForward": []
+          }
+        ],
+        "Drive": [
+          {
+            "ImageType": "CD",
+            "Interface": "Floppy",
+            "InterfaceVersion": 1,
+            "ReadOnly": true
+          },
+          {
+            "ImageType": "Disk",
+            "Interface": "IDE",
+            "InterfaceVersion": 1,
+            "ReadOnly": false,
+            "VirtualSizeBytes": 1073741824
+          },
+          {
+            "ImageType": "CD",
+            "Interface": "IDE",
+            "InterfaceVersion": 1,
+            "ReadOnly": true
+          }
+        ]
+      },
+      "validation_coverage": [
+        "Windows 3.11"
+      ],
+      "guest_boot_retested": false
+    },
+    {
+      "id": "windows-98se-i386",
+      "reference": "Windows 98 i386",
+      "source_config_sha256": "790f922b5d0bb6a4de2be35005b6fc7f8ba679a3588d454d80a40b7ada7279d6",
+      "before_differences": [
+        {
+          "field": "Drive",
+          "reference": [
+            {
+              "ImageType": "CD",
+              "Interface": "IDE",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            },
+            {
+              "ImageType": "Disk",
+              "Interface": "IDE",
+              "InterfaceVersion": 1,
+              "ReadOnly": false,
+              "VirtualSizeBytes": 4294967296
+            },
+            {
+              "ImageType": "CD",
+              "Interface": "Floppy",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            }
+          ],
+          "archive": [
+            {
+              "ImageType": "Disk",
+              "Interface": "IDE",
+              "InterfaceVersion": 1,
+              "ReadOnly": false,
+              "VirtualSizeBytes": 2147483648
+            },
+            {
+              "ImageType": "CD",
+              "Interface": "IDE",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            },
+            {
+              "ImageType": "Disk",
+              "Interface": "Floppy",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            }
+          ]
+        },
+        {
+          "field": "Input.UsbBusSupport",
+          "reference": "2.0",
+          "archive": "Disabled"
+        },
+        {
+          "field": "Network",
+          "reference": [
+            {
+              "Hardware": "ne2k_isa",
+              "IsolateFromHost": false,
+              "Mode": "Shared",
+              "PortForward": []
+            }
+          ],
+          "archive": [
+            {
+              "Hardware": "ne2k_isa",
+              "IsolateFromHost": false,
+              "Mode": "Emulated",
+              "PortForward": []
+            }
+          ]
+        },
+        {
+          "field": "QEMU.RNGDevice",
+          "reference": true,
+          "archive": false
+        },
+        {
+          "field": "Sharing.ClipboardSharing",
+          "reference": true,
+          "archive": false
+        },
+        {
+          "field": "Sharing.DirectoryShareMode",
+          "reference": "WebDAV",
+          "archive": "None"
+        },
+        {
+          "field": "Sharing.DirectoryShareReadOnly",
+          "reference": false,
+          "archive": true
+        },
+        {
+          "field": "System.CPU",
+          "reference": "default",
+          "archive": "pentium2"
+        }
+      ],
+      "after_result": "matched",
+      "after_differences": [],
+      "hardware_and_boot_profile": {
+        "Backend": "QEMU",
+        "ConfigurationVersion": 4,
+        "System": {
+          "Architecture": "i386",
+          "CPU": "default",
+          "CPUCount": 1,
+          "CPUFlagsAdd": [],
+          "CPUFlagsRemove": [],
+          "ForceMulticore": false,
+          "JITCacheSize": 0,
+          "MemorySize": 128,
+          "Target": "pc"
+        },
+        "QEMU": {
+          "AdditionalArguments": [],
+          "BalloonDevice": false,
+          "DebugLog": false,
+          "Hypervisor": false,
+          "PS2Controller": true,
+          "RNGDevice": true,
+          "RTCLocalTime": false,
+          "TPMDevice": false,
+          "TSO": false,
+          "UEFIBoot": false
+        },
+        "Input": {
+          "MaximumUsbShare": 3,
+          "UsbBusSupport": "2.0",
+          "UsbSharing": false
+        },
+        "Display": [
+          {
+            "DownscalingFilter": "Linear",
+            "DynamicResolution": false,
+            "Hardware": "cirrus-vga",
+            "NativeResolution": false,
+            "UpscalingFilter": "Nearest"
+          }
+        ],
+        "Sound": [
+          {
+            "Hardware": "sb16"
+          }
+        ],
+        "Sharing": {
+          "ClipboardSharing": true,
+          "DirectoryShareMode": "WebDAV",
+          "DirectoryShareReadOnly": false
+        },
+        "Serial": [],
+        "Network": [
+          {
+            "Hardware": "ne2k_isa",
+            "IsolateFromHost": false,
+            "Mode": "Shared",
+            "PortForward": []
+          }
+        ],
+        "Drive": [
+          {
+            "ImageType": "CD",
+            "Interface": "IDE",
+            "InterfaceVersion": 1,
+            "ReadOnly": true
+          },
+          {
+            "ImageType": "Disk",
+            "Interface": "IDE",
+            "InterfaceVersion": 1,
+            "ReadOnly": false,
+            "VirtualSizeBytes": 4294967296
+          },
+          {
+            "ImageType": "CD",
+            "Interface": "Floppy",
+            "InterfaceVersion": 1,
+            "ReadOnly": true
+          }
+        ]
+      },
+      "validation_coverage": [
+        "Windows 98"
+      ],
+      "guest_boot_retested": false
+    },
+    {
+      "id": "windows-10-x86_64",
+      "reference": "Windows x86_64",
+      "source_config_sha256": "86df4da5897b8848dcc6ecdaac06aae74735049c0cf9db9672888893a39c0960",
+      "before_differences": [
+        {
+          "field": "Display",
+          "reference": [
+            {
+              "DownscalingFilter": "Linear",
+              "DynamicResolution": true,
+              "Hardware": "vmware-svga",
+              "NativeResolution": false,
+              "UpscalingFilter": "Nearest",
+              "VgaRamMib": 128
+            }
+          ],
+          "archive": [
+            {
+              "DownscalingFilter": "Linear",
+              "DynamicResolution": false,
+              "Hardware": "vmware-svga",
+              "NativeResolution": false,
+              "UpscalingFilter": "Linear",
+              "VgaRamMib": 128
+            }
+          ]
+        },
+        {
+          "field": "Drive",
+          "reference": [
+            {
+              "ImageType": "CD",
+              "Interface": "IDE",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            },
+            {
+              "ImageType": "Disk",
+              "Interface": "NVMe",
+              "InterfaceVersion": 1,
+              "ReadOnly": false,
+              "VirtualSizeBytes": 137438953472
+            },
+            {
+              "ImageType": "CD",
+              "Interface": "IDE",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            }
+          ],
+          "archive": [
+            {
+              "ImageType": "Disk",
+              "Interface": "NVMe",
+              "InterfaceVersion": 1,
+              "ReadOnly": false,
+              "VirtualSizeBytes": 85899345920
+            },
+            {
+              "ImageType": "CD",
+              "Interface": "IDE",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            },
+            {
+              "ImageType": "CD",
+              "Interface": "IDE",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            }
+          ]
+        },
+        {
+          "field": "Network",
+          "reference": [
+            {
+              "Hardware": "e1000",
+              "IsolateFromHost": false,
+              "Mode": "Shared",
+              "PortForward": []
+            }
+          ],
+          "archive": [
+            {
+              "Hardware": "e1000",
+              "IsolateFromHost": false,
+              "Mode": "Emulated",
+              "PortForward": []
+            }
+          ]
+        },
+        {
+          "field": "QEMU.TPMDevice",
+          "reference": true,
+          "archive": false
+        },
+        {
+          "field": "Sharing.ClipboardSharing",
+          "reference": true,
+          "archive": false
+        },
+        {
+          "field": "Sharing.DirectoryShareMode",
+          "reference": "WebDAV",
+          "archive": "None"
+        },
+        {
+          "field": "Sharing.DirectoryShareReadOnly",
+          "reference": false,
+          "archive": true
+        },
+        {
+          "field": "System.MemorySize",
+          "reference": 8192,
+          "archive": 4096
+        }
+      ],
+      "after_result": "matched",
+      "after_differences": [],
+      "hardware_and_boot_profile": {
+        "Backend": "QEMU",
+        "ConfigurationVersion": 4,
+        "System": {
+          "Architecture": "x86_64",
+          "CPU": "Haswell-v2",
+          "CPUCount": 4,
+          "CPUFlagsAdd": [],
+          "CPUFlagsRemove": [],
+          "ForceMulticore": false,
+          "JITCacheSize": 0,
+          "MemorySize": 8192,
+          "Target": "q35"
+        },
+        "QEMU": {
+          "AdditionalArguments": [],
+          "BalloonDevice": false,
+          "DebugLog": false,
+          "Hypervisor": false,
+          "PS2Controller": false,
+          "RNGDevice": true,
+          "RTCLocalTime": true,
+          "TPMDevice": true,
+          "TSO": false,
+          "UEFIBoot": true
+        },
+        "Input": {
+          "MaximumUsbShare": 3,
+          "UsbBusSupport": "3.0",
+          "UsbSharing": false
+        },
+        "Display": [
+          {
+            "DownscalingFilter": "Linear",
+            "DynamicResolution": true,
+            "Hardware": "vmware-svga",
+            "NativeResolution": false,
+            "UpscalingFilter": "Nearest",
+            "VgaRamMib": 128
+          }
+        ],
+        "Sound": [
+          {
+            "Hardware": "intel-hda"
+          }
+        ],
+        "Sharing": {
+          "ClipboardSharing": true,
+          "DirectoryShareMode": "WebDAV",
+          "DirectoryShareReadOnly": false
+        },
+        "Serial": [],
+        "Network": [
+          {
+            "Hardware": "e1000",
+            "IsolateFromHost": false,
+            "Mode": "Shared",
+            "PortForward": []
+          }
+        ],
+        "Drive": [
+          {
+            "ImageType": "CD",
+            "Interface": "IDE",
+            "InterfaceVersion": 1,
+            "ReadOnly": true
+          },
+          {
+            "ImageType": "Disk",
+            "Interface": "NVMe",
+            "InterfaceVersion": 1,
+            "ReadOnly": false,
+            "VirtualSizeBytes": 137438953472
+          },
+          {
+            "ImageType": "CD",
+            "Interface": "IDE",
+            "InterfaceVersion": 1,
+            "ReadOnly": true
+          }
+        ]
+      },
+      "validation_coverage": [
+        "用户此前确认的 Windows 10 x86_64"
+      ],
+      "guest_boot_retested": false
+    },
+    {
+      "id": "windows-11-arm64-qemu-dx11",
+      "reference": "Windows 11 ARM64 图形加速",
+      "source_config_sha256": "ef0216c7c80c9f3e0b70876c21fede1f86040306cd6a2b57317c78acc2ecda06",
+      "before_differences": [
+        {
+          "field": "Drive",
+          "reference": [
+            {
+              "ImageType": "CD",
+              "Interface": "USB",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            },
+            {
+              "ImageType": "Disk",
+              "Interface": "NVMe",
+              "InterfaceVersion": 1,
+              "ReadOnly": false,
+              "VirtualSizeBytes": 137438953472
+            },
+            {
+              "ImageType": "CD",
+              "Interface": "USB",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            }
+          ],
+          "archive": [
+            {
+              "ImageType": "Disk",
+              "Interface": "NVMe",
+              "InterfaceVersion": 1,
+              "ReadOnly": false,
+              "VirtualSizeBytes": 137438953472
+            },
+            {
+              "ImageType": "CD",
+              "Interface": "USB",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            },
+            {
+              "ImageType": "CD",
+              "Interface": "USB",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            }
+          ]
+        },
+        {
+          "field": "Network",
+          "reference": [
+            {
+              "Hardware": "virtio-net-pci",
+              "IsolateFromHost": false,
+              "Mode": "Shared",
+              "PortForward": []
+            }
+          ],
+          "archive": [
+            {
+              "Hardware": "virtio-net-pci",
+              "IsolateFromHost": false,
+              "Mode": "Emulated",
+              "PortForward": []
+            }
+          ]
+        },
+        {
+          "field": "Sharing.ClipboardSharing",
+          "reference": true,
+          "archive": false
+        },
+        {
+          "field": "Sharing.DirectoryShareMode",
+          "reference": "WebDAV",
+          "archive": "None"
+        },
+        {
+          "field": "Sharing.DirectoryShareReadOnly",
+          "reference": false,
+          "archive": true
+        }
+      ],
+      "after_result": "matched",
+      "after_differences": [],
+      "hardware_and_boot_profile": {
+        "Backend": "QEMU",
+        "ConfigurationVersion": 4,
+        "System": {
+          "Architecture": "aarch64",
+          "CPU": "default",
+          "CPUCount": 4,
+          "CPUFlagsAdd": [],
+          "CPUFlagsRemove": [],
+          "ForceMulticore": false,
+          "JITCacheSize": 0,
+          "MemorySize": 8192,
+          "Target": "virt"
+        },
+        "QEMU": {
+          "AdditionalArguments": [],
+          "BalloonDevice": false,
+          "DebugLog": false,
+          "Hypervisor": true,
+          "PS2Controller": false,
+          "RNGDevice": true,
+          "RTCLocalTime": true,
+          "TPMDevice": true,
+          "TSO": false,
+          "UEFIBoot": true
+        },
+        "Input": {
+          "MaximumUsbShare": 3,
+          "UsbBusSupport": "3.0",
+          "UsbSharing": false
+        },
+        "Display": [
+          {
+            "DownscalingFilter": "Linear",
+            "DynamicResolution": true,
+            "Hardware": "virtio-ramfb-gl",
+            "NativeResolution": false,
+            "UpscalingFilter": "Linear"
+          }
+        ],
+        "Sound": [
+          {
+            "Hardware": "intel-hda"
+          }
+        ],
+        "Sharing": {
+          "ClipboardSharing": true,
+          "DirectoryShareMode": "WebDAV",
+          "DirectoryShareReadOnly": false
+        },
+        "Serial": [],
+        "Network": [
+          {
+            "Hardware": "virtio-net-pci",
+            "IsolateFromHost": false,
+            "Mode": "Shared",
+            "PortForward": []
+          }
+        ],
+        "Drive": [
+          {
+            "ImageType": "CD",
+            "Interface": "USB",
+            "InterfaceVersion": 1,
+            "ReadOnly": true
+          },
+          {
+            "ImageType": "Disk",
+            "Interface": "NVMe",
+            "InterfaceVersion": 1,
+            "ReadOnly": false,
+            "VirtualSizeBytes": 137438953472
+          },
+          {
+            "ImageType": "CD",
+            "Interface": "USB",
+            "InterfaceVersion": 1,
+            "ReadOnly": true
+          }
+        ]
+      },
+      "validation_coverage": [
+        "Windows 11 ARM64 图形加速配置"
+      ],
+      "guest_boot_retested": false
+    },
+    {
+      "id": "linux-generic-aarch64",
+      "reference": "Debian ARM64 QEMU",
+      "source_config_sha256": "2b74c2f2f80c34631e246821c1ef6dd65391eb58dc141ea9fd385f7edfacb453",
+      "before_differences": [
+        {
+          "field": "Display",
+          "reference": [
+            {
+              "DownscalingFilter": "Linear",
+              "DynamicResolution": true,
+              "Hardware": "virtio-gpu-gl-pci",
+              "NativeResolution": false,
+              "UpscalingFilter": "Nearest"
+            }
+          ],
+          "archive": [
+            {
+              "DownscalingFilter": "Linear",
+              "DynamicResolution": true,
+              "Hardware": "virtio-ramfb",
+              "NativeResolution": false,
+              "UpscalingFilter": "Linear"
+            }
+          ]
+        },
+        {
+          "field": "Drive",
+          "reference": [
+            {
+              "ImageType": "CD",
+              "Interface": "USB",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            },
+            {
+              "ImageType": "Disk",
+              "Interface": "VirtIO",
+              "InterfaceVersion": 1,
+              "ReadOnly": false,
+              "VirtualSizeBytes": 34359738368
+            }
+          ],
+          "archive": [
+            {
+              "ImageType": "Disk",
+              "Interface": "VirtIO",
+              "InterfaceVersion": 1,
+              "ReadOnly": false,
+              "VirtualSizeBytes": 68719476736
+            },
+            {
+              "ImageType": "CD",
+              "Interface": "USB",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            }
+          ]
+        },
+        {
+          "field": "Network",
+          "reference": [
+            {
+              "Hardware": "virtio-net-pci",
+              "IsolateFromHost": false,
+              "Mode": "Shared",
+              "PortForward": []
+            }
+          ],
+          "archive": [
+            {
+              "Hardware": "virtio-net-pci",
+              "IsolateFromHost": false,
+              "Mode": "Emulated",
+              "PortForward": []
+            }
+          ]
+        },
+        {
+          "field": "Sharing.ClipboardSharing",
+          "reference": true,
+          "archive": false
+        },
+        {
+          "field": "Sharing.DirectoryShareMode",
+          "reference": "VirtFS",
+          "archive": "None"
+        },
+        {
+          "field": "Sharing.DirectoryShareReadOnly",
+          "reference": false,
+          "archive": true
+        },
+        {
+          "field": "System.MemorySize",
+          "reference": 8192,
+          "archive": 4096
+        }
+      ],
+      "after_result": "matched",
+      "after_differences": [],
+      "hardware_and_boot_profile": {
+        "Backend": "QEMU",
+        "ConfigurationVersion": 4,
+        "System": {
+          "Architecture": "aarch64",
+          "CPU": "default",
+          "CPUCount": 4,
+          "CPUFlagsAdd": [],
+          "CPUFlagsRemove": [],
+          "ForceMulticore": false,
+          "JITCacheSize": 0,
+          "MemorySize": 8192,
+          "Target": "virt"
+        },
+        "QEMU": {
+          "AdditionalArguments": [],
+          "BalloonDevice": false,
+          "DebugLog": false,
+          "Hypervisor": true,
+          "PS2Controller": false,
+          "RNGDevice": true,
+          "RTCLocalTime": false,
+          "TPMDevice": false,
+          "TSO": false,
+          "UEFIBoot": true
+        },
+        "Input": {
+          "MaximumUsbShare": 3,
+          "UsbBusSupport": "3.0",
+          "UsbSharing": false
+        },
+        "Display": [
+          {
+            "DownscalingFilter": "Linear",
+            "DynamicResolution": true,
+            "Hardware": "virtio-gpu-gl-pci",
+            "NativeResolution": false,
+            "UpscalingFilter": "Nearest"
+          }
+        ],
+        "Sound": [
+          {
+            "Hardware": "intel-hda"
+          }
+        ],
+        "Sharing": {
+          "ClipboardSharing": true,
+          "DirectoryShareMode": "VirtFS",
+          "DirectoryShareReadOnly": false
+        },
+        "Serial": [],
+        "Network": [
+          {
+            "Hardware": "virtio-net-pci",
+            "IsolateFromHost": false,
+            "Mode": "Shared",
+            "PortForward": []
+          }
+        ],
+        "Drive": [
+          {
+            "ImageType": "CD",
+            "Interface": "USB",
+            "InterfaceVersion": 1,
+            "ReadOnly": true
+          },
+          {
+            "ImageType": "Disk",
+            "Interface": "VirtIO",
+            "InterfaceVersion": 1,
+            "ReadOnly": false,
+            "VirtualSizeBytes": 34359738368
+          }
+        ]
+      },
+      "validation_coverage": [
+        "本机 Debian ARM64 配置；不延伸为其他发行版均已实测"
+      ],
+      "guest_boot_retested": false
+    },
+    {
+      "id": "mac-os-9-2-2-ppc",
+      "reference": "Mac OS 9.2.2 PowerPC",
+      "source_config_sha256": "40b39c4fb5e3b6cbb217f9da19e3113f90c7c2000f1ba3971f07526fb1dc3227",
+      "before_differences": [
+        {
+          "field": "Backend",
+          "reference": "QEMU",
+          "archive": "<absent>"
+        },
+        {
+          "field": "ConfigurationVersion",
+          "reference": 4,
+          "archive": "<absent>"
+        },
+        {
+          "field": "Display",
+          "reference": [
+            {
+              "DownscalingFilter": "Linear",
+              "DynamicResolution": false,
+              "Hardware": "VGA",
+              "NativeResolution": false,
+              "UpscalingFilter": "Nearest"
+            }
+          ],
+          "archive": "<absent>"
+        },
+        {
+          "field": "Drive",
+          "reference": [
+            {
+              "ImageType": "Disk",
+              "Interface": "IDE",
+              "InterfaceVersion": 1,
+              "ReadOnly": false,
+              "VirtualSizeBytes": 8589934592
+            },
+            {
+              "ImageType": "CD",
+              "Interface": "IDE",
+              "InterfaceVersion": 1,
+              "ReadOnly": true
+            }
+          ],
+          "archive": "<absent>"
+        },
+        {
+          "field": "Input",
+          "reference": {
+            "MaximumUsbShare": 3,
+            "UsbBusSupport": "2.0",
+            "UsbSharing": false
+          },
+          "archive": "<absent>"
+        },
+        {
+          "field": "Network",
+          "reference": [
+            {
+              "Hardware": "sungem",
+              "IsolateFromHost": false,
+              "Mode": "Shared",
+              "PortForward": []
+            }
+          ],
+          "archive": "<absent>"
+        },
+        {
+          "field": "QEMU",
+          "reference": {
+            "AdditionalArguments": [],
+            "BalloonDevice": false,
+            "DebugLog": false,
+            "Hypervisor": false,
+            "MachinePropertyOverride": "via=pmu-adb",
+            "PS2Controller": false,
+            "RNGDevice": false,
+            "RTCLocalTime": false,
+            "TPMDevice": false,
+            "TSO": false,
+            "UEFIBoot": false
+          },
+          "archive": "<absent>"
+        },
+        {
+          "field": "Serial",
+          "reference": [],
+          "archive": "<absent>"
+        },
+        {
+          "field": "Sharing",
+          "reference": {
+            "ClipboardSharing": false,
+            "DirectoryShareMode": "VirtFS",
+            "DirectoryShareReadOnly": false
+          },
+          "archive": "<absent>"
+        },
+        {
+          "field": "Sound",
+          "reference": [
+            {
+              "Hardware": "screamer"
+            }
+          ],
+          "archive": "<absent>"
+        },
+        {
+          "field": "System",
+          "reference": {
+            "Architecture": "ppc",
+            "CPU": "default",
+            "CPUCount": 1,
+            "CPUFlagsAdd": [],
+            "CPUFlagsRemove": [],
+            "ForceMulticore": false,
+            "JITCacheSize": 0,
+            "MemorySize": 512,
+            "Target": "mac99"
+          },
+          "archive": "<absent>"
+        },
+        {
+          "field": "format",
+          "reference": "<absent>",
+          "archive": 2
+        },
+        {
+          "field": "legacySystem",
+          "reference": "<absent>",
+          "archive": {
+            "AddArgs": [
+              "-g 1280x720x32",
+              "-usbdevice keyboard"
+            ],
+            "Architecture": "ppc",
+            "BootDevice": "",
+            "BootUefi": false,
+            "CPU": "g3",
+            "CPUCount": 1,
+            "ForceMulticore": false,
+            "MachineProperties": "via=pmu",
+            "Memory": 256,
+            "RngEnabled": false,
+            "Target": "mac99",
+            "UseHypervisor": false
+          }
+        }
+      ],
+      "after_result": "matched",
+      "after_differences": [],
+      "hardware_and_boot_profile": {
+        "Backend": "QEMU",
+        "ConfigurationVersion": 4,
+        "System": {
+          "Architecture": "ppc",
+          "CPU": "default",
+          "CPUCount": 1,
+          "CPUFlagsAdd": [],
+          "CPUFlagsRemove": [],
+          "ForceMulticore": false,
+          "JITCacheSize": 0,
+          "MemorySize": 512,
+          "Target": "mac99"
+        },
+        "QEMU": {
+          "AdditionalArguments": [],
+          "BalloonDevice": false,
+          "DebugLog": false,
+          "Hypervisor": false,
+          "MachinePropertyOverride": "via=pmu-adb",
+          "PS2Controller": false,
+          "RNGDevice": false,
+          "RTCLocalTime": false,
+          "TPMDevice": false,
+          "TSO": false,
+          "UEFIBoot": false
+        },
+        "Input": {
+          "MaximumUsbShare": 3,
+          "UsbBusSupport": "2.0",
+          "UsbSharing": false
+        },
+        "Display": [
+          {
+            "DownscalingFilter": "Linear",
+            "DynamicResolution": false,
+            "Hardware": "VGA",
+            "NativeResolution": false,
+            "UpscalingFilter": "Nearest"
+          }
+        ],
+        "Sound": [
+          {
+            "Hardware": "screamer"
+          }
+        ],
+        "Sharing": {
+          "ClipboardSharing": false,
+          "DirectoryShareMode": "VirtFS",
+          "DirectoryShareReadOnly": false
+        },
+        "Serial": [],
+        "Network": [
+          {
+            "Hardware": "sungem",
+            "IsolateFromHost": false,
+            "Mode": "Shared",
+            "PortForward": []
+          }
+        ],
+        "Drive": [
+          {
+            "ImageType": "Disk",
+            "Interface": "IDE",
+            "InterfaceVersion": 1,
+            "ReadOnly": false,
+            "VirtualSizeBytes": 8589934592
+          },
+          {
+            "ImageType": "CD",
+            "Interface": "IDE",
+            "InterfaceVersion": 1,
+            "ReadOnly": true
+          }
+        ]
+      },
+      "validation_coverage": [
+        "Mac OS 9.2.2"
+      ],
+      "guest_boot_retested": false
+    }
+  ],
+  "local_instances_found": 11
+}

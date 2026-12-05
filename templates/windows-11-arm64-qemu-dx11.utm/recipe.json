@@ -5,24 +5,52 @@
   "architecture": "aarch64",
   "backend": "QEMU / HVF",
   "description": "从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。",
-  "note": "需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 使用微软 ARM64 ISO；通过 UTM 单独下载并挂载 Windows 客户机工具。该 ARM64 图形加速配置已由用户实测确认；使用图形加速需安装相应驱动并选择支持的渲染器。",
+  "note": "需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 使用微软 ARM64 ISO；通过 UTM 单独下载并挂载 Windows 客户机工具。该 ARM64 图形加速配置已由用户实测确认；使用图形加速需安装相应驱动并选择支持的渲染器。 本次硬件、启动顺序、网络和输入设置已按用户授权对齐 MacD 的可用实例；只生成独立空盘，不复制已安装系统或变量状态。",
   "status": "verified",
-  "statusText": "安装器与操控通过（用户确认）",
-  "source": "WorkBuddy 整理，UTM Archive 复核修订",
-  "sourceUrl": "https://docs.getutm.app/guides/windows/",
+  "statusText": "已验证（本机可用配置对照）",
+  "source": "UTM Archive · 本机可用实例配置对照",
+  "sourceUrl": "https://liaovoxuan.github.io/UTM-Archive/docs/macd-comparison.html",
   "license": "MIT",
   "diskFile": "Data/disk-0.qcow2",
   "diskBytes": 137438953472,
   "memoryMiB": 8192,
   "cores": 4,
   "changes": [
-    "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+    "按用户授权对齐本机已可用实例的配置参数",
+    "独立 UUID / MAC / 设备 ID；系统盘与容量分离，容量对齐、内容重新置空",
+    "安装介质留空，UEFI 使用 UTM 配套工厂固件，不复制实际 NVRAM / TPM"
   ],
   "updated": "2026-12-05",
   "validation": {
+    "method": "working-local-config-match",
+    "date": "2026-12-05",
+    "user_authorized": true,
+    "reference": "Windows 11 ARM64 图形加速",
+    "coverage": [
+      "Windows 11 ARM64 图形加速配置"
+    ],
+    "guest_boot_retested": false
+  },
+  "previousValidation": {
     "by": "user",
     "date": "2026-12-05",
     "scope": "安装器与基本操控",
     "variant": "windows-11-arm64-qemu-dx11"
+  },
+  "configurationVersion": 4,
+  "previousChanges": [
+    "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+  ],
+  "referenceComparison": {
+    "result": "matched",
+    "report": "docs/macd-comparison.json",
+    "reference": "Windows 11 ARM64 图形加速",
+    "excluded": [
+      "虚拟机 UUID、MAC 地址、设备 Identifier、名称、图标与说明",
+      "实际系统盘内容、盘文件名和宿主存储路径",
+      "安装介质挂载、现有 NVRAM / TPM / 保存状态和窗口状态"
+    ],
+    "capacity_matched": true,
+    "guest_boot_retested": false
   }
 }

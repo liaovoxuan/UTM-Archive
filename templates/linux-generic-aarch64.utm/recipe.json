@@ -5,18 +5,20 @@
   "architecture": "aarch64",
   "backend": "QEMU / HVF",
   "description": "适用于 Ubuntu、Debian、Fedora、Kali、openSUSE、Alpine 等支持 UEFI / VirtIO 的安装介质。",
-  "note": "选择对应架构的安装 ISO；各发行版共用这套硬件预设，无需重复下载模板。按实际安装需求调整内存与磁盘。ARM64 方案面向 Apple Silicon；Arch Linux ARM 等没有通用安装 ISO 的系统仍需手工部署。通用性不等于每个发行版都已实测。",
-  "status": "static",
-  "statusText": "结构与空盘检查通过；安装器待实测",
-  "source": "UTM Archive · Linux 通用硬件预设",
-  "sourceUrl": "https://docs.getutm.app/guides/ubuntu/",
+  "note": "硬件与启动设置对齐本机已可用的 Debian ARM64 QEMU 实例（8 GiB 内存、VirtIO GL 显示、VirtIO 磁盘）。验证覆盖 Debian 实例的配置对照，其他发行版未逐一实测。选择对应架构的 UEFI / VirtIO 安装 ISO；Arch Linux ARM 等无通用安装 ISO 的系统需手工部署。",
+  "status": "verified",
+  "statusText": "已验证（本机可用配置对照）",
+  "source": "UTM Archive · 本机可用实例配置对照",
+  "sourceUrl": "https://liaovoxuan.github.io/UTM-Archive/docs/macd-comparison.html",
   "license": "MIT",
   "diskFile": "Data/disk-0.qcow2",
-  "diskBytes": 68719476736,
-  "memoryMiB": 4096,
+  "diskBytes": 34359738368,
+  "memoryMiB": 8192,
   "cores": 4,
   "changes": [
-    "按架构合并 Linux 发行版重复模板；UTM 自动 UEFI、VirtIO 磁盘与网卡"
+    "按用户授权对齐本机已可用实例的配置参数",
+    "独立 UUID / MAC / 设备 ID；系统盘与容量分离，容量对齐、内容重新置空",
+    "安装介质留空，UEFI 使用 UTM 配套工厂固件，不复制实际 NVRAM / TPM"
   ],
   "updated": "2026-12-05",
   "aliases": [
@@ -29,5 +31,34 @@
     "Arch",
     "Linux",
     "Linux通用"
-  ]
+  ],
+  "previousValidation": {
+    "statusText": "结构与空盘检查通过；安装器待实测"
+  },
+  "configurationVersion": 4,
+  "validation": {
+    "method": "working-local-config-match",
+    "date": "2026-12-05",
+    "user_authorized": true,
+    "reference": "Debian ARM64 QEMU",
+    "coverage": [
+      "本机 Debian ARM64 配置；不延伸为其他发行版均已实测"
+    ],
+    "guest_boot_retested": false
+  },
+  "previousChanges": [
+    "按架构合并 Linux 发行版重复模板；UTM 自动 UEFI、VirtIO 磁盘与网卡"
+  ],
+  "referenceComparison": {
+    "result": "matched",
+    "report": "docs/macd-comparison.json",
+    "reference": "Debian ARM64 QEMU",
+    "excluded": [
+      "虚拟机 UUID、MAC 地址、设备 Identifier、名称、图标与说明",
+      "实际系统盘内容、盘文件名和宿主存储路径",
+      "安装介质挂载、现有 NVRAM / TPM / 保存状态和窗口状态"
+    ],
+    "capacity_matched": true,
+    "guest_boot_retested": false
+  }
 }

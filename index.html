@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="UTM Archive：不含安装镜像与预装系统的 Windows、Linux、BSD 和经典 Mac 配置包。逐包标明架构、验证状态、来源与 SHA-256。">
 <meta name="theme-color" content="#171c2d"><title>UTM Archive · 为下一次开机，预备好配置</title>
-<link rel="icon" href="assets/archive.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=20261205-submissions">
-<script src="assets/catalog.js?v=20261205-submissions" defer></script><script src="assets/app.js?v=20261205-submissions" defer></script>
+<link rel="icon" href="assets/archive.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=20261205-reference">
+<script src="assets/catalog.js?v=20261205-reference" defer></script><script src="assets/app.js?v=20261205-reference" defer></script>
 </head>
 <body>
 <a class="skip" href="#catalog">跳转到配置目录</a>
@@ -32,11 +32,11 @@
 <div class="principles"><span><b>✓</b>不含安装镜像</span><span><b>✓</b>不含已安装系统盘</span><span><b>✓</b>标明来源与验证状态</span><span class="updated">更新于 <time datetime="2026-12-05">2026.12.05</time></span></div>
 <section class="catalog-section" id="catalog" aria-labelledby="catalog-title">
 <div class="section-heading"><div><p class="eyebrow">FIND YOUR NEXT SYSTEM</p><h2 id="catalog-title">配置目录 <span id="total-count"></span></h2></div><a class="quiet-link" href="downloads/SHA256SUMS.txt">全部 SHA-256 校验值</a></div>
-<div class="catalog-note"><span class="info-mark">i</span><p>“结构检查通过”表示配置引用与空盘已核验。<strong>安装器是否经过实测，请看每个包的状态。</strong>配置包不附带操作系统。</p></div>
+<div class="catalog-note"><span class="info-mark">i</span><p>“已验证”包括用户实测确认或与本机可用实例配置对照。<strong>详情注明验证依据与覆盖范围。</strong>配置包不附带操作系统。</p></div>
 <form class="filters" id="filters" role="search">
 <label class="search-box"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="sr-only">搜索配置名称、版本或架构</span><input id="search" type="search" placeholder="搜索系统、版本或架构…" autocomplete="off"><kbd>/</kbd></label>
 <label class="select-wrap"><span class="sr-only">架构</span><select id="architecture"><option value="all">全部架构</option><option value="aarch64">ARM64</option><option value="x86_64">x86_64</option><option value="i386">x86 · 32 位</option><option value="ppc">PowerPC</option></select></label>
-<label class="select-wrap"><span class="sr-only">验证状态</span><select id="status"><option value="all">全部状态</option><option value="verified">安装器已实测</option><option value="static">安装器待实测</option><option value="blocked">暂停下载</option></select></label>
+<label class="select-wrap"><span class="sr-only">验证状态</span><select id="status"><option value="all">全部状态</option><option value="verified">已验证</option><option value="static">待验证</option><option value="blocked">暂停下载</option></select></label>
 </form>
 <div class="results-heading"><p id="result-count" role="status" aria-live="polite">正在读取配置目录…</p><span>安装介质需自行准备</span></div>
 <div class="catalog-grid" id="results"></div>

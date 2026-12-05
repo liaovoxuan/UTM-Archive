@@ -5,18 +5,49 @@
   "architecture": "ppc",
   "backend": "QEMU / TCG",
   "description": "经典 PowerPC Mac 配置，保留对应年代的输入与机器设置。",
-  "note": "需自行准备对应的零售安装介质；安装前可能需在磁盘工具中格式化空盘。",
-  "status": "static",
-  "statusText": "结构检查通过；安装器待实测",
-  "source": "adespoton / utmconfigs · UTM Archive 修订",
-  "sourceUrl": "https://github.com/adespoton/utmconfigs",
+  "note": "需自行准备对应的零售安装介质；安装前可能需在磁盘工具中格式化空盘。 本次硬件、启动顺序、网络和输入设置已按用户授权对齐 MacD 的可用实例；只生成独立空盘，不复制已安装系统或变量状态。",
+  "status": "verified",
+  "statusText": "已验证（本机可用配置对照）",
+  "source": "UTM Archive · 本机可用实例配置对照",
+  "sourceUrl": "https://liaovoxuan.github.io/UTM-Archive/docs/macd-comparison.html",
   "license": "Unlicense",
-  "diskFile": "Images/Mac OS 9.2.2.qcow2",
-  "diskBytes": 2147483648,
-  "memoryMiB": 256,
+  "diskFile": "Data/disk-0.qcow2",
+  "diskBytes": 8589934592,
+  "memoryMiB": 512,
   "cores": 1,
   "changes": [
+    "按用户授权对齐本机已可用实例的配置参数",
+    "独立 UUID / MAC / 设备 ID；系统盘与容量分离，容量对齐、内容重新置空",
+    "安装介质留空，UEFI 使用 UTM 配套工厂固件，不复制实际 NVRAM / TPM"
+  ],
+  "updated": "2026-12-05",
+  "previousValidation": {
+    "statusText": "结构检查通过；安装器待实测"
+  },
+  "configurationVersion": 4,
+  "validation": {
+    "method": "working-local-config-match",
+    "date": "2026-12-05",
+    "user_authorized": true,
+    "reference": "Mac OS 9.2.2 PowerPC",
+    "coverage": [
+      "Mac OS 9.2.2"
+    ],
+    "guest_boot_retested": false
+  },
+  "previousChanges": [
     "保留既有修订设置；安装目标盘为空白盘；不带安装介质"
   ],
-  "updated": "2026-12-05"
+  "referenceComparison": {
+    "result": "matched",
+    "report": "docs/macd-comparison.json",
+    "reference": "Mac OS 9.2.2 PowerPC",
+    "excluded": [
+      "虚拟机 UUID、MAC 地址、设备 Identifier、名称、图标与说明",
+      "实际系统盘内容、盘文件名和宿主存储路径",
+      "安装介质挂载、现有 NVRAM / TPM / 保存状态和窗口状态"
+    ],
+    "capacity_matched": true,
+    "guest_boot_retested": false
+  }
 }

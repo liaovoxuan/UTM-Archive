@@ -6,6 +6,59 @@
 	<string>QEMU</string>
 	<key>ConfigurationVersion</key>
 	<integer>4</integer>
+	<key>System</key>
+	<dict>
+		<key>Architecture</key>
+		<string>i386</string>
+		<key>CPU</key>
+		<string>default</string>
+		<key>CPUCount</key>
+		<integer>1</integer>
+		<key>CPUFlagsAdd</key>
+		<array/>
+		<key>CPUFlagsRemove</key>
+		<array/>
+		<key>ForceMulticore</key>
+		<false/>
+		<key>JITCacheSize</key>
+		<integer>0</integer>
+		<key>MemorySize</key>
+		<integer>32</integer>
+		<key>Target</key>
+		<string>pc</string>
+	</dict>
+	<key>QEMU</key>
+	<dict>
+		<key>AdditionalArguments</key>
+		<array/>
+		<key>BalloonDevice</key>
+		<false/>
+		<key>DebugLog</key>
+		<false/>
+		<key>Hypervisor</key>
+		<false/>
+		<key>PS2Controller</key>
+		<true/>
+		<key>RNGDevice</key>
+		<true/>
+		<key>RTCLocalTime</key>
+		<false/>
+		<key>TPMDevice</key>
+		<false/>
+		<key>TSO</key>
+		<false/>
+		<key>UEFIBoot</key>
+		<false/>
+	</dict>
+	<key>Input</key>
+	<dict>
+		<key>MaximumUsbShare</key>
+		<integer>3</integer>
+		<key>UsbBusSupport</key>
+		<string>2.0</string>
+		<key>UsbSharing</key>
+		<false/>
+	</dict>
 	<key>Display</key>
 	<array>
 		<dict>
@@ -25,23 +78,9 @@
 	<array>
 		<dict>
 			<key>Identifier</key>
-			<string>FE306F6F-D34E-47AC-A3F0-7435A7395D14</string>
-			<key>ImageName</key>
-			<string>disk-0.qcow2</string>
+			<string>D835E638-181C-5C91-9425-05F0FBC2FA5B</string>
 			<key>ImageType</key>
-			<string>Disk</string>
-			<key>Interface</key>
-			<string>IDE</string>
-			<key>InterfaceVersion</key>
-			<integer>1</integer>
-			<key>ReadOnly</key>
-			<false/>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>B65B9E9C-FD9C-4603-B432-A4E7362BA17F</string>
-			<key>ImageType</key>
-			<string>Disk</string>
+			<string>CD</string>
 			<key>Interface</key>
 			<string>Floppy</string>
 			<key>InterfaceVersion</key>
@@ -51,7 +90,21 @@
 		</dict>
 		<dict>
 			<key>Identifier</key>
-			<string>D575B3A6-006B-40B4-B423-86492D4F8375</string>
+			<string>B0F6D6BC-2935-5667-8C21-FDAB4A98E777</string>
+			<key>ImageType</key>
+			<string>Disk</string>
+			<key>Interface</key>
+			<string>IDE</string>
+			<key>InterfaceVersion</key>
+			<integer>1</integer>
+			<key>ReadOnly</key>
+			<false/>
+			<key>ImageName</key>
+			<string>disk-0.qcow2</string>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>85C5ADA3-04C1-5545-8351-94839DAA7B15</string>
 			<key>ImageType</key>
 			<string>CD</string>
 			<key>Interface</key>
@@ -62,30 +115,6 @@
 			<true/>
 		</dict>
 	</array>
-	<key>Information</key>
-	<dict>
-		<key>Icon</key>
-		<string>windows-9x</string>
-		<key>IconCustom</key>
-		<false/>
-		<key>Name</key>
-		<string>Windows 3.11</string>
-		<key>Notes</key>
-		<string>从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。
-需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 先安装 MS-DOS，再安装 Windows 3.11；本包不含 DOS。
-安装器与操控通过（用户确认）</string>
-		<key>UUID</key>
-		<string>A49E4CEA-21D4-50A6-B83E-67F21BABDC98</string>
-	</dict>
-	<key>Input</key>
-	<dict>
-		<key>MaximumUsbShare</key>
-		<integer>3</integer>
-		<key>UsbBusSupport</key>
-		<string>Disabled</string>
-		<key>UsbSharing</key>
-		<false/>
-	</dict>
 	<key>Network</key>
 	<array>
 		<dict>
@@ -96,45 +125,11 @@
 			<key>MacAddress</key>
 			<string>02:a4:9e:4c:ea:21</string>
 			<key>Mode</key>
-			<string>Emulated</string>
+			<string>Shared</string>
 			<key>PortForward</key>
 			<array/>
 		</dict>
 	</array>
-	<key>QEMU</key>
-	<dict>
-		<key>AdditionalArguments</key>
-		<array/>
-		<key>BalloonDevice</key>
-		<false/>
-		<key>DebugLog</key>
-		<false/>
-		<key>Hypervisor</key>
-		<false/>
-		<key>PS2Controller</key>
-		<true/>
-		<key>RNGDevice</key>
-		<false/>
-		<key>RTCLocalTime</key>
-		<false/>
-		<key>TPMDevice</key>
-		<false/>
-		<key>TSO</key>
-		<false/>
-		<key>UEFIBoot</key>
-		<false/>
-	</dict>
-	<key>Serial</key>
-	<array/>
-	<key>Sharing</key>
-	<dict>
-		<key>ClipboardSharing</key>
-		<false/>
-		<key>DirectoryShareMode</key>
-		<string>None</string>
-		<key>DirectoryShareReadOnly</key>
-		<true/>
-	</dict>
 	<key>Sound</key>
 	<array>
 		<dict>
@@ -142,26 +137,31 @@
 			<string>sb16</string>
 		</dict>
 	</array>
-	<key>System</key>
+	<key>Sharing</key>
 	<dict>
-		<key>Architecture</key>
-		<string>i386</string>
-		<key>CPU</key>
-		<string>486</string>
-		<key>CPUCount</key>
-		<integer>1</integer>
-		<key>CPUFlagsAdd</key>
-		<array/>
-		<key>CPUFlagsRemove</key>
-		<array/>
-		<key>ForceMulticore</key>
+		<key>ClipboardSharing</key>
+		<true/>
+		<key>DirectoryShareMode</key>
+		<string>WebDAV</string>
+		<key>DirectoryShareReadOnly</key>
 		<false/>
-		<key>JITCacheSize</key>
-		<integer>0</integer>
-		<key>MemorySize</key>
-		<integer>32</integer>
-		<key>Target</key>
-		<string>pc</string>
+	</dict>
+	<key>Serial</key>
+	<array/>
+	<key>Information</key>
+	<dict>
+		<key>Name</key>
+		<string>Windows 3.11</string>
+		<key>UUID</key>
+		<string>A49E4CEA-21D4-50A6-B83E-67F21BABDC98</string>
+		<key>Icon</key>
+		<string>windows-9x</string>
+		<key>IconCustom</key>
+		<false/>
+		<key>Notes</key>
+		<string>从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。
+需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 先安装 MS-DOS，再安装 Windows 3.11；本包不含 DOS。 本次硬件、启动顺序、网络和输入设置已按用户授权对齐 MacD 的可用实例；只生成独立空盘，不复制已安装系统或变量状态。
+已验证（本机可用配置对照）</string>
 	</dict>
 </dict>
 </plist>

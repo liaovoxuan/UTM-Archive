@@ -6,101 +6,27 @@
 	<string>QEMU</string>
 	<key>ConfigurationVersion</key>
 	<integer>4</integer>
-	<key>Display</key>
-	<array>
-		<dict>
-			<key>DownscalingFilter</key>
-			<string>Linear</string>
-			<key>DynamicResolution</key>
-			<true/>
-			<key>Hardware</key>
-			<string>virtio-ramfb-gl</string>
-			<key>NativeResolution</key>
-			<false/>
-			<key>UpscalingFilter</key>
-			<string>Linear</string>
-		</dict>
-	</array>
-	<key>Drive</key>
-	<array>
-		<dict>
-			<key>Identifier</key>
-			<string>AD851EFB-7CC4-4121-9BFB-13C75CA50B3F</string>
-			<key>ImageName</key>
-			<string>disk-0.qcow2</string>
-			<key>ImageType</key>
-			<string>Disk</string>
-			<key>Interface</key>
-			<string>NVMe</string>
-			<key>InterfaceVersion</key>
-			<integer>1</integer>
-			<key>ReadOnly</key>
-			<false/>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>9C5DAC0E-C866-46F3-AEDE-0DD9F34E75A1</string>
-			<key>ImageType</key>
-			<string>CD</string>
-			<key>Interface</key>
-			<string>USB</string>
-			<key>InterfaceVersion</key>
-			<integer>1</integer>
-			<key>ReadOnly</key>
-			<true/>
-		</dict>
-		<dict>
-			<key>Identifier</key>
-			<string>4AB83CE9-0F70-4FD9-AD39-015DBCB777EE</string>
-			<key>ImageType</key>
-			<string>CD</string>
-			<key>Interface</key>
-			<string>USB</string>
-			<key>InterfaceVersion</key>
-			<integer>1</integer>
-			<key>ReadOnly</key>
-			<true/>
-		</dict>
-	</array>
-	<key>Information</key>
+	<key>System</key>
 	<dict>
-		<key>Icon</key>
-		<string>windows</string>
-		<key>IconCustom</key>
+		<key>Architecture</key>
+		<string>aarch64</string>
+		<key>CPU</key>
+		<string>default</string>
+		<key>CPUCount</key>
+		<integer>4</integer>
+		<key>CPUFlagsAdd</key>
+		<array/>
+		<key>CPUFlagsRemove</key>
+		<array/>
+		<key>ForceMulticore</key>
 		<false/>
-		<key>Name</key>
-		<string>Windows 11 · 图形加速实验配置</string>
-		<key>Notes</key>
-		<string>从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。
-需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 使用微软 ARM64 ISO；通过 UTM 单独下载并挂载 Windows 客户机工具。该 ARM64 图形加速配置已由用户实测确认；使用图形加速需安装相应驱动并选择支持的渲染器。
-安装器与操控通过（用户确认）</string>
-		<key>UUID</key>
-		<string>59751D05-B06D-5485-A675-69811998B09D</string>
+		<key>JITCacheSize</key>
+		<integer>0</integer>
+		<key>MemorySize</key>
+		<integer>8192</integer>
+		<key>Target</key>
+		<string>virt</string>
 	</dict>
-	<key>Input</key>
-	<dict>
-		<key>MaximumUsbShare</key>
-		<integer>3</integer>
-		<key>UsbBusSupport</key>
-		<string>3.0</string>
-		<key>UsbSharing</key>
-		<false/>
-	</dict>
-	<key>Network</key>
-	<array>
-		<dict>
-			<key>Hardware</key>
-			<string>virtio-net-pci</string>
-			<key>IsolateFromHost</key>
-			<false/>
-			<key>MacAddress</key>
-			<string>02:59:75:1d:05:b0</string>
-			<key>Mode</key>
-			<string>Emulated</string>
-			<key>PortForward</key>
-			<array/>
-		</dict>
-	</array>
 	<key>QEMU</key>
 	<dict>
 		<key>AdditionalArguments</key>
@@ -124,17 +50,86 @@
 		<key>UEFIBoot</key>
 		<true/>
 	</dict>
-	<key>Serial</key>
-	<array/>
-	<key>Sharing</key>
+	<key>Input</key>
 	<dict>
-		<key>ClipboardSharing</key>
+		<key>MaximumUsbShare</key>
+		<integer>3</integer>
+		<key>UsbBusSupport</key>
+		<string>3.0</string>
+		<key>UsbSharing</key>
 		<false/>
-		<key>DirectoryShareMode</key>
-		<string>None</string>
-		<key>DirectoryShareReadOnly</key>
-		<true/>
 	</dict>
+	<key>Display</key>
+	<array>
+		<dict>
+			<key>DownscalingFilter</key>
+			<string>Linear</string>
+			<key>DynamicResolution</key>
+			<true/>
+			<key>Hardware</key>
+			<string>virtio-ramfb-gl</string>
+			<key>NativeResolution</key>
+			<false/>
+			<key>UpscalingFilter</key>
+			<string>Linear</string>
+		</dict>
+	</array>
+	<key>Drive</key>
+	<array>
+		<dict>
+			<key>Identifier</key>
+			<string>8841DFDE-85C0-5E73-80CE-3F31D6D272AF</string>
+			<key>ImageType</key>
+			<string>CD</string>
+			<key>Interface</key>
+			<string>USB</string>
+			<key>InterfaceVersion</key>
+			<integer>1</integer>
+			<key>ReadOnly</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>8BA5626E-5628-5F2F-B978-1F8C818218DD</string>
+			<key>ImageType</key>
+			<string>Disk</string>
+			<key>Interface</key>
+			<string>NVMe</string>
+			<key>InterfaceVersion</key>
+			<integer>1</integer>
+			<key>ReadOnly</key>
+			<false/>
+			<key>ImageName</key>
+			<string>disk-0.qcow2</string>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>DF9B281B-B8DD-539A-A9AD-218F9118F997</string>
+			<key>ImageType</key>
+			<string>CD</string>
+			<key>Interface</key>
+			<string>USB</string>
+			<key>InterfaceVersion</key>
+			<integer>1</integer>
+			<key>ReadOnly</key>
+			<true/>
+		</dict>
+	</array>
+	<key>Network</key>
+	<array>
+		<dict>
+			<key>Hardware</key>
+			<string>virtio-net-pci</string>
+			<key>IsolateFromHost</key>
+			<false/>
+			<key>MacAddress</key>
+			<string>02:59:75:1d:05:b0</string>
+			<key>Mode</key>
+			<string>Shared</string>
+			<key>PortForward</key>
+			<array/>
+		</dict>
+	</array>
 	<key>Sound</key>
 	<array>
 		<dict>
@@ -142,26 +137,31 @@
 			<string>intel-hda</string>
 		</dict>
 	</array>
-	<key>System</key>
+	<key>Sharing</key>
 	<dict>
-		<key>Architecture</key>
-		<string>aarch64</string>
-		<key>CPU</key>
-		<string>default</string>
-		<key>CPUCount</key>
-		<integer>4</integer>
-		<key>CPUFlagsAdd</key>
-		<array/>
-		<key>CPUFlagsRemove</key>
-		<array/>
-		<key>ForceMulticore</key>
+		<key>ClipboardSharing</key>
+		<true/>
+		<key>DirectoryShareMode</key>
+		<string>WebDAV</string>
+		<key>DirectoryShareReadOnly</key>
 		<false/>
-		<key>JITCacheSize</key>
-		<integer>0</integer>
-		<key>MemorySize</key>
-		<integer>8192</integer>
-		<key>Target</key>
-		<string>virt</string>
+	</dict>
+	<key>Serial</key>
+	<array/>
+	<key>Information</key>
+	<dict>
+		<key>Name</key>
+		<string>Windows 11 · 图形加速实验配置</string>
+		<key>UUID</key>
+		<string>59751D05-B06D-5485-A675-69811998B09D</string>
+		<key>Icon</key>
+		<string>windows</string>
+		<key>IconCustom</key>
+		<false/>
+		<key>Notes</key>
+		<string>从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。
+需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 使用微软 ARM64 ISO；通过 UTM 单独下载并挂载 Windows 客户机工具。该 ARM64 图形加速配置已由用户实测确认；使用图形加速需安装相应驱动并选择支持的渲染器。 本次硬件、启动顺序、网络和输入设置已按用户授权对齐 MacD 的可用实例；只生成独立空盘，不复制已安装系统或变量状态。
+已验证（本机可用配置对照）</string>
 	</dict>
 </dict>
 </plist>

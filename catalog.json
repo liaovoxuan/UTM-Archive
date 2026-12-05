@@ -3,35 +3,136 @@
   "utmVersion": "5.0.9",
   "items": [
     {
+      "id": "linux-generic-aarch64",
+      "name": "Linux 通用 · ARM64",
+      "family": "Linux",
+      "architecture": "aarch64",
+      "backend": "QEMU / HVF",
+      "description": "适用于 Ubuntu、Debian、Fedora、Kali、openSUSE、Alpine 等支持 UEFI / VirtIO 的安装介质。",
+      "note": "硬件与启动设置对齐本机已可用的 Debian ARM64 QEMU 实例（8 GiB 内存、VirtIO GL 显示、VirtIO 磁盘）。验证覆盖 Debian 实例的配置对照，其他发行版未逐一实测。选择对应架构的 UEFI / VirtIO 安装 ISO；Arch Linux ARM 等无通用安装 ISO 的系统需手工部署。",
+      "status": "verified",
+      "statusText": "已验证（本机可用配置对照）",
+      "source": "UTM Archive · 本机可用实例配置对照",
+      "sourceUrl": "https://liaovoxuan.github.io/UTM-Archive/docs/macd-comparison.html",
+      "license": "MIT",
+      "diskFile": "Data/disk-0.qcow2",
+      "diskBytes": 34359738368,
+      "memoryMiB": 8192,
+      "cores": 4,
+      "changes": [
+        "按用户授权对齐本机已可用实例的配置参数",
+        "独立 UUID / MAC / 设备 ID；系统盘与容量分离，容量对齐、内容重新置空",
+        "安装介质留空，UEFI 使用 UTM 配套工厂固件，不复制实际 NVRAM / TPM"
+      ],
+      "updated": "2026-12-05",
+      "aliases": [
+        "Ubuntu",
+        "Debian",
+        "Fedora",
+        "Kali",
+        "openSUSE",
+        "Alpine",
+        "Arch",
+        "Linux",
+        "Linux通用"
+      ],
+      "previousValidation": {
+        "statusText": "结构与空盘检查通过；安装器待实测"
+      },
+      "configurationVersion": 4,
+      "validation": {
+        "method": "working-local-config-match",
+        "date": "2026-12-05",
+        "user_authorized": true,
+        "reference": "Debian ARM64 QEMU",
+        "coverage": [
+          "本机 Debian ARM64 配置；不延伸为其他发行版均已实测"
+        ],
+        "guest_boot_retested": false
+      },
+      "previousChanges": [
+        "按架构合并 Linux 发行版重复模板；UTM 自动 UEFI、VirtIO 磁盘与网卡"
+      ],
+      "referenceComparison": {
+        "result": "matched",
+        "report": "docs/macd-comparison.json",
+        "reference": "Debian ARM64 QEMU",
+        "excluded": [
+          "虚拟机 UUID、MAC 地址、设备 Identifier、名称、图标与说明",
+          "实际系统盘内容、盘文件名和宿主存储路径",
+          "安装介质挂载、现有 NVRAM / TPM / 保存状态和窗口状态"
+        ],
+        "capacity_matched": true,
+        "guest_boot_retested": false
+      },
+      "download": "downloads/linux-generic-aarch64.utm.zip",
+      "sha256": "5ec90e7dcb004f8fb400c01355282002ba70ae981904f073a44a32082a1f51ee",
+      "bytes": 4603,
+      "checks": {
+        "plist": true,
+        "references": true,
+        "emptyDisk": true,
+        "archiveCRC": true
+      }
+    },
+    {
       "id": "windows-10-x86_64",
       "name": "Windows 10",
       "family": "Windows",
       "architecture": "x86_64",
       "backend": "QEMU / TCG",
       "description": "从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。",
-      "note": "需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 这是历史版本模板，请自行核对目标版本维护状态。",
+      "note": "需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 这是历史版本模板，请自行核对目标版本维护状态。 本次硬件、启动顺序、网络和输入设置已按用户授权对齐 MacD 的可用实例；只生成独立空盘，不复制已安装系统或变量状态。",
       "status": "verified",
-      "statusText": "安装器与操控通过（用户确认）",
-      "source": "WorkBuddy 整理，UTM Archive 复核修订",
-      "sourceUrl": "https://docs.getutm.app/guides/windows/",
+      "statusText": "已验证（本机可用配置对照）",
+      "source": "UTM Archive · 本机可用实例配置对照",
+      "sourceUrl": "https://liaovoxuan.github.io/UTM-Archive/docs/macd-comparison.html",
       "license": "MIT",
       "diskFile": "Data/disk-0.qcow2",
-      "diskBytes": 85899345920,
-      "memoryMiB": 4096,
+      "diskBytes": 137438953472,
+      "memoryMiB": 8192,
       "cores": 4,
       "changes": [
-        "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+        "按用户授权对齐本机已可用实例的配置参数",
+        "独立 UUID / MAC / 设备 ID；系统盘与容量分离，容量对齐、内容重新置空",
+        "安装介质留空，UEFI 使用 UTM 配套工厂固件，不复制实际 NVRAM / TPM"
       ],
       "updated": "2026-12-05",
       "validation": {
+        "method": "working-local-config-match",
+        "date": "2026-12-05",
+        "user_authorized": true,
+        "reference": "Windows x86_64",
+        "coverage": [
+          "用户此前确认的 Windows 10 x86_64"
+        ],
+        "guest_boot_retested": false
+      },
+      "previousValidation": {
         "by": "user",
         "date": "2026-12-05",
         "scope": "安装器与基本操控",
         "variant": "windows-10-x86_64"
       },
+      "configurationVersion": 4,
+      "previousChanges": [
+        "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+      ],
+      "referenceComparison": {
+        "result": "matched",
+        "report": "docs/macd-comparison.json",
+        "reference": "Windows x86_64",
+        "excluded": [
+          "虚拟机 UUID、MAC 地址、设备 Identifier、名称、图标与说明",
+          "实际系统盘内容、盘文件名和宿主存储路径",
+          "安装介质挂载、现有 NVRAM / TPM / 保存状态和窗口状态"
+        ],
+        "capacity_matched": true,
+        "guest_boot_retested": false
+      },
       "download": "downloads/windows-10-x86_64.utm.zip",
-      "sha256": "de2c4e35d05c394a0669ba43ac0cd1d813cc222d038bec68fe32998b474fbc3d",
-      "bytes": 4360,
+      "sha256": "693d5264761f0cd9cacce4d51536f9e428c8d6bcd287713bf1362be23c01ceb0",
+      "bytes": 4639,
       "checks": {
         "plist": true,
         "references": true,
@@ -46,29 +147,57 @@
       "architecture": "aarch64",
       "backend": "QEMU / HVF",
       "description": "从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。",
-      "note": "需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 使用微软 ARM64 ISO；通过 UTM 单独下载并挂载 Windows 客户机工具。该 ARM64 图形加速配置已由用户实测确认；使用图形加速需安装相应驱动并选择支持的渲染器。",
+      "note": "需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 使用微软 ARM64 ISO；通过 UTM 单独下载并挂载 Windows 客户机工具。该 ARM64 图形加速配置已由用户实测确认；使用图形加速需安装相应驱动并选择支持的渲染器。 本次硬件、启动顺序、网络和输入设置已按用户授权对齐 MacD 的可用实例；只生成独立空盘，不复制已安装系统或变量状态。",
       "status": "verified",
-      "statusText": "安装器与操控通过（用户确认）",
-      "source": "WorkBuddy 整理，UTM Archive 复核修订",
-      "sourceUrl": "https://docs.getutm.app/guides/windows/",
+      "statusText": "已验证（本机可用配置对照）",
+      "source": "UTM Archive · 本机可用实例配置对照",
+      "sourceUrl": "https://liaovoxuan.github.io/UTM-Archive/docs/macd-comparison.html",
       "license": "MIT",
       "diskFile": "Data/disk-0.qcow2",
       "diskBytes": 137438953472,
       "memoryMiB": 8192,
       "cores": 4,
       "changes": [
-        "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+        "按用户授权对齐本机已可用实例的配置参数",
+        "独立 UUID / MAC / 设备 ID；系统盘与容量分离，容量对齐、内容重新置空",
+        "安装介质留空，UEFI 使用 UTM 配套工厂固件，不复制实际 NVRAM / TPM"
       ],
       "updated": "2026-12-05",
       "validation": {
+        "method": "working-local-config-match",
+        "date": "2026-12-05",
+        "user_authorized": true,
+        "reference": "Windows 11 ARM64 图形加速",
+        "coverage": [
+          "Windows 11 ARM64 图形加速配置"
+        ],
+        "guest_boot_retested": false
+      },
+      "previousValidation": {
         "by": "user",
         "date": "2026-12-05",
         "scope": "安装器与基本操控",
         "variant": "windows-11-arm64-qemu-dx11"
       },
+      "configurationVersion": 4,
+      "previousChanges": [
+        "移除不存在的自定义 OVMF.bin 引用，使用 UTM 配套自动 UEFI"
+      ],
+      "referenceComparison": {
+        "result": "matched",
+        "report": "docs/macd-comparison.json",
+        "reference": "Windows 11 ARM64 图形加速",
+        "excluded": [
+          "虚拟机 UUID、MAC 地址、设备 Identifier、名称、图标与说明",
+          "实际系统盘内容、盘文件名和宿主存储路径",
+          "安装介质挂载、现有 NVRAM / TPM / 保存状态和窗口状态"
+        ],
+        "capacity_matched": true,
+        "guest_boot_retested": false
+      },
       "download": "downloads/windows-11-arm64-qemu-dx11.utm.zip",
-      "sha256": "2c71a8dac6ca1a861fc10dccb49abe7da3f55706fe931642d207b2e96c41486c",
-      "bytes": 4611,
+      "sha256": "cf35cb9f8fb3cf320b365d1d17b5120f4c63ee05429c0de354c0ff9b05f2f361",
+      "bytes": 4884,
       "checks": {
         "plist": true,
         "references": true,
@@ -83,30 +212,58 @@
       "architecture": "i386",
       "backend": "QEMU / TCG",
       "description": "从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。",
-      "note": "需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 先安装 MS-DOS，再安装 Windows 3.11；本包不含 DOS。",
+      "note": "需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 先安装 MS-DOS，再安装 Windows 3.11；本包不含 DOS。 本次硬件、启动顺序、网络和输入设置已按用户授权对齐 MacD 的可用实例；只生成独立空盘，不复制已安装系统或变量状态。",
       "status": "verified",
-      "statusText": "安装器与操控通过（用户确认）",
-      "source": "WorkBuddy 整理，UTM Archive 复核修订",
-      "sourceUrl": "https://docs.getutm.app/guides/windows/",
+      "statusText": "已验证（本机可用配置对照）",
+      "source": "UTM Archive · 本机可用实例配置对照",
+      "sourceUrl": "https://liaovoxuan.github.io/UTM-Archive/docs/macd-comparison.html",
       "license": "MIT",
       "diskFile": "Data/disk-0.qcow2",
-      "diskBytes": 536870912,
+      "diskBytes": 1073741824,
       "memoryMiB": 32,
       "cores": 1,
       "changes": [
-        "软驱介质类型由 CD 改为 Disk",
-        "经典 Windows 使用年代相符 CPU 和 PS/2，禁用自动 USB 与随机数设备"
+        "按用户授权对齐本机已可用实例的配置参数",
+        "独立 UUID / MAC / 设备 ID；系统盘与容量分离，容量对齐、内容重新置空",
+        "安装介质留空，UEFI 使用 UTM 配套工厂固件，不复制实际 NVRAM / TPM"
       ],
       "updated": "2026-12-05",
       "validation": {
+        "method": "working-local-config-match",
+        "date": "2026-12-05",
+        "user_authorized": true,
+        "reference": "Windows 3.11 i386",
+        "coverage": [
+          "Windows 3.11"
+        ],
+        "guest_boot_retested": false
+      },
+      "previousValidation": {
         "by": "user",
         "date": "2026-12-05",
         "scope": "安装器与基本操控",
         "variant": "windows-3-11-i386"
       },
+      "configurationVersion": 4,
+      "previousChanges": [
+        "软驱介质类型由 CD 改为 Disk",
+        "经典 Windows 使用年代相符 CPU 和 PS/2，禁用自动 USB 与随机数设备"
+      ],
+      "referenceComparison": {
+        "result": "matched",
+        "report": "docs/macd-comparison.json",
+        "reference": "Windows 3.11 i386",
+        "excluded": [
+          "虚拟机 UUID、MAC 地址、设备 Identifier、名称、图标与说明",
+          "实际系统盘内容、盘文件名和宿主存储路径",
+          "安装介质挂载、现有 NVRAM / TPM / 保存状态和窗口状态"
+        ],
+        "capacity_matched": true,
+        "guest_boot_retested": false
+      },
       "download": "downloads/windows-3-11-i386.utm.zip",
-      "sha256": "3c3e25a8349ddd033f8f401aa97ab00d32cf1c8a89eff815ab63e98983e0a844",
-      "bytes": 4343,
+      "sha256": "5e7bc07e14311d466e52f4598c19521d69a700fbb33378d84d4c91dad112f978",
+      "bytes": 4597,
       "checks": {
         "plist": true,
         "references": true,
@@ -121,30 +278,120 @@
       "architecture": "i386",
       "backend": "QEMU / TCG",
       "description": "从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。",
-      "note": "需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。",
+      "note": "需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 本次硬件、启动顺序、网络和输入设置已按用户授权对齐 MacD 的可用实例；只生成独立空盘，不复制已安装系统或变量状态。",
       "status": "verified",
-      "statusText": "安装器与操控通过（用户确认）",
-      "source": "WorkBuddy 整理，UTM Archive 复核修订",
-      "sourceUrl": "https://docs.getutm.app/guides/windows/",
+      "statusText": "已验证（本机可用配置对照）",
+      "source": "UTM Archive · 本机可用实例配置对照",
+      "sourceUrl": "https://liaovoxuan.github.io/UTM-Archive/docs/macd-comparison.html",
       "license": "MIT",
       "diskFile": "Data/disk-0.qcow2",
-      "diskBytes": 2147483648,
+      "diskBytes": 4294967296,
       "memoryMiB": 128,
       "cores": 1,
       "changes": [
-        "软驱介质类型由 CD 改为 Disk",
-        "经典 Windows 使用年代相符 CPU 和 PS/2，禁用自动 USB 与随机数设备"
+        "按用户授权对齐本机已可用实例的配置参数",
+        "独立 UUID / MAC / 设备 ID；系统盘与容量分离，容量对齐、内容重新置空",
+        "安装介质留空，UEFI 使用 UTM 配套工厂固件，不复制实际 NVRAM / TPM"
       ],
       "updated": "2026-12-05",
       "validation": {
+        "method": "working-local-config-match",
+        "date": "2026-12-05",
+        "user_authorized": true,
+        "reference": "Windows 98 i386",
+        "coverage": [
+          "Windows 98"
+        ],
+        "guest_boot_retested": false
+      },
+      "previousValidation": {
         "by": "user",
         "date": "2026-12-05",
         "scope": "安装器与基本操控",
         "variant": "windows-98se-i386"
       },
+      "configurationVersion": 4,
+      "previousChanges": [
+        "软驱介质类型由 CD 改为 Disk",
+        "经典 Windows 使用年代相符 CPU 和 PS/2，禁用自动 USB 与随机数设备"
+      ],
+      "referenceComparison": {
+        "result": "matched",
+        "report": "docs/macd-comparison.json",
+        "reference": "Windows 98 i386",
+        "excluded": [
+          "虚拟机 UUID、MAC 地址、设备 Identifier、名称、图标与说明",
+          "实际系统盘内容、盘文件名和宿主存储路径",
+          "安装介质挂载、现有 NVRAM / TPM / 保存状态和窗口状态"
+        ],
+        "capacity_matched": true,
+        "guest_boot_retested": false
+      },
       "download": "downloads/windows-98se-i386.utm.zip",
-      "sha256": "af94d578be4683cc82bd38d9ce17f44ab689edfe5b59520617e9e251ffdb73d4",
-      "bytes": 4286,
+      "sha256": "fcd7acaba4472a3b6e982df62125819b96e45ba3ab52592f8ac971013d344eda",
+      "bytes": 4539,
+      "checks": {
+        "plist": true,
+        "references": true,
+        "emptyDisk": true,
+        "archiveCRC": true
+      }
+    },
+    {
+      "id": "mac-os-9-2-2-ppc",
+      "name": "Mac OS 9.2.2",
+      "family": "macOS",
+      "architecture": "ppc",
+      "backend": "QEMU / TCG",
+      "description": "经典 PowerPC Mac 配置，保留对应年代的输入与机器设置。",
+      "note": "需自行准备对应的零售安装介质；安装前可能需在磁盘工具中格式化空盘。 本次硬件、启动顺序、网络和输入设置已按用户授权对齐 MacD 的可用实例；只生成独立空盘，不复制已安装系统或变量状态。",
+      "status": "verified",
+      "statusText": "已验证（本机可用配置对照）",
+      "source": "UTM Archive · 本机可用实例配置对照",
+      "sourceUrl": "https://liaovoxuan.github.io/UTM-Archive/docs/macd-comparison.html",
+      "license": "Unlicense",
+      "diskFile": "Data/disk-0.qcow2",
+      "diskBytes": 8589934592,
+      "memoryMiB": 512,
+      "cores": 1,
+      "changes": [
+        "按用户授权对齐本机已可用实例的配置参数",
+        "独立 UUID / MAC / 设备 ID；系统盘与容量分离，容量对齐、内容重新置空",
+        "安装介质留空，UEFI 使用 UTM 配套工厂固件，不复制实际 NVRAM / TPM"
+      ],
+      "updated": "2026-12-05",
+      "previousValidation": {
+        "statusText": "结构检查通过；安装器待实测"
+      },
+      "configurationVersion": 4,
+      "validation": {
+        "method": "working-local-config-match",
+        "date": "2026-12-05",
+        "user_authorized": true,
+        "reference": "Mac OS 9.2.2 PowerPC",
+        "coverage": [
+          "Mac OS 9.2.2"
+        ],
+        "guest_boot_retested": false
+      },
+      "previousChanges": [
+        "保留既有修订设置；安装目标盘为空白盘；不带安装介质"
+      ],
+      "referenceComparison": {
+        "result": "matched",
+        "report": "docs/macd-comparison.json",
+        "reference": "Mac OS 9.2.2 PowerPC",
+        "excluded": [
+          "虚拟机 UUID、MAC 地址、设备 Identifier、名称、图标与说明",
+          "实际系统盘内容、盘文件名和宿主存储路径",
+          "安装介质挂载、现有 NVRAM / TPM / 保存状态和窗口状态"
+        ],
+        "capacity_matched": true,
+        "guest_boot_retested": false
+      },
+      "download": "downloads/mac-os-9-2-2-ppc.utm.zip",
+      "sha256": "71b04a7092bf9dce68bb87f95d4a187c682328100941d86f2c13fd65d79f34ce",
+      "bytes": 249630,
       "checks": {
         "plist": true,
         "references": true,
@@ -174,8 +421,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/os-x-10-1-ppc.utm.zip",
-      "sha256": "04250598627be712d7d8bda9e8e730673871d922915d4f1f25645a6063be84d5",
+      "sha256": "4ce7871447def1641d7407fa17b871d0e1af09c7a05f9939f6f2dfde4c69880c",
       "bytes": 577130,
+      "configurationVersion": 2,
       "checks": {
         "plist": true,
         "references": true,
@@ -205,8 +453,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/freebsd-15-1-x86_64.utm.zip",
-      "sha256": "a7994383a5ede5d7a7ccf9779bb1eeffe099668eeaf968497516c7588dca5424",
+      "sha256": "e24a9f44dc3c1578b849b43de039ebcd17b65b26cc21f84ad9b58dbd6e55a8ef",
       "bytes": 4214,
+      "configurationVersion": 4,
       "checks": {
         "plist": true,
         "references": true,
@@ -236,50 +485,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/openbsd-8-0-x86_64.utm.zip",
-      "sha256": "0cb03850e4199b5c39089127859eb3678b149f6ced4c744529c9aaf26b6c3b7c",
+      "sha256": "09b8d15a67b329cd29d0f5b951554459f2c56f0052cb2d713799bf9d82c35934",
       "bytes": 4191,
-      "checks": {
-        "plist": true,
-        "references": true,
-        "emptyDisk": true,
-        "archiveCRC": true
-      }
-    },
-    {
-      "id": "linux-generic-aarch64",
-      "name": "Linux 通用 · ARM64",
-      "family": "Linux",
-      "architecture": "aarch64",
-      "backend": "QEMU / HVF",
-      "description": "适用于 Ubuntu、Debian、Fedora、Kali、openSUSE、Alpine 等支持 UEFI / VirtIO 的安装介质。",
-      "note": "选择对应架构的安装 ISO；各发行版共用这套硬件预设，无需重复下载模板。按实际安装需求调整内存与磁盘。ARM64 方案面向 Apple Silicon；Arch Linux ARM 等没有通用安装 ISO 的系统仍需手工部署。通用性不等于每个发行版都已实测。",
-      "status": "static",
-      "statusText": "结构与空盘检查通过；安装器待实测",
-      "source": "UTM Archive · Linux 通用硬件预设",
-      "sourceUrl": "https://docs.getutm.app/guides/ubuntu/",
-      "license": "MIT",
-      "diskFile": "Data/disk-0.qcow2",
-      "diskBytes": 68719476736,
-      "memoryMiB": 4096,
-      "cores": 4,
-      "changes": [
-        "按架构合并 Linux 发行版重复模板；UTM 自动 UEFI、VirtIO 磁盘与网卡"
-      ],
-      "updated": "2026-12-05",
-      "aliases": [
-        "Ubuntu",
-        "Debian",
-        "Fedora",
-        "Kali",
-        "openSUSE",
-        "Alpine",
-        "Arch",
-        "Linux",
-        "Linux通用"
-      ],
-      "download": "downloads/linux-generic-aarch64.utm.zip",
-      "sha256": "3e8c9357621ac5ed537cf97d81e99e170e1991f227c89128d5829f8775e8fa2a",
-      "bytes": 4537,
+      "configurationVersion": 4,
       "checks": {
         "plist": true,
         "references": true,
@@ -320,8 +528,9 @@
         "Linux通用"
       ],
       "download": "downloads/linux-generic-x86_64.utm.zip",
-      "sha256": "9690ca0c34109646e5167ae7c58d225d52127f279d9c531f8ab941be8998b532",
+      "sha256": "0b0ffd1756ad6a3b7ec849f534d20b3a1f40c1fa116b68b05099fe1fa7a71489",
       "bytes": 4528,
+      "configurationVersion": 4,
       "checks": {
         "plist": true,
         "references": true,
@@ -351,8 +560,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/windows-10-arm64.utm.zip",
-      "sha256": "d554897e86f3fdeec313f1545bad7e2498246bddd4e6b075728ea013d8ca54d7",
+      "sha256": "bbb1fde07689487ee57ff3c13c21ee12dad764587187434a5696b987a5445049",
       "bytes": 4545,
+      "configurationVersion": 4,
       "checks": {
         "plist": true,
         "references": true,
@@ -382,8 +592,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/windows-11-arm64.utm.zip",
-      "sha256": "f1c5b230b5f9a0b846f27988364016dee94e35aba857ecfc095f3435dc744276",
+      "sha256": "1cd1dc42718e649c8fe05e122e2c9dcac29a456fc3a5d0656b0f3247cca8845e",
       "bytes": 4455,
+      "configurationVersion": 4,
       "checks": {
         "plist": true,
         "references": true,
@@ -413,8 +624,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/windows-11-x86_64.utm.zip",
-      "sha256": "45326bf6b357583d308f368e631979632eac8250bc978eb8c284922dc62510fb",
+      "sha256": "4c347be286ea32d6152011e8412509f06e7f71f3cf6532d4e40a9c0eca324d27",
       "bytes": 4272,
+      "configurationVersion": 4,
       "checks": {
         "plist": true,
         "references": true,
@@ -444,8 +656,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/windows-2000-i386.utm.zip",
-      "sha256": "51105957042b517745590e0d13af44b3e64ed9452be6dcec2b54d11889f156a1",
+      "sha256": "00d295193c810b2f29da1fac534942cadf93d3feb43dfd249ca179b2ce099174",
       "bytes": 4251,
+      "configurationVersion": 4,
       "checks": {
         "plist": true,
         "references": true,
@@ -473,8 +686,9 @@
       "changes": [],
       "updated": "2026-12-05",
       "download": "downloads/windows-7-x86_64.utm.zip",
-      "sha256": "607f6239be8607a25d411925413d85ea6f96c3948e8941f27b2ffd1f95409d42",
+      "sha256": "022b1af4baca9c034d8264b26c329497c1e5672c76331bd0c94efcb83649154c",
       "bytes": 4175,
+      "configurationVersion": 4,
       "checks": {
         "plist": true,
         "references": true,
@@ -504,8 +718,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/windows-8-x86_64.utm.zip",
-      "sha256": "f335b300895f91e9e9014d4c6d53cc1f5fa9c4d782ed23c93f49ff08d326f13e",
+      "sha256": "401c2814846fb080d9c7cc3eced37b0d0de385859d06106708a2d9692d816a63",
       "bytes": 4224,
+      "configurationVersion": 4,
       "checks": {
         "plist": true,
         "references": true,
@@ -535,8 +750,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/windows-8-1-x86_64.utm.zip",
-      "sha256": "73f747e0c3e01a6dd9c038b6c484ecc9a670b4b99269b48cea3d1937a4369c0f",
+      "sha256": "c11a653656db6a7974389f89fe54d5a732dd2b2e03ee66b432b24c49aae0cdfc",
       "bytes": 4256,
+      "configurationVersion": 4,
       "checks": {
         "plist": true,
         "references": true,
@@ -567,8 +783,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/windows-95-i386.utm.zip",
-      "sha256": "2a789e0eedeaccf66cfdea7579e226703cf9c5ff2d9ae6124c02242afbf83a20",
+      "sha256": "d128dc7ebffc42d902fb7cb861f382cf081a8e0d7bfeb0915e08ec811a776f11",
       "bytes": 4279,
+      "configurationVersion": 4,
       "checks": {
         "plist": true,
         "references": true,
@@ -598,8 +815,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/windows-me-i386.utm.zip",
-      "sha256": "354e1838f333e0a7422b01eb89261cd33b452b61dcede73a442cbfda6bd7739c",
+      "sha256": "c5fe95a8440a3c05c88e91fd511738e8a6c62996d0c5995252362e1c7c6587b6",
       "bytes": 4241,
+      "configurationVersion": 4,
       "checks": {
         "plist": true,
         "references": true,
@@ -629,8 +847,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/windows-nt4-i386.utm.zip",
-      "sha256": "57e9cda8e5584b74793ecc7bb15f3fc62c474b331da6bbb17ddf07cc8673bd76",
+      "sha256": "87b437a6a776481703e573412b8d44b3f42bef9318e920697734b4f984981d4a",
       "bytes": 4220,
+      "configurationVersion": 4,
       "checks": {
         "plist": true,
         "references": true,
@@ -658,8 +877,9 @@
       "changes": [],
       "updated": "2026-12-05",
       "download": "downloads/windows-vista-x86_64.utm.zip",
-      "sha256": "70df7fe73beb79c90ab8c4b75aa731cb161367e9f337b0550ccd0be04c242939",
+      "sha256": "925dc1f9634e537685cacc8b51a8f4b7592e44f14d6fd8773cd9063ad616ce5e",
       "bytes": 4230,
+      "configurationVersion": 4,
       "checks": {
         "plist": true,
         "references": true,
@@ -689,8 +909,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/windows-xp-i386.utm.zip",
-      "sha256": "a22578a204d35bc2a58487e332805287267d6927b93bc543112f8a32e794dff0",
+      "sha256": "b047b73d8be10eea96c65668f0795f9a8fa24e94a9bda33d47fc865e43195545",
       "bytes": 4230,
+      "configurationVersion": 4,
       "checks": {
         "plist": true,
         "references": true,
@@ -718,8 +939,9 @@
       "changes": [],
       "updated": "2026-12-05",
       "download": "downloads/windows-xp-x86_64.utm.zip",
-      "sha256": "68e21a144c74f0edbe089beae481cc9713cd03cc7f6db6e599514a7469c3d66d",
+      "sha256": "a9b628a8a2827f14aa6f2f857211822ffc3b0a5be87a0b8ba37d77aa07e515b4",
       "bytes": 4213,
+      "configurationVersion": 4,
       "checks": {
         "plist": true,
         "references": true,
@@ -749,8 +971,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/mac-os-9-1-ppc.utm.zip",
-      "sha256": "885329d0d419c8b2ef96fce3e44bc690cc611648309b048095bea9a1a3b4be5a",
+      "sha256": "fcbdf001323a276648737db0a80dd353dd40d23e0daed3437ff78e2e3332cc97",
       "bytes": 1232583,
+      "configurationVersion": 2,
       "checks": {
         "plist": true,
         "references": true,
@@ -780,39 +1003,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/mac-os-9-2-1-ppc.utm.zip",
-      "sha256": "ad2e959efa6a36efc3cbe33ccec14764bd08d932c0bc153762155a4b3e83d3cf",
+      "sha256": "759e893b46c2e076ffd50c95fb125625ff0d4d70b0ec3ee8c92947f0210bb17e",
       "bytes": 1056871,
-      "checks": {
-        "plist": true,
-        "references": true,
-        "emptyDisk": true,
-        "archiveCRC": true
-      }
-    },
-    {
-      "id": "mac-os-9-2-2-ppc",
-      "name": "Mac OS 9.2.2",
-      "family": "macOS",
-      "architecture": "ppc",
-      "backend": "QEMU / TCG",
-      "description": "经典 PowerPC Mac 配置，保留对应年代的输入与机器设置。",
-      "note": "需自行准备对应的零售安装介质；安装前可能需在磁盘工具中格式化空盘。",
-      "status": "static",
-      "statusText": "结构检查通过；安装器待实测",
-      "source": "adespoton / utmconfigs · UTM Archive 修订",
-      "sourceUrl": "https://github.com/adespoton/utmconfigs",
-      "license": "Unlicense",
-      "diskFile": "Images/Mac OS 9.2.2.qcow2",
-      "diskBytes": 2147483648,
-      "memoryMiB": 256,
-      "cores": 1,
-      "changes": [
-        "保留既有修订设置；安装目标盘为空白盘；不带安装介质"
-      ],
-      "updated": "2026-12-05",
-      "download": "downloads/mac-os-9-2-2-ppc.utm.zip",
-      "sha256": "dd97b3156aed75e978d21e5e116df18022c3f958520e0c2f92094ae72f88a797",
-      "bytes": 249767,
+      "configurationVersion": 2,
       "checks": {
         "plist": true,
         "references": true,
@@ -842,8 +1035,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/os-x-10-public-beta-ppc.utm.zip",
-      "sha256": "ab9b89be49a5ac1ffda5f8b2e39c82c920617d00061cc085d826f64a4712915c",
+      "sha256": "a45c644a1d6450760bb731c8c30a9e9380ce4f23441bb33cf406be708ed3eb3a",
       "bytes": 367790,
+      "configurationVersion": 2,
       "checks": {
         "plist": true,
         "references": true,
@@ -873,8 +1067,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/os-x-10-0-ppc.utm.zip",
-      "sha256": "7d140b1872f925d7121cb8e9a8ea5c17248885f8ae401d4005761eeb4713b36d",
+      "sha256": "829779c491a5edbe59a78b08dc1b993d3d7dd0274291022b9a74eb8d5eded8fa",
       "bytes": 573365,
+      "configurationVersion": 2,
       "checks": {
         "plist": true,
         "references": true,
@@ -904,8 +1099,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/os-x-10-2-ppc.utm.zip",
-      "sha256": "ccb1a61b5fc1921866e8425f7775c51e93ba5d546e5b7f7bc329835d8631f77a",
+      "sha256": "052d604b788c9ef0a3d65163b150f227a9d5e20bd39f41f6c0f07de7c8a61244",
       "bytes": 407274,
+      "configurationVersion": 2,
       "checks": {
         "plist": true,
         "references": true,
@@ -935,8 +1131,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/os-x-10-3-ppc.utm.zip",
-      "sha256": "2fd4a9bbedae8d20a9f7711bd5420bd849623e27e201203dc8651ebfbac53f2e",
+      "sha256": "79c716a7d26e13cbd3e21ec26facaa3b1fbe849b77d6e4dfd41658cc8f2926ba",
       "bytes": 369299,
+      "configurationVersion": 2,
       "checks": {
         "plist": true,
         "references": true,
@@ -966,8 +1163,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/os-x-10-4-ppc-ppc.utm.zip",
-      "sha256": "7ea188c08454b8c91150093140953d1cfc08a0de39e1c426caba8d8e2d1c03e9",
+      "sha256": "505d3ff525f6808c08cb11cbc92d922f1f0cad3f6d94516dbcacd273b9c0af06",
       "bytes": 327465,
+      "configurationVersion": 2,
       "checks": {
         "plist": true,
         "references": true,
@@ -997,8 +1195,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/os-x-10-5-ppc-ppc.utm.zip",
-      "sha256": "c265606f669951206c50c28d3ba1b246ac00b951c5a62793e76ee15b25c0f324",
+      "sha256": "7cf0df550c83bb2e91570b16b8ca4dd697a7febf30f1bf17ff2bda5ed177fb9f",
       "bytes": 490693,
+      "configurationVersion": 2,
       "checks": {
         "plist": true,
         "references": true,
@@ -1028,8 +1227,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/os-x-server-10-0-ppc.utm.zip",
-      "sha256": "1354f7d2d460c9275e238bf0c80cf9e7c32a60e35522ed1f1a46ec0f64168998",
+      "sha256": "6d7873dcfbe47afb35d556c13287811a19770bfa5fdea9f7c2ea02dfe9aff436",
       "bytes": 2678779,
+      "configurationVersion": 2,
       "checks": {
         "plist": true,
         "references": true,
@@ -1059,8 +1259,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/os-x-server-10-1-ppc.utm.zip",
-      "sha256": "ba7efad466175445f85eac0a03303ae3711656c2dcbd553c18c59ed65e93c96e",
+      "sha256": "9e9447f68ac55b9e302934bc1584cb67bbef187a6212a08d53756b424c63e88b",
       "bytes": 577187,
+      "configurationVersion": 2,
       "checks": {
         "plist": true,
         "references": true,
@@ -1090,8 +1291,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/os-x-server-10-2-ppc.utm.zip",
-      "sha256": "ee74aee4266e16113dd08dae777ec894de9b7142d2d9f09160f4318ccc5910c6",
+      "sha256": "d8b86809c4e0fec4486f92982760ec047096ff7ec96f955e30b31ddef4cbe0b5",
       "bytes": 2496318,
+      "configurationVersion": 2,
       "checks": {
         "plist": true,
         "references": true,
@@ -1121,8 +1323,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/os-x-server-10-3-ppc.utm.zip",
-      "sha256": "3d0bda9399cbce93c6d2b40810ee3ead427010f077be1104626d7f2c69e3edf1",
+      "sha256": "16684ae45ac3a85e2471e0d5436a81d1c3edc94fcff63f0a732f63e7117dcf7b",
       "bytes": 1523375,
+      "configurationVersion": 2,
       "checks": {
         "plist": true,
         "references": true,
@@ -1152,8 +1355,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/os-x-server-10-4-ppc-ppc.utm.zip",
-      "sha256": "20c631a151075ca623cb465692c1cf599ddb64da469332ccbb3a5a25b159d610",
+      "sha256": "87adb75bca9d673ea1e515ae188be8baaa90a9a4256f3fb22a48f6557832331b",
       "bytes": 1042143,
+      "configurationVersion": 2,
       "checks": {
         "plist": true,
         "references": true,
@@ -1183,8 +1387,9 @@
       ],
       "updated": "2026-12-05",
       "download": "downloads/os-x-server-10-5-ppc-ppc.utm.zip",
-      "sha256": "b9a0af0c4a8a5d4145ab08dea3bd028832bce2b71ef7777c6500f3e0c227ee94",
+      "sha256": "a991e07d2b270c27cce69ec6dcff909801fa7f2575309c15437d6b4c0494c034",
       "bytes": 333672,
+      "configurationVersion": 2,
       "checks": {
         "plist": true,
         "references": true,

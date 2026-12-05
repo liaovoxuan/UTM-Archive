@@ -6,13 +6,17 @@
     "active_downloads": 37,
     "linux_templates": 2,
     "legacy_downloads_verified": 17,
-    "user_confirmed_variants": 5,
+    "user_confirmed_variants": "Puma remains user-confirmed; six profiles aligned with user-authorized working-local references",
     "linux_filter": "two generic templates",
     "ubuntu_search": "two generic templates",
-    "verified_filter": "four confirmed Windows variants plus Puma",
+    "verified_filter": "7 entries: six reference matches plus Puma",
     "submission_page": "upload link, GitHub account requirement and reviewer queue visibly checked",
     "submission_form": "required .zip upload field, fixed pending labels, owner assignment; no auto-publish workflow",
     "review_zip_tests": "4 tests passed; accepts pure config, rejects disks/installers, traversal, host paths",
-    "browser_console": "no errors or warnings observed"
+    "browser_console": "no errors or warnings observed",
+    "macd_source_configs": "six raw source config hashes unchanged; no installed disk data copied",
+    "macd_release_archives": "all six actual downloaded-package configs match recorded hardware/boot profiles",
+    "reference_detail": "method and Debian coverage visibly checked; no repeat boot test claimed",
+    "comparison_unit_tests": "5 tests passed: identity exclusions do not hide memory, GPU, network, input, boot-order, capacity or schema differences"
   }
 }
