@@ -114,8 +114,8 @@ def main():
     report={'date':'2026-12-05','basis':'User confirms working MacD VMs; explicitly authorizes aligning Archive templates and marking matching profiles verified.',
             'local_instances_found':len(inventory),'sources_untouched':True,'installed_disks_copied':False,'excluded_from_equality':EXCLUDED,
             'equality_includes':['backend / architecture / CPU / flags / core count / memory / JIT','QEMU boot options and extra arguments','display / input / sound','ordered drive types, interfaces, interface versions, read-only flags, target capacity','network settings except MAC, sharing modes, serial devices'],
-            'unmapped':[{'reference':'Ubuntu / Ubuntu Live / Kali 的三个 Apple 后端实例','reason':'现有 Linux 通用 ARM64 包是 QEMU 后端，不能跨后端继承验证；不按发行版重复增加模板。'},
-                        {'reference':'macOS Apple 后端实例','reason':'当前 Archive 没有对应 Apple macOS 模板；不把它套用到 Intel macOS。'},
+            'unmapped':[{'reference':'Ubuntu / Ubuntu Live / Kali 的三个 Apple 后端实例','reason':'QEMU 模板不能跨后端继承验证；新增 Linux ARM64 Apple 创建包仅参考硬件设置，创建流程与安装器待实测。'},
+                        {'reference':'macOS Apple 后端实例','reason':'新增 macOS 12+ Apple 创建包仅参考硬件设置，不复制平台身份；创建流程与各 IPSW 版本待实测，不认证 Intel macOS。'},
                         {'reference':'名称仅为 Mac OS 的 PowerPC 实例','reason':'配置未标明系统版本，不能据此把多个 Mac OS X 版本标为已验证。'}],
             'comparisons':records}
     (ROOT/'docs/macd-comparison.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')

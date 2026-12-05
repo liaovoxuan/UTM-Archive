@@ -37,3 +37,16 @@ python3 scripts/test_review_submission.py
 ```
 
 构建依赖 Python 3、qemu-img 与 macOS plutil；正常重建不依赖 WorkBuddy 原目录。`import_sources.py` 是初次导入工具，不用于日常重建；重新导入前需保留去重与用户验证状态。
+
+
+## Apple 虚拟化创建预设（2026-12-05 补充）
+
+新增 macOS 12 Monterey+ 与 Linux ARM64 Apple Virtualization 创建包。目录现有 40 项、39 个下载；其中两个为本机创建预设，既不包含磁盘，也不包含安装镜像或平台身份。普通 .utm 包仍提供新建空白 QCOW2 目标盘。
+
+硬件预设只读参考 MacD 的 macOS / Kali Apple 实例。脚本使用 UTM 的 AppleScript 创建接口返回新实例，只对这个实例应用硬件预设；UUID、MAC、驱动器身份、macOS 平台模型和机器标识、辅助存储、Linux EFI 变量及 raw 空盘均由 UTM 在接收者本机创建。不会查找、克隆或修改用户已有实例。
+
+脚本需 Apple Silicon、macOS 13+、位于 /Applications/UTM.app 且支持相应创建命令的 UTM；不支持该接口时可按 README 使用新建向导。macOS 使用用户自行选择且通过兼容性检查的 IPSW；Linux 使用用户自行选择的 ARM64 UEFI ISO。脚本不会启动虚拟机或安装系统。
+
+已核对预设字段、编译 AppleScript、用隔离配置测试硬件应用时保留新实例身份，并核验两个 ZIP 的逐文件摘要与严格文件清单。创建流程与安装器未完整运行，两个新项保持待验证；已验证数量仍为 7。详见 [Apple 预设对照 JSON](apple-presets.json)。
+
+官方依据：[UTM 脚本示例](https://docs.getutm.app/scripting/cheat-sheet/)、[macOS 客户机](https://docs.getutm.app/guest-support/macos/)、[Apple 后端启动设置](https://docs.getutm.app/settings-apple/boot/)。

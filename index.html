@@ -2,11 +2,11 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="UTM Archive：不含安装镜像与预装系统的 Windows、Linux、BSD 和经典 Mac 配置包。逐包标明架构、验证状态、来源与 SHA-256。">
+<meta name="description" content="UTM Archive：不含安装镜像与预装系统的 Windows、Linux、BSD 和 Mac 系统配置包。逐包标明架构、验证状态、来源与 SHA-256。">
 <meta name="theme-color" content="#171c2d"><title>UTM Archive · 为下一次开机，预备好配置</title>
-<link rel="icon" href="assets/archive.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=20261205-i18n">
-<script src="assets/catalog.js?v=20261205-i18n" defer></script>
-<script src="assets/translations.js?v=20261205-i18n" defer></script><script src="assets/i18n.js?v=20261205-i18n" defer></script><script src="assets/app.js?v=20261205-i18n" defer></script></head>
+<link rel="icon" href="assets/archive.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=20261205-apple">
+<script src="assets/catalog.js?v=20261205-apple" defer></script>
+<script src="assets/translations.js?v=20261205-apple" defer></script><script src="assets/i18n.js?v=20261205-apple" defer></script><script src="assets/app.js?v=20261205-apple" defer></script></head>
 <body>
 <a class="skip" href="#catalog">跳转到配置目录</a>
 <aside class="sidebar">
@@ -16,7 +16,7 @@
 <button class="family active" data-family="all" aria-pressed="true"><span class="nav-symbol">▤</span>全部配置 <span class="count" data-count="all">—</span></button>
 <button class="family" data-family="Windows" aria-pressed="false"><span class="nav-symbol">⊞</span>Windows <span class="count" data-count="Windows">—</span></button>
 <button class="family" data-family="Linux" aria-pressed="false"><span class="nav-symbol">⌘</span>Linux <span class="count" data-count="Linux">—</span></button>
-<button class="family" data-family="macOS" aria-pressed="false"><span class="nav-symbol">◫</span>经典 Mac <span class="count" data-count="macOS">—</span></button>
+<button class="family" data-family="macOS" aria-pressed="false"><span class="nav-symbol">◫</span>Mac 系统 <span class="count" data-count="macOS">—</span></button>
 <button class="family" data-family="BSD" aria-pressed="false"><span class="nav-symbol">⌁</span>BSD <span class="count" data-count="BSD">—</span></button>
 </nav>
 <div class="side-label side-resources">使用与参与</div>
@@ -36,6 +36,7 @@
 <form class="filters" id="filters" role="search">
 <label class="search-box"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="sr-only">搜索配置名称、版本或架构</span><input id="search" type="search" placeholder="搜索系统、版本或架构…" autocomplete="off"><kbd>/</kbd></label>
 <label class="select-wrap"><span class="sr-only">架构</span><select id="architecture"><option value="all">全部架构</option><option value="aarch64">ARM64</option><option value="x86_64">x86_64</option><option value="i386">x86 · 32 位</option><option value="ppc">PowerPC</option></select></label>
+<label class="select-wrap"><span class="sr-only">虚拟化后端</span><select id="backend"><option value="all">全部后端</option><option value="apple">Apple 虚拟化</option><option value="qemu">QEMU</option></select></label>
 <label class="select-wrap"><span class="sr-only">验证状态</span><select id="status"><option value="all">全部状态</option><option value="verified">已验证</option><option value="static">待验证</option><option value="blocked">暂停下载</option></select></label>
 </form>
 <div class="results-heading"><p id="result-count" role="status" aria-live="polite">正在读取配置目录…</p><span>安装介质需自行准备</span></div>
@@ -43,7 +44,7 @@
 <div class="empty" id="empty" hidden><h3>暂时没有匹配的配置</h3><p>试试其他系统名称，或清除筛选条件。</p><button id="reset" class="secondary-button" type="button">清除筛选</button></div>
 <noscript><p>请开启 JavaScript 使用搜索与筛选，也可查看 <a href="catalog.json">完整配置索引</a>。</p></noscript>
 </section>
-<section id="guide" class="guide" aria-labelledby="guide-title"><div><p class="eyebrow">FROM ARCHIVE TO FIRST BOOT</p><h2 id="guide-title">三步，开始下一次探索。</h2><p>下载的是一套预设，<br>系统需要你亲自安装。</p><a href="https://docs.getutm.app/">阅读 UTM 官方文档</a></div><ol><li><span>1</span><div><h3>选对系统与架构</h3><p>Apple Silicon 优先选择 ARM64。x86 与 PowerPC 使用模拟，运行速度会较慢。此站以 macOS 上的 UTM 5.0.9 为核验基准。</p></div></li><li><span>2</span><div><h3>解压，导入 UTM</h3><p>下载并解压配置包，双击 .utm 导入。包内只提供配置、说明、可选图标与空白目标盘。</p></div></li><li><span>3</span><div><h3>挂载你的安装介质</h3><p>在 UTM 的可移动驱动器菜单选择对应架构的安装镜像。按包内说明安装；Windows 驱动与客户机工具需另外获取。</p></div></li></ol></section>
+<section id="guide" class="guide" aria-labelledby="guide-title"><div><p class="eyebrow">FROM ARCHIVE TO FIRST BOOT</p><h2 id="guide-title">三步，开始下一次探索。</h2><p>下载的是一套预设，<br>系统需要你亲自安装。</p><a href="https://docs.getutm.app/">阅读 UTM 官方文档</a></div><ol><li><span>1</span><div><h3>选对系统与架构</h3><p>Apple Silicon 优先选择 ARM64。x86 与 PowerPC 使用模拟，运行速度会较慢。此站以 macOS 上的 UTM 5.0.9 为核验基准。</p></div></li><li><span>2</span><div><h3>解压，导入 UTM</h3><p>普通配置包解压后双击 .utm 导入。标为“本机创建”的 Apple 包运行 Create.command，由 UTM 创建全新实例和空盘；需要 Apple Silicon 与 macOS 13+。</p></div></li><li><span>3</span><div><h3>挂载你的安装介质</h3><p>普通模板在 UTM 中挂载自己的安装镜像。Apple 创建包会让你选择 IPSW（macOS）或 ARM64 UEFI ISO（Linux），再在新实例中安装。Windows 驱动与客户机工具需另外获取。</p></div></li></ol></section>
 <section class="contribute-banner"><div><p class="eyebrow">BUILT BY THE COMMUNITY</p><h2>你调通的配置，也许正是别人需要的。</h2><p>上传纯配置 ZIP，由维护者查看、验证后上架。</p></div><a class="secondary-button" href="submit.html">投稿配置</a></section>
 <section id="community" class="community"><div><span class="tiny-tag">BEHIND THE ARCHIVE</span><h2>UTM 老玩家</h2><p>记录虚拟机折腾、旧系统探索，还有那些终于亮起来的安装画面。</p></div><div class="community-action"><p>在微信搜索公众号</p><button id="copy-account" type="button">复制「UTM老玩家」</button><span id="copy-account-status" role="status"></span></div></section>
 <footer><span>© 2026 UTM Archive <span class="separator">·</span> 由爱好者整理与维护</span><div><a href="docs/audit.html">来源与验收</a><a href="LICENSE">MIT 许可</a><a href="https://github.com/liaovoxuan/UTM-Archive">GitHub</a></div></footer>

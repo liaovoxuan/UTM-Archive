@@ -20,6 +20,26 @@ def main():
         assert archive.is_file() and sha(archive.read_bytes())==m['sha256']
         with zipfile.ZipFile(archive) as z:
             assert z.testzip() is None
+            if m.get('delivery')=='local-creation':
+                prefix=m['id']+'.apple-preset/'
+                expected={'Create.command','Create.applescript','Apply-profile.js','hardware-profile.plist','README.md','LICENSE','CONTENT-MANIFEST.json'}
+                assert set(z.namelist())=={prefix+name for name in expected}
+                manifest=json.loads(z.read(prefix+'CONTENT-MANIFEST.json'))
+                assert manifest['no_installed_disk'] and manifest['no_installer_image'] and manifest['no_bundled_disk']
+                assert set(manifest['files'])==expected-{'CONTENT-MANIFEST.json'}
+                for name,digest in manifest['files'].items():assert sha(z.read(prefix+name))==digest
+                profile=plistlib.loads(z.read(prefix+'hardware-profile.plist'))
+                assert profile['Backend']=='Apple' and profile['System']['Architecture']=='aarch64'
+                assert profile['DiskMiB']*1048576==m['diskBytes']
+                assert profile['System']['MemorySize']==m['memoryMiB'] and profile['System']['CPUCount']==m['cores']
+                assert set(profile)=={'GuestOS','DiskMiB','Backend','ConfigurationVersion','System','Display','Virtualization','Serial','Network'}
+                assert set(profile['System'])=={'Architecture','CPUCount','MemorySize'}
+                assert profile['Network']==[{'Mode':'Shared'}]
+                assert not any(x in str(profile) for x in ['MacPlatform','MachineIdentifier','GenericPlatform','UUID','/Users/','/Volumes/'])
+                assert (z.getinfo(prefix+'Create.command').external_attr>>16)&0o111
+                assert m['status']=='static' and not m.get('validation'), 'Do not inherit runtime verification for a creation kit'
+                checked+=1
+                continue
             prefix=m['id']+'.utm/'
             names=z.namelist()
             assert all(n.startswith(prefix) and '..' not in Path(n).parts for n in names)
@@ -58,6 +78,6 @@ def main():
     assert len(checksum_lines)==checked
     actual_archives={p.name for p in (ROOT/'downloads').glob('*.zip')}
     assert actual_archives=={Path(m['download']).name for m in entries if m.get('download')}
-    print(f'PASS: {checked} archives, every checksum and content-manifest entry; all target disks zero, no OS media, unique identities, local links.')
+    print(f'PASS: {checked} archives, every checksum and content-manifest entry; bundled target disks zero, Apple kits contain no disks or machine identities, no OS media, local links.')
 
 if __name__=='__main__':main()

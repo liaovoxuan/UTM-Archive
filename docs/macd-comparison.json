@@ -18,11 +18,11 @@
   "unmapped": [
     {
       "reference": "Ubuntu / Ubuntu Live / Kali 的三个 Apple 后端实例",
-      "reason": "现有 Linux 通用 ARM64 包是 QEMU 后端，不能跨后端继承验证；不按发行版重复增加模板。"
+      "reason": "QEMU 模板不能跨后端继承验证；新增 Linux ARM64 Apple 创建包仅参考硬件设置，创建流程与安装器待实测。"
     },
     {
       "reference": "macOS Apple 后端实例",
-      "reason": "当前 Archive 没有对应 Apple macOS 模板；不把它套用到 Intel macOS。"
+      "reason": "新增 macOS 12+ Apple 创建包仅参考硬件设置，不复制平台身份；创建流程与各 IPSW 版本待实测，不认证 Intel macOS。"
     },
     {
       "reference": "名称仅为 Mac OS 的 PowerPC 实例",

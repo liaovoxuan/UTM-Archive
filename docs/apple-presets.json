@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-05",
+  "sources_untouched": true,
+  "bundled_media": false,
+  "bundled_disks": false,
+  "validation": "Hardware presets only; native creation and installers have not been runtime-tested. No inherited verified status.",
+  "presets": [
+    {
+      "id": "linux-generic-apple-aarch64",
+      "reference": "MacD Kali Apple",
+      "source_config_sha256": "3f28b95d3a489d0a15e9dcd84c540c9257536157cbb37bbafe1d838e56bafeb8",
+      "compared": [
+        "CPUCount",
+        "MemorySize",
+        "Architecture",
+        "Display",
+        "Virtualization",
+        "Serial",
+        "Network.Mode"
+      ],
+      "excluded": [
+        "disk capacity and contents",
+        "UUID, MAC, drive IDs, hardware model and machine identifier",
+        "EFI / auxiliary storage and installed OS version"
+      ],
+      "guest_boot_retested": false
+    },
+    {
+      "id": "macos-12-plus-apple-aarch64",
+      "reference": "MacD macOS Apple",
+      "source_config_sha256": "5e0d576d48b4cf75db301ca26ee1b3d41a42ce049bdb356e809d13c73e3ba383",
+      "compared": [
+        "CPUCount",
+        "MemorySize",
+        "Architecture",
+        "Display",
+        "Virtualization",
+        "Serial",
+        "Network.Mode"
+      ],
+      "excluded": [
+        "disk capacity and contents",
+        "UUID, MAC, drive IDs, hardware model and machine identifier",
+        "EFI / auxiliary storage and installed OS version"
+      ],
+      "guest_boot_retested": false
+    }
+  ]
+}

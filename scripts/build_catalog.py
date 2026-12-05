@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build downloads only from checked-in configs and newly created zero-data disks."""
+"""Build checked-in VM templates with zero-data disks, plus disk-free Apple creation kits."""
 import hashlib, json, plistlib, shutil, subprocess, zipfile
 from pathlib import Path
+from build_apple_presets import build as build_apple_presets
 
 ROOT=Path(__file__).resolve().parents[1]
 FORBIDDEN={'.iso','.dmg','.cdr','.vhd','.vhdx','.vdi','.vmdk','.ova','.ovf','.ipsw'}
@@ -92,6 +93,7 @@ ARM64 QEMU/HVF 模板面向 Apple Silicon Mac；跨架构模板使用模拟，�
         'note':'首次原生测试出现内核崩溃；CPU 参数对照仍未进入安装器。修复完成前不提供下载。',
         'source':'UTM Archive · 诊断中','sourceUrl':'https://github.com/liaovoxuan/UTM-Archive/issues',
         'memoryMiB':4096,'cores':4,'diskBytes':64*1024**3,'updated':'2026-12-05'})
+    entries.extend(build_apple_presets())
     entries.sort(key=lambda m:(m['status']!='verified',m['family'],m['name'],m['architecture']))
     legacy_path=ROOT/'archive/legacy-downloads.json'
     legacy=json.loads(legacy_path.read_text()) if legacy_path.exists() else []

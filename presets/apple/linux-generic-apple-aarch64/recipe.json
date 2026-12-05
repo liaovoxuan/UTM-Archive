@@ -1,0 +1,58 @@
+{
+  "id": "linux-generic-apple-aarch64",
+  "name": "Linux 通用 · ARM64 · Apple 虚拟化",
+  "family": "Linux",
+  "architecture": "aarch64",
+  "backend": "Apple Virtualization",
+  "description": "适用于 ARM64 UEFI Linux 安装介质，使用 Apple Virtualization，不经过 QEMU。",
+  "note": "参考本机可用的 Kali Apple 虚拟化实例：4 核、8 GiB 内存、动态分辨率与共享网络，Rosetta 默认关闭。解压后运行 Create.command，选择自己的 ARM64 UEFI ISO，由 UTM 创建新实例及 32 GiB raw 空盘。需要 Apple Silicon、macOS 13+、安装在 /Applications 的 UTM，并支持 AppleScript 创建命令。创建流程与各发行版安装器尚未实测；不是原虚拟机克隆。",
+  "status": "static",
+  "statusText": "硬件预设已对照；本机创建与安装器待实测",
+  "source": "UTM Archive · 本机 Apple 虚拟化硬件预设",
+  "sourceUrl": "https://docs.getutm.app/scripting/cheat-sheet/",
+  "license": "MIT",
+  "diskBytes": 34359738368,
+  "diskFile": null,
+  "memoryMiB": 8192,
+  "cores": 4,
+  "changes": [
+    "参考本机可用 Apple 后端硬件设置，不跨后端继承验证",
+    "使用 UTM 官方 AppleScript 创建接口，在使用者本机生成独立空盘、UUID、MAC 与平台状态",
+    "不分发磁盘、安装镜像、现有 EFI / 辅助存储或机器标识"
+  ],
+  "updated": "2026-12-05",
+  "aliases": [
+    "Ubuntu",
+    "Debian",
+    "Fedora",
+    "Kali",
+    "openSUSE",
+    "Alpine",
+    "Linux",
+    "Apple",
+    "Virtualization",
+    "虚拟化"
+  ],
+  "configurationVersion": 4,
+  "delivery": "local-creation",
+  "minimumHost": "Apple Silicon · macOS 13+",
+  "profileComparison": {
+    "reference": "MacD Kali Apple",
+    "source_config_sha256": "3f28b95d3a489d0a15e9dcd84c540c9257536157cbb37bbafe1d838e56bafeb8",
+    "compared": [
+      "CPUCount",
+      "MemorySize",
+      "Architecture",
+      "Display",
+      "Virtualization",
+      "Serial",
+      "Network.Mode"
+    ],
+    "excluded": [
+      "disk capacity and contents",
+      "UUID, MAC, drive IDs, hardware model and machine identifier",
+      "EFI / auxiliary storage and installed OS version"
+    ],
+    "guest_boot_retested": false
+  }
+}

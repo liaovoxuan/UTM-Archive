@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>GuestOS</key>
+	<string>macOS</string>
+	<key>DiskMiB</key>
+	<integer>65536</integer>
+	<key>Backend</key>
+	<string>Apple</string>
+	<key>ConfigurationVersion</key>
+	<integer>4</integer>
+	<key>System</key>
+	<dict>
+		<key>Architecture</key>
+		<string>aarch64</string>
+		<key>CPUCount</key>
+		<integer>4</integer>
+		<key>MemorySize</key>
+		<integer>8192</integer>
+	</dict>
+	<key>Display</key>
+	<array>
+		<dict>
+			<key>DynamicResolution</key>
+			<true/>
+			<key>HeightPixels</key>
+			<integer>1200</integer>
+			<key>PixelsPerInch</key>
+			<integer>80</integer>
+			<key>WidthPixels</key>
+			<integer>1920</integer>
+		</dict>
+	</array>
+	<key>Virtualization</key>
+	<dict>
+		<key>Audio</key>
+		<true/>
+		<key>Balloon</key>
+		<true/>
+		<key>ClipboardSharing</key>
+		<true/>
+		<key>Entropy</key>
+		<true/>
+		<key>Keyboard</key>
+		<string>Generic</string>
+		<key>Pointer</key>
+		<string>Mouse</string>
+	</dict>
+	<key>Serial</key>
+	<array/>
+	<key>Network</key>
+	<array>
+		<dict>
+			<key>Mode</key>
+			<string>Shared</string>
+		</dict>
+	</array>
+</dict>
+</plist>

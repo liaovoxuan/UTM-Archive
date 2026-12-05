@@ -1,0 +1,62 @@
+{
+  "id": "macos-12-plus-apple-aarch64",
+  "name": "macOS 12 Monterey+ · Apple 虚拟化",
+  "family": "macOS",
+  "architecture": "aarch64",
+  "backend": "Apple Virtualization",
+  "description": "适用于 Apple Silicon 上的 macOS 12 Monterey 及更新版本，通过自己的 IPSW 安装。",
+  "note": "参考本机可用 macOS Apple 虚拟化实例的 4 核、8 GiB 内存与显示、输入设置。解压后运行 Create.command，选择与宿主兼容的 IPSW，由 UTM 生成平台标识、辅助存储及 64 GiB raw 空盘；然后在新实例中确认安装。需要 macOS 13+、安装在 /Applications 的 UTM，并支持 macOS AppleScript 创建命令。具体系统版本须通过 UTM 的 IPSW 兼容性检查，未逐版本实测；不复制本机 macOS 的机器身份。",
+  "status": "static",
+  "statusText": "硬件预设已对照；本机创建与安装器待实测",
+  "source": "UTM Archive · 本机 Apple 虚拟化硬件预设",
+  "sourceUrl": "https://docs.getutm.app/scripting/cheat-sheet/",
+  "license": "MIT",
+  "diskBytes": 68719476736,
+  "diskFile": null,
+  "memoryMiB": 8192,
+  "cores": 4,
+  "changes": [
+    "参考本机可用 Apple 后端硬件设置，不跨后端继承验证",
+    "使用 UTM 官方 AppleScript 创建接口，在使用者本机生成独立空盘、UUID、MAC 与平台状态",
+    "不分发磁盘、安装镜像、现有 EFI / 辅助存储或机器标识"
+  ],
+  "updated": "2026-12-05",
+  "aliases": [
+    "macOS",
+    "Monterey",
+    "Ventura",
+    "Sonoma",
+    "Sequoia",
+    "Tahoe",
+    "macOS 12",
+    "macOS 13",
+    "macOS 14",
+    "macOS 15",
+    "macOS 26",
+    "macOS 27",
+    "Apple",
+    "Virtualization"
+  ],
+  "configurationVersion": 4,
+  "delivery": "local-creation",
+  "minimumHost": "Apple Silicon · macOS 13+",
+  "profileComparison": {
+    "reference": "MacD macOS Apple",
+    "source_config_sha256": "5e0d576d48b4cf75db301ca26ee1b3d41a42ce049bdb356e809d13c73e3ba383",
+    "compared": [
+      "CPUCount",
+      "MemorySize",
+      "Architecture",
+      "Display",
+      "Virtualization",
+      "Serial",
+      "Network.Mode"
+    ],
+    "excluded": [
+      "disk capacity and contents",
+      "UUID, MAC, drive IDs, hardware model and machine identifier",
+      "EFI / auxiliary storage and installed OS version"
+    ],
+    "guest_boot_retested": false
+  }
+}

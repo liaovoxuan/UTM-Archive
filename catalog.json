@@ -496,6 +496,72 @@
       }
     },
     {
+      "id": "linux-generic-apple-aarch64",
+      "name": "Linux 通用 · ARM64 · Apple 虚拟化",
+      "family": "Linux",
+      "architecture": "aarch64",
+      "backend": "Apple Virtualization",
+      "description": "适用于 ARM64 UEFI Linux 安装介质，使用 Apple Virtualization，不经过 QEMU。",
+      "note": "参考本机可用的 Kali Apple 虚拟化实例：4 核、8 GiB 内存、动态分辨率与共享网络，Rosetta 默认关闭。解压后运行 Create.command，选择自己的 ARM64 UEFI ISO，由 UTM 创建新实例及 32 GiB raw 空盘。需要 Apple Silicon、macOS 13+、安装在 /Applications 的 UTM，并支持 AppleScript 创建命令。创建流程与各发行版安装器尚未实测；不是原虚拟机克隆。",
+      "status": "static",
+      "statusText": "硬件预设已对照；本机创建与安装器待实测",
+      "source": "UTM Archive · 本机 Apple 虚拟化硬件预设",
+      "sourceUrl": "https://docs.getutm.app/scripting/cheat-sheet/",
+      "license": "MIT",
+      "diskBytes": 34359738368,
+      "diskFile": null,
+      "memoryMiB": 8192,
+      "cores": 4,
+      "changes": [
+        "参考本机可用 Apple 后端硬件设置，不跨后端继承验证",
+        "使用 UTM 官方 AppleScript 创建接口，在使用者本机生成独立空盘、UUID、MAC 与平台状态",
+        "不分发磁盘、安装镜像、现有 EFI / 辅助存储或机器标识"
+      ],
+      "updated": "2026-12-05",
+      "aliases": [
+        "Ubuntu",
+        "Debian",
+        "Fedora",
+        "Kali",
+        "openSUSE",
+        "Alpine",
+        "Linux",
+        "Apple",
+        "Virtualization",
+        "虚拟化"
+      ],
+      "configurationVersion": 4,
+      "delivery": "local-creation",
+      "minimumHost": "Apple Silicon · macOS 13+",
+      "profileComparison": {
+        "reference": "MacD Kali Apple",
+        "source_config_sha256": "3f28b95d3a489d0a15e9dcd84c540c9257536157cbb37bbafe1d838e56bafeb8",
+        "compared": [
+          "CPUCount",
+          "MemorySize",
+          "Architecture",
+          "Display",
+          "Virtualization",
+          "Serial",
+          "Network.Mode"
+        ],
+        "excluded": [
+          "disk capacity and contents",
+          "UUID, MAC, drive IDs, hardware model and machine identifier",
+          "EFI / auxiliary storage and installed OS version"
+        ],
+        "guest_boot_retested": false
+      },
+      "download": "downloads/linux-generic-apple-aarch64.zip",
+      "sha256": "7a783a3793b542180d007954a594eb50259ac1e7857c42b18182236e4d26701a",
+      "bytes": 6448,
+      "checks": {
+        "hardwareProfile": true,
+        "archiveCRC": true,
+        "noBundledDisks": true
+      }
+    },
+    {
       "id": "linux-generic-x86_64",
       "name": "Linux 通用 · x86_64",
       "family": "Linux",
@@ -1413,6 +1479,76 @@
       "cores": 4,
       "diskBytes": 68719476736,
       "updated": "2026-12-05"
+    },
+    {
+      "id": "macos-12-plus-apple-aarch64",
+      "name": "macOS 12 Monterey+ · Apple 虚拟化",
+      "family": "macOS",
+      "architecture": "aarch64",
+      "backend": "Apple Virtualization",
+      "description": "适用于 Apple Silicon 上的 macOS 12 Monterey 及更新版本，通过自己的 IPSW 安装。",
+      "note": "参考本机可用 macOS Apple 虚拟化实例的 4 核、8 GiB 内存与显示、输入设置。解压后运行 Create.command，选择与宿主兼容的 IPSW，由 UTM 生成平台标识、辅助存储及 64 GiB raw 空盘；然后在新实例中确认安装。需要 macOS 13+、安装在 /Applications 的 UTM，并支持 macOS AppleScript 创建命令。具体系统版本须通过 UTM 的 IPSW 兼容性检查，未逐版本实测；不复制本机 macOS 的机器身份。",
+      "status": "static",
+      "statusText": "硬件预设已对照；本机创建与安装器待实测",
+      "source": "UTM Archive · 本机 Apple 虚拟化硬件预设",
+      "sourceUrl": "https://docs.getutm.app/scripting/cheat-sheet/",
+      "license": "MIT",
+      "diskBytes": 68719476736,
+      "diskFile": null,
+      "memoryMiB": 8192,
+      "cores": 4,
+      "changes": [
+        "参考本机可用 Apple 后端硬件设置，不跨后端继承验证",
+        "使用 UTM 官方 AppleScript 创建接口，在使用者本机生成独立空盘、UUID、MAC 与平台状态",
+        "不分发磁盘、安装镜像、现有 EFI / 辅助存储或机器标识"
+      ],
+      "updated": "2026-12-05",
+      "aliases": [
+        "macOS",
+        "Monterey",
+        "Ventura",
+        "Sonoma",
+        "Sequoia",
+        "Tahoe",
+        "macOS 12",
+        "macOS 13",
+        "macOS 14",
+        "macOS 15",
+        "macOS 26",
+        "macOS 27",
+        "Apple",
+        "Virtualization"
+      ],
+      "configurationVersion": 4,
+      "delivery": "local-creation",
+      "minimumHost": "Apple Silicon · macOS 13+",
+      "profileComparison": {
+        "reference": "MacD macOS Apple",
+        "source_config_sha256": "5e0d576d48b4cf75db301ca26ee1b3d41a42ce049bdb356e809d13c73e3ba383",
+        "compared": [
+          "CPUCount",
+          "MemorySize",
+          "Architecture",
+          "Display",
+          "Virtualization",
+          "Serial",
+          "Network.Mode"
+        ],
+        "excluded": [
+          "disk capacity and contents",
+          "UUID, MAC, drive IDs, hardware model and machine identifier",
+          "EFI / auxiliary storage and installed OS version"
+        ],
+        "guest_boot_retested": false
+      },
+      "download": "downloads/macos-12-plus-apple-aarch64.zip",
+      "sha256": "1ae10a3ebe2fddb594b92a5850b172d1695fcdce72a7f8c1e1397bc48f0f2e5c",
+      "bytes": 6471,
+      "checks": {
+        "hardwareProfile": true,
+        "archiveCRC": true,
+        "noBundledDisks": true
+      }
     }
   ],
   "legacyDownloads": [

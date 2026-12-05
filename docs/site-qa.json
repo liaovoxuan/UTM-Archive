@@ -18,5 +18,31 @@
     "macd_release_archives": "all six actual downloaded-package configs match recorded hardware/boot profiles",
     "reference_detail": "method and Debian coverage visibly checked; no repeat boot test claimed",
     "comparison_unit_tests": "5 tests passed: identity exclusions do not hide memory, GPU, network, input, boot-order, capacity or schema differences"
+  },
+  "applePresets": {
+    "date": "2026-12-05",
+    "catalog_entries": 40,
+    "active_downloads": 39,
+    "apple_creation_kits": 2,
+    "verified_entries_unchanged": 7,
+    "browser_checks": {
+      "backend_filter_apple": 2,
+      "backend_filter_qemu": 38,
+      "macos_release_alias_search": "Ventura -> macOS 12+ kit",
+      "language_switch_preserves_backend": true,
+      "english_detail_without_chinese": true,
+      "mobile_390px_no_horizontal_overflow": true,
+      "console_errors": 0
+    },
+    "package_checks": {
+      "archives_verified": 56,
+      "no_bundled_disks_in_apple_kits": true,
+      "native_applescript_compiles": true,
+      "profile_application_preserves_fresh_identity": true,
+      "existing_source_configs_unchanged": true
+    },
+    "limits": [
+      "Native VM creation and installers were not runtime-tested; both new kits remain pending validation."
+    ]
   }
 }
