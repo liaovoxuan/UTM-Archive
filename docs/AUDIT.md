@@ -2,15 +2,15 @@
 
 更新于 2026-12-05。
 
-- Linux 按硬件架构合并为 **ARM64、x86_64 两个通用模板**。Ubuntu、Debian、Fedora、Kali、openSUSE、Alpine 等使用支持 UEFI / VirtIO 的对应架构介质；发行版名称仍可搜索。不以“通用”冒充每个发行版都已实测。
-- 当前目录 **38 项、37 个可下载配置**，Sierra 一项暂停。
-- 已验证共 **7 项**：Puma 保留用户实测确认；六项按用户授权对齐本机可用实例并逐字段对照，包括 Windows 3.11 / 98 i386、Windows 10 x86_64、Windows 11 ARM64 图形加速、Linux 通用 ARM64（覆盖本机 Debian）、Mac OS 9.2.2。**配置对照不冒充本轮安装器重测，不继承到其他架构、后端或未测试发行版。** 详见 [MacD 对照记录](macd-comparison.html)。
+- Linux 的 QEMU 后端按架构合并为 **ARM64、x86_64 两个通用模板**，另提供一个 ARM64 Apple 创建预设。Ubuntu、Debian、Fedora、Kali、openSUSE、Alpine 等使用支持 UEFI / VirtIO 的对应架构介质；发行版名称仍可搜索。不以“通用”冒充每个发行版都已实测。
+- 当前目录 **41 项、40 个下载**，Sierra 一项暂停。
+- 已验证共 **8 项**：Puma 与 OS X 10.8 保留用户可用确认；六项按用户授权对齐本机可用实例并逐字段对照，包括 Windows 3.11 / 98 i386、Windows 10 x86_64、Windows 11 ARM64 图形加速、Linux 通用 ARM64（覆盖本机 Debian）、Mac OS 9.2.2。**配置对照不冒充本轮安装器重测，不继承到其他架构、后端或未测试发行版。** 详见 [MacD 对照记录](macd-comparison.html)。
 - Linux 原 18 个发行版/变体 recipe 移至 `archive/linux-v1/`，不再挤占目录。原 17 个可下载 ZIP 保留兼容旧链接，仍参与校验；暂停的 Arch ARM 不发布。旧版本初次报告保存在 [AUDIT-initial.md](../archive/AUDIT-initial.md)。
 - [上传入口](../submit.html) 使用 GitHub Issue Forms 的必填 ZIP 上传字段；投稿默认 `submission` / `needs-validation`，由维护者查看与验证。**没有从公开投稿自动发布正式下载的流程**。规则与操作见 [REVIEW.md](REVIEW.md)。
 
 ## 内容要求和检查
 
-正式下载只带配置、说明、可选图标和构建器新建的空白 QCOW2，绝不带安装镜像或已安装系统盘。投稿更严格：不要附带任何虚拟磁盘，维护者会重新创建空盘。
+普通下载提供配置、说明、图标与新建全零 QCOW2 安装目标盘；10.8 另带经单独审计的 EFI 引导组件及上游随附变量模板，Apple 创建包不带磁盘。绝不带安装镜像或已安装系统盘。投稿更严格：不要附带任何虚拟磁盘，维护者会重新创建空盘。
 
 `build_catalog.py` 和 `verify_catalog.py` 对正式包检查 plist、文件引用、逐文件清单、ZIP CRC、SHA-256、客户机区段全零、QCOW2 结构和身份唯一性。旧下载同样验证。投稿可先通过 `review_submission.py` 检查，它只读取 ZIP/plist 数据，不执行、不导入、不自动发布；内容检查不等于安装器验证。
 
@@ -24,7 +24,7 @@
 
 ## 来源与许可
 
-网页与新配置 MIT；经典 PPC Mac 的参数、图标来自 [adespoton/utmconfigs](https://github.com/adespoton/utmconfigs)，保留逐包 Unlicense。没有直接分发其 System 7.1 安装盘、m68k ROM、未完成内容审核的 Intel Mac EFI 磁盘。完整外部来源调查及官方依据见初次报告。
+网页与新配置 MIT；经典 PPC Mac 的参数、图标来自 [adespoton/utmconfigs](https://github.com/adespoton/utmconfigs)，保留逐包 Unlicense。没有直接分发其 System 7.1 安装盘、m68k ROM、未完成内容审核的其他 Intel Mac EFI 磁盘。完整外部来源调查及官方依据见初次报告。
 
 官方投稿能力依据：[Issue Forms 语法](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms)、[upload 字段](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-githubs-form-schema)、[附件限制](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files)。
 
@@ -50,3 +50,12 @@ python3 scripts/test_review_submission.py
 已核对预设字段、编译 AppleScript、用隔离配置测试硬件应用时保留新实例身份，并核验两个 ZIP 的逐文件摘要与严格文件清单。创建流程与安装器未完整运行，两个新项保持待验证；已验证数量仍为 7。详见 [Apple 预设对照 JSON](apple-presets.json)。
 
 官方依据：[UTM 脚本示例](https://docs.getutm.app/scripting/cheat-sheet/)、[macOS 客户机](https://docs.getutm.app/guest-support/macos/)、[Apple 后端启动设置](https://docs.getutm.app/settings-apple/boot/)。
+
+
+## OS X 10.8 Mountain Lion（2026-12-05）
+
+按用户确认新增原始 10.8 x86_64 配置，标记“可用（用户确认）”；本轮未重新启动安装器。采用未改名的上游原始包，保留 Penryn、4 核、2048 MiB、Q35 与原 UEFI / OpenCore 引导路径，不使用后来改名为 Sierra 的实验副本。
+
+原安装目标盘已有非零文件系统数据，不复制；构建时重新生成全零的 64 GiB QCOW2。EFI 引导卷只保留 EFI/ 下 14 个非隐藏引导文件，逐个确认内容哈希与来源相同；删除 186 个旧日志、索引及隐藏元数据文件，清空目录空闲区和释放的簇。EFI 卷不是安装镜像或已安装系统盘。OVMF 与随附 EFI 变量模板哈希均与原始上游 ZIP 一致，没有复制个人实例的 NVRAM。各组件来源与条款分别注明，不将第三方固件或驱动一概标为 Unlicense。
+
+见 [逐文件引导审计](mountain-lion-audit.json)。当前目录 41 项、40 个下载，8 项已验证；其他系统状态不随本次确认变化。

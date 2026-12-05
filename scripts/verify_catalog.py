@@ -4,6 +4,7 @@ import hashlib,json,plistlib,subprocess,tempfile,zipfile
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
+from efi_fat16 import EfiFat16
 ROOT=Path(__file__).resolve().parents[1]
 
 def sha(data):return hashlib.sha256(data).hexdigest()
@@ -46,7 +47,7 @@ def main():
             relative=[n[len(prefix):] for n in names]
             expected={'config.plist','README.md','CONTENT-MANIFEST.json',m['diskFile']}
             recipe=ROOT/m['recipePath'] if m.get('recipePath') else ROOT/'templates'/(m['id']+'.utm')
-            expected|={p.name for p in recipe.iterdir() if p.name not in ['recipe.json','config.plist']}
+            expected|={m.get('fileDestinations',{}).get(p.name,p.name) for p in recipe.iterdir() if p.name not in ['recipe.json','config.plist']}
             if m['license']=='MIT':expected.add('LICENSE')
             assert set(relative)==expected, (m['id'],set(relative)^expected)
             c=plistlib.loads(z.read(prefix+'config.plist'))
@@ -67,6 +68,18 @@ def main():
                 mapping=json.loads(subprocess.check_output(['qemu-img','map','--output=json',str(target)]))
                 assert all(x.get('zero') for x in mapping), m['id']+' contains nonzero guest bytes'
                 subprocess.run(['qemu-img','check','-q',str(target)],check=True)
+                for asset in m.get('bootAssets',[]):
+                    assert sha(z.read(prefix+asset['path']))==asset['sha256']
+                if m.get('bootloaderAudit'):
+                    assert manifest['bootloader']==m['bootloaderAudit']
+                    boot=Path(td)/'boot.qcow2';boot.write_bytes(z.read(prefix+m['bootloaderAudit']['path']))
+                    raw=Path(td)/'boot.raw'
+                    subprocess.run(['qemu-img','convert','-f','qcow2','-O','raw',str(boot),str(raw)],check=True)
+                    volume=EfiFat16(raw.read_bytes())
+                    assert volume.manifest()==m['bootloaderAudit']['manifest']
+                    assert len(volume.files)==14 and all(name.startswith('EFI/') and not any(p.startswith('.') for p in name.split('/')) for name in volume.files)
+                    # Scrubbing again must be a no-op: no logs, deleted entries or free-cluster residue.
+                    assert volume.scrub()==volume.raw
         checked+=1
     class Links(HTMLParser):
         def handle_starttag(self,tag,attrs):

@@ -432,6 +432,153 @@
       }
     },
     {
+      "id": "os-x-10-8-x86_64",
+      "name": "OS X 10.8 Mountain Lion",
+      "family": "macOS",
+      "architecture": "x86_64",
+      "backend": "QEMU / TCG",
+      "description": "Intel Mountain Lion 配置，保留已确认可用的 Penryn 与 UEFI / OpenCore 引导组合。",
+      "note": "用户确认 OS X 10.8 配置可用；本轮不重复启动安装器。保留原始 Penryn、4 核、2 GiB 内存及 UEFI / OpenCore 引导设置，不使用改名为 Sierra 的实验副本。需自行准备 Mountain Lion 安装镜像并挂载 IDE 光驱，首次安装前在磁盘工具中初始化新建的 64 GiB 空盘。EFI 引导盘只保留 14 个原始引导文件，移除旧日志与索引；固件及随附变量模板与上游发行包一致，不包含安装镜像或已安装系统盘。",
+      "status": "verified",
+      "statusText": "可用（用户确认）",
+      "source": "adespoton / utmconfigs · 原始 10.8 配置，UTM Archive 内容清理",
+      "sourceUrl": "https://github.com/adespoton/utmconfigs",
+      "license": "Unlicense (configuration) · see THIRD-PARTY.md",
+      "diskFile": "Images/disk-0.qcow2",
+      "diskBytes": 68719476736,
+      "memoryMiB": 2048,
+      "cores": 4,
+      "updated": "2026-12-05",
+      "configurationVersion": 2,
+      "aliases": [
+        "Mountain Lion",
+        "OS X 10.8",
+        "10.8.5",
+        "山狮"
+      ],
+      "changes": [
+        "保留原始 10.8 硬件与引导设置，目标盘重新生成全零 64 GiB QCOW2",
+        "仅保留 EFI 卷的 14 个原始引导文件，移除 186 个日志、索引与隐藏元数据文件，保留文件逐字节一致",
+        "独立 VM UUID 与 MAC，不复制已有目标盘或个人 NVRAM；保留上游发行包的随附变量模板"
+      ],
+      "fileDestinations": {
+        "OVMF.bin": "Images/OVMF.bin",
+        "efi_vars.fd": "Images/efi_vars.fd",
+        "EFI-LEGACY.qcow2": "Images/EFI-LEGACY.qcow2"
+      },
+      "bootAssets": [
+        {
+          "path": "Images/OVMF.bin",
+          "role": "UEFI firmware",
+          "sha256": "8a7ef5356384de4e6859a070ffe6d2e1aefddfc568e9cb19b17cf9fba78b25f6"
+        },
+        {
+          "path": "Images/efi_vars.fd",
+          "role": "upstream-distributed EFI variable template",
+          "sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e"
+        },
+        {
+          "path": "Images/EFI-LEGACY.qcow2",
+          "role": "EFI/OpenCore bootloader volume; not an installed OS disk",
+          "sha256": "ffd0c3fad2404f02a1f186b1f418dee262dcb689b777c877b1f06a0275a71fd6"
+        }
+      ],
+      "bootloaderAudit": {
+        "report": "docs/mountain-lion-audit.json",
+        "path": "Images/EFI-LEGACY.qcow2",
+        "manifest": [
+          {
+            "path": "EFI/BOOT/BOOTx64.efi",
+            "bytes": 49156,
+            "sha256": "d81652bf5b937d0c3299c3f32a7d60f724d994a29885a0a549243b3ac3693c50"
+          },
+          {
+            "path": "EFI/OC/Drivers/HfsPlusLegacy.efi",
+            "bytes": 22912,
+            "sha256": "5ab216689ee8b6918ef70a22928fe7bc205a39b096e8711cd5711ae95a8df7f2"
+          },
+          {
+            "path": "EFI/OC/Drivers/OpenPartitionDxe.efi",
+            "bytes": 53252,
+            "sha256": "7e38028b0e374cf38f1156697c440039e8ec70877b46fb8b7c1dd36d6c0e1e2c"
+          },
+          {
+            "path": "EFI/OC/Drivers/OpenRuntime.efi",
+            "bytes": 36868,
+            "sha256": "1668727cd2cdd6c8a0dac6a6b7c8dd62d31daaf4e1070c35d0a8b417d2489ef4"
+          },
+          {
+            "path": "EFI/OC/Kexts/FakeSMC-32.kext/Contents/Info.plist",
+            "bytes": 2505,
+            "sha256": "fef0c352fbb7db99f057d5f0b6c509284bcf1a9bff374b276ad6442d051749cb"
+          },
+          {
+            "path": "EFI/OC/Kexts/FakeSMC-32.kext/Contents/MacOS/FAKESMC",
+            "bytes": 52816,
+            "sha256": "01613ade182662e21550d139bf10cb51761786467d3d1b98a1ee216fbe24ecbd"
+          },
+          {
+            "path": "EFI/OC/Kexts/FakeSMC-32.kext/Contents/Resources/English.lproj/InfoPlist.strings",
+            "bytes": 92,
+            "sha256": "f1dcff1f7ccd3fc1f1d311228cd568cab6b9cca62b12f8eb6d23566a4362481d"
+          },
+          {
+            "path": "EFI/OC/Kexts/Lilu.kext/Contents/Info.plist",
+            "bytes": 2338,
+            "sha256": "c1ce7e60a532e61a10d51a4eeecd054745f095a91fcbaab4e5d294e55c970efa"
+          },
+          {
+            "path": "EFI/OC/Kexts/Lilu.kext/Contents/MacOS/Lilu",
+            "bytes": 163760,
+            "sha256": "dec8b746ed68a105ad7ea4d459c829dce27dd62c14f8b1a580e95cfbb1123925"
+          },
+          {
+            "path": "EFI/OC/Kexts/VirtualSMC.kext/Contents/Info.plist",
+            "bytes": 8182,
+            "sha256": "2db9eabb3007fac27cb373ad67c2ca42a3c5db0a348be389f6e93b8086701afe"
+          },
+          {
+            "path": "EFI/OC/Kexts/VirtualSMC.kext/Contents/MacOS/VirtualSMC",
+            "bytes": 105088,
+            "sha256": "28b6004c3c3abcff53ebddd09e8f7affac170694b726ab8baabb7d74f70b7b3d"
+          },
+          {
+            "path": "EFI/OC/OpenCore.efi",
+            "bytes": 806912,
+            "sha256": "c9a00b9030c7177cbd03b6cb8f5eab83ece2f5208a6376ef4a3d94c2f7712ab9"
+          },
+          {
+            "path": "EFI/OC/Tools/OpenShell.efi",
+            "bytes": 1208064,
+            "sha256": "126b108545295a6e5adb5d22e6e8d79f16c1daa1b57dc72d691df62757cd88bf"
+          },
+          {
+            "path": "EFI/OC/config.plist",
+            "bytes": 22082,
+            "sha256": "0ff87cacd0b09193a2ba9d2069402bada900a277633b51a9f6a68ee550269570"
+          }
+        ]
+      },
+      "validation": {
+        "method": "user-confirmed-working",
+        "date": "2026-12-05",
+        "reference": "OS X 10.8 original upstream configuration",
+        "coverage": [
+          "OS X 10.8 配置可用（用户确认）"
+        ],
+        "guest_boot_retested": false
+      },
+      "download": "downloads/os-x-10-8-x86_64.utm.zip",
+      "sha256": "0255b01e35f23a2c40931ec6fedf4eca39f28502bde0f1095a3d1af82f1a3ac6",
+      "bytes": 4041266,
+      "checks": {
+        "plist": true,
+        "references": true,
+        "emptyDisk": true,
+        "archiveCRC": true
+      }
+    },
+    {
       "id": "freebsd-15-1-x86_64",
       "name": "FreeBSD 15.1",
       "family": "BSD",

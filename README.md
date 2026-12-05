@@ -4,12 +4,12 @@
 
 网站：https://liaovoxuan.github.io/UTM-Archive/
 
-- 40 个目录项，39 个下载；Sierra 暂停下载。Linux 提供 ARM64 / x86_64 QEMU 模板和 ARM64 Apple 虚拟化创建预设，旧发行版下载保留兼容链接。
-- Windows、Linux、经典 PowerPC Mac、BSD，支持系统分类、搜索、架构、后端和验证状态筛选。
+- 41 个目录项，40 个下载；Sierra 暂停下载。Linux 提供 ARM64 / x86_64 QEMU 模板和 ARM64 Apple 虚拟化创建预设，旧发行版下载保留兼容链接。
+- Windows、Linux、经典 PowerPC 与 Intel Mac、BSD，支持系统分类、搜索、架构、后端和验证状态筛选。
 - 页顶支持中文 / English 切换，记住访客选择；目录、详情、使用说明、投稿及公开验收页均提供英文。可用 `?lang=en` 或 `?lang=zh` 分享指定语言；两种语言的投稿入口分别打开对应的 GitHub 表单。
-- 普通包包含配置、说明、可选图标与新建空白 QCOW2 目标盘，提供 SHA-256。
+- 普通包包含配置、说明、可选图标与新建空白 QCOW2 安装目标盘，提供 SHA-256。OS X 10.8 另含经逐文件审计、清除旧日志与元数据的 EFI 引导组件，保留原引导文件内容和上游随附变量模板；不含安装镜像或已安装系统盘。
 - 新增 macOS 12 Monterey+ 和 Linux ARM64 Apple 虚拟化创建包：只含硬件预设、说明与脚本，由使用者本机的 UTM 生成新实例、raw 空盘与平台标识，不分发磁盘或安装镜像。需 Apple Silicon、macOS 13+ 和支持相应 AppleScript 创建命令的 UTM；创建流程及安装器待实测。
-- 已验证 7 项：Puma 为用户实测确认；Windows 3.11 / 98、Windows 10 x86_64、Windows 11 ARM64 图形加速、Linux ARM64（Debian 参照）、Mac OS 9.2.2 为按用户授权对齐本机可用配置并核验一致。详情注明验证方式，参见 [MacD 对照记录](docs/macd-comparison.html)。
+- 已验证 8 项：Puma 和 OS X 10.8 为用户可用确认；Windows 3.11 / 98、Windows 10 x86_64、Windows 11 ARM64 图形加速、Linux ARM64（Debian 参照）、Mac OS 9.2.2 为按用户授权对齐本机可用配置并核验一致。详情注明验证方式，参见 [MacD 对照记录](docs/macd-comparison.html)。
 - [公开上传配置](https://liaovoxuan.github.io/UTM-Archive/submit.html)：GitHub 表单接收纯配置 ZIP，由维护者验证后手动上架。
 - [查看与验证投稿](docs/REVIEW.md)。
 - 公众号：**UTM老玩家**。
@@ -25,6 +25,7 @@ python3 scripts/build_catalog.py
 python3 scripts/verify_catalog.py
 python3 scripts/test_i18n.py
 python3 scripts/test_apple_presets.py
+python3 scripts/test_mountain_lion.py
 python3 -m http.server 8768 --bind 127.0.0.1
 ```
 

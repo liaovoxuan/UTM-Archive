@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-05",
+  "id": "os-x-10-8-x86_64",
+  "basis": "User confirms OS X 10.8 configuration is usable; no fresh installer run claimed.",
+  "source_variant": "Original OS X 10.8 (config only), not the renamed Sierra experiment",
+  "source_config_sha256": "b98606db5a89c16560ae6c5696844f1b4030d75b77df03329b6d605ea8ba87f9",
+  "source_untouched": true,
+  "hardware_and_boot_settings_preserved": true,
+  "new_identity_and_blank_target": true,
+  "target_bytes": 68719476736,
+  "original_target_not_copied": true,
+  "bootloader_original_file_count": 200,
+  "bootloader_kept_file_count": 14,
+  "bootloader_removed_metadata_files": 186,
+  "bootloader_files_preserved_byte_for_byte": true,
+  "boot_assets": [
+    {
+      "path": "Images/OVMF.bin",
+      "role": "UEFI firmware",
+      "sha256": "8a7ef5356384de4e6859a070ffe6d2e1aefddfc568e9cb19b17cf9fba78b25f6"
+    },
+    {
+      "path": "Images/efi_vars.fd",
+      "role": "upstream-distributed EFI variable template",
+      "sha256": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e"
+    },
+    {
+      "path": "Images/EFI-LEGACY.qcow2",
+      "role": "EFI/OpenCore bootloader volume; not an installed OS disk",
+      "sha256": "ffd0c3fad2404f02a1f186b1f418dee262dcb689b777c877b1f06a0275a71fd6"
+    }
+  ],
+  "bootloader_manifest": [
+    {
+      "path": "EFI/BOOT/BOOTx64.efi",
+      "bytes": 49156,
+      "sha256": "d81652bf5b937d0c3299c3f32a7d60f724d994a29885a0a549243b3ac3693c50"
+    },
+    {
+      "path": "EFI/OC/Drivers/HfsPlusLegacy.efi",
+      "bytes": 22912,
+      "sha256": "5ab216689ee8b6918ef70a22928fe7bc205a39b096e8711cd5711ae95a8df7f2"
+    },
+    {
+      "path": "EFI/OC/Drivers/OpenPartitionDxe.efi",
+      "bytes": 53252,
+      "sha256": "7e38028b0e374cf38f1156697c440039e8ec70877b46fb8b7c1dd36d6c0e1e2c"
+    },
+    {
+      "path": "EFI/OC/Drivers/OpenRuntime.efi",
+      "bytes": 36868,
+      "sha256": "1668727cd2cdd6c8a0dac6a6b7c8dd62d31daaf4e1070c35d0a8b417d2489ef4"
+    },
+    {
+      "path": "EFI/OC/Kexts/FakeSMC-32.kext/Contents/Info.plist",
+      "bytes": 2505,
+      "sha256": "fef0c352fbb7db99f057d5f0b6c509284bcf1a9bff374b276ad6442d051749cb"
+    },
+    {
+      "path": "EFI/OC/Kexts/FakeSMC-32.kext/Contents/MacOS/FAKESMC",
+      "bytes": 52816,
+      "sha256": "01613ade182662e21550d139bf10cb51761786467d3d1b98a1ee216fbe24ecbd"
+    },
+    {
+      "path": "EFI/OC/Kexts/FakeSMC-32.kext/Contents/Resources/English.lproj/InfoPlist.strings",
+      "bytes": 92,
+      "sha256": "f1dcff1f7ccd3fc1f1d311228cd568cab6b9cca62b12f8eb6d23566a4362481d"
+    },
+    {
+      "path": "EFI/OC/Kexts/Lilu.kext/Contents/Info.plist",
+      "bytes": 2338,
+      "sha256": "c1ce7e60a532e61a10d51a4eeecd054745f095a91fcbaab4e5d294e55c970efa"
+    },
+    {
+      "path": "EFI/OC/Kexts/Lilu.kext/Contents/MacOS/Lilu",
+      "bytes": 163760,
+      "sha256": "dec8b746ed68a105ad7ea4d459c829dce27dd62c14f8b1a580e95cfbb1123925"
+    },
+    {
+      "path": "EFI/OC/Kexts/VirtualSMC.kext/Contents/Info.plist",
+      "bytes": 8182,
+      "sha256": "2db9eabb3007fac27cb373ad67c2ca42a3c5db0a348be389f6e93b8086701afe"
+    },
+    {
+      "path": "EFI/OC/Kexts/VirtualSMC.kext/Contents/MacOS/VirtualSMC",
+      "bytes": 105088,
+      "sha256": "28b6004c3c3abcff53ebddd09e8f7affac170694b726ab8baabb7d74f70b7b3d"
+    },
+    {
+      "path": "EFI/OC/OpenCore.efi",
+      "bytes": 806912,
+      "sha256": "c9a00b9030c7177cbd03b6cb8f5eab83ece2f5208a6376ef4a3d94c2f7712ab9"
+    },
+    {
+      "path": "EFI/OC/Tools/OpenShell.efi",
+      "bytes": 1208064,
+      "sha256": "126b108545295a6e5adb5d22e6e8d79f16c1daa1b57dc72d691df62757cd88bf"
+    },
+    {
+      "path": "EFI/OC/config.plist",
+      "bytes": 22082,
+      "sha256": "0ff87cacd0b09193a2ba9d2069402bada900a277633b51a9f6a68ee550269570"
+    }
+  ],
+  "installer_included": false,
+  "installed_os_disk_included": false,
+  "guest_boot_retested": false
+}

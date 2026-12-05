@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build checked-in VM templates with zero-data disks, plus disk-free Apple creation kits."""
-import hashlib, json, plistlib, shutil, subprocess, zipfile
+import argparse, hashlib, json, plistlib, shutil, subprocess, zipfile
 from pathlib import Path
 from build_apple_presets import build as build_apple_presets
 
@@ -11,9 +11,15 @@ def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--only',nargs='+',help='Rebuild selected template IDs, preserving other downloads')
+    args=parser.parse_args()
+    selected=set(args.only or [])
     entries=[]
     for folder in sorted((ROOT/'templates').glob('*.utm')):
         m=json.loads((folder/'recipe.json').read_text())
+        if selected and m['id'] not in selected:
+            continue
         if m['status']=='blocked':
             entries.append(m)
             continue
@@ -26,7 +32,10 @@ def main():
             if src.name!='recipe.json':
                 assert src.is_file() and not src.is_symlink()
                 assert src.suffix not in FORBIDDEN
-                shutil.copyfile(src,dest/src.name)
+                target=dest/m.get('fileDestinations',{}).get(src.name,src.name)
+                assert target.is_relative_to(dest) and '..' not in target.relative_to(dest).parts
+                target.parent.mkdir(parents=True,exist_ok=True)
+                shutil.copyfile(src,target)
         disk=dest/m['diskFile']
         disk.parent.mkdir(exist_ok=True)
         subprocess.run(['qemu-img','create','-q','-f','qcow2',str(disk),str(m['diskBytes'])],check=True)
@@ -42,6 +51,13 @@ def main():
                 assert Path(name).name==name and (dest/prefix/name).is_file(),name
         if config.get('Info',{}).get('IconCustom'):
             assert (dest/config['Info']['Icon']).is_file()
+        content_note=('本包包含配置、说明、图标、新建全零安装目标盘，以及单独审计的 UEFI / OpenCore 引导组件。\n'
+                      'EFI-LEGACY.qcow2 是仅含引导文件的 EFI 卷，不是安装镜像或已安装系统盘。\n'
+                      'efi_vars.fd 为上游发行包随附的变量模板，不是个人虚拟机的变量状态。\n'
+                      '来源、组件许可与清理记录见 THIRD-PARTY.md。') if m.get('bootAssets') else (
+                      '本包仅有配置、说明、可选图标和新建的空白 QCOW2 目标盘。\n'
+                      '没有安装镜像、预装操作系统、内核、根文件系统、激活信息、账户数据、\n'
+                      '宿主路径、现有 NVRAM 或 TPM 状态。UEFI 模板由 UTM 使用其配套固件和工厂变量模板。')
         readme=f"""# {m['name']} — UTM Archive
 
 {m['description']}
@@ -62,9 +78,7 @@ ARM64 QEMU/HVF 模板面向 Apple Silicon Mac；跨架构模板使用模拟，�
 
 ## 包内容
 
-本包仅有配置、说明、可选图标和新建的空白 QCOW2 目标盘。
-没有安装镜像、预装操作系统、内核、根文件系统、激活信息、账户数据、
-宿主路径、现有 NVRAM 或 TPM 状态。UEFI 模板由 UTM 使用其配套固件和工厂变量模板。
+{content_note}
 不能将空盘与结构检查通过当作安装器实测通过。
 
 ## 修订
@@ -74,26 +88,37 @@ ARM64 QEMU/HVF 模板面向 Apple Silicon Mac；跨架构模板使用模拟，�
         if m['license']=='MIT':
             shutil.copyfile(ROOT/'LICENSE',dest/'LICENSE')
         files={str(f.relative_to(dest)):sha(f) for f in sorted(dest.rglob('*')) if f.is_file()}
-        (dest/'CONTENT-MANIFEST.json').write_text(json.dumps({'no_installer_image':True,
-            'no_installed_disk':True,'disk_guest_data_all_zero':True,'files':files},indent=2)+'\n')
+        manifest={'no_installer_image':True,'no_installed_disk':True,'disk_guest_data_all_zero':True,'files':files}
+        if m.get('bootloaderAudit'):
+            manifest['target_disk_guest_data_all_zero']=manifest.pop('disk_guest_data_all_zero')
+            manifest['bootloader']=m['bootloaderAudit']
+        (dest/'CONTENT-MANIFEST.json').write_text(json.dumps(manifest,indent=2)+'\n')
         archive=ROOT/'downloads'/(m['id']+'.utm.zip')
         with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
             for f in sorted(dest.rglob('*')):
                 if f.is_file():
-                    z.write(f,Path(folder.name)/f.relative_to(dest))
+                    info=zipfile.ZipInfo(str(Path(folder.name)/f.relative_to(dest)),(2026,12,5,0,0,0))
+                    info.compress_type=zipfile.ZIP_DEFLATED
+                    info.external_attr=0o100644<<16
+                    z.writestr(info,f.read_bytes())
         with zipfile.ZipFile(archive) as z:
             assert z.testzip() is None
             assert not any(Path(n).suffix.lower() in FORBIDDEN for n in z.namelist())
         m.update(download='downloads/'+archive.name,sha256=sha(archive),bytes=archive.stat().st_size,configurationVersion=config['ConfigurationVersion'],
                  checks={'plist':True,'references':True,'emptyDisk':True,'archiveCRC':True})
         entries.append(m)
-    entries.append({'id':'sierra-10-12','name':'macOS 10.12 Sierra','family':'macOS','architecture':'x86_64',
+    if not selected:
+        entries.append({'id':'sierra-10-12','name':'macOS 10.12 Sierra','family':'macOS','architecture':'x86_64',
         'backend':'QEMU / TCG','status':'blocked','statusText':'启动异常，暂停下载',
         'description':'同款 Virtual Intel Mac EFI / OpenCore 已复用，安装器尚未显示。',
         'note':'首次原生测试出现内核崩溃；CPU 参数对照仍未进入安装器。修复完成前不提供下载。',
         'source':'UTM Archive · 诊断中','sourceUrl':'https://github.com/liaovoxuan/UTM-Archive/issues',
         'memoryMiB':4096,'cores':4,'diskBytes':64*1024**3,'updated':'2026-12-05'})
-    entries.extend(build_apple_presets())
+        entries.extend(build_apple_presets())
+    else:
+        assert {item['id'] for item in entries}==selected, 'Unknown or unsupported template ID'
+        existing=json.loads((ROOT/'catalog.json').read_text())
+        entries=[item for item in existing['items'] if item['id'] not in selected]+entries
     entries.sort(key=lambda m:(m['status']!='verified',m['family'],m['name'],m['architecture']))
     legacy_path=ROOT/'archive/legacy-downloads.json'
     legacy=json.loads(legacy_path.read_text()) if legacy_path.exists() else []

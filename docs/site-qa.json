@@ -44,5 +44,26 @@
     "limits": [
       "Native VM creation and installers were not runtime-tested; both new kits remain pending validation."
     ]
+  },
+  "mountainLion": {
+    "date": "2026-12-05",
+    "catalog_entries": 41,
+    "active_downloads": 40,
+    "verified_entries": 8,
+    "basis": "User confirms OS X 10.8 configuration works. No new installer run.",
+    "browser_checks": {
+      "search_10_8_verified_returns_one": true,
+      "english_details_complete": true,
+      "download_link_visible": true,
+      "console_errors": 0
+    },
+    "content_checks": {
+      "archives_verified": 57,
+      "existing_download_checksums_unchanged": true,
+      "new_target_all_zero": true,
+      "boot_files_preserved": 14,
+      "metadata_files_removed": 186,
+      "scrub_idempotence_and_injected_log_removal_tests": true
+    }
   }
 }
