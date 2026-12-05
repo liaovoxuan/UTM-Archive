@@ -1,0 +1,128 @@
+{
+  "name": "Submit a UTM configuration",
+  "description": "Upload a configuration-only ZIP for maintainer review and validation.",
+  "title": "[Configuration submission] ",
+  "labels": [
+    "submission",
+    "needs-validation"
+  ],
+  "assignees": [
+    "liaovoxuan"
+  ],
+  "body": [
+    {
+      "type": "markdown",
+      "attributes": {
+        "value": "## Submission guidelines\nUploads and discussions are public. Submit a configuration-only ZIP (maximum 25 MB). Do not upload ISO, DMG, IPSW, virtual disks, ROMs or personal data. The maintainer generates fresh blank target disks for published downloads. Submissions are not published automatically."
+      }
+    },
+    {
+      "type": "input",
+      "id": "config-name",
+      "attributes": {
+        "label": "Configuration name and system version",
+        "placeholder": "For example: FreeBSD 15.1 / Windows 98 SE"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "dropdown",
+      "id": "architecture",
+      "attributes": {
+        "label": "Guest architecture",
+        "options": [
+          "ARM64 / aarch64",
+          "x86_64 / amd64",
+          "x86 / i386",
+          "PowerPC / ppc",
+          "m68k",
+          "Other (specify in the notes)"
+        ]
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "dropdown",
+      "id": "backend",
+      "attributes": {
+        "label": "UTM backend",
+        "options": [
+          "QEMU",
+          "Apple Virtualization"
+        ]
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "input",
+      "id": "disk-layout",
+      "attributes": {
+        "label": "Blank target disk layout",
+        "description": "List the referenced target disk filename, capacity and interface. Do not include the disk file in the ZIP.",
+        "placeholder": "For example: disk-0.qcow2 / 64 GiB / VirtIO"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "upload",
+      "id": "configuration-archive",
+      "attributes": {
+        "label": "Upload configuration-only ZIP",
+        "description": "Include only config.plist, documentation, licenses and optional PNG/ICNS icons. Do not include any system or disk files."
+      },
+      "validations": {
+        "required": true,
+        "accept": ".zip"
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "environment",
+      "attributes": {
+        "label": "Test environment and results",
+        "description": "Specify the UTM version, host OS and chip, and installation media version. Untested submissions are welcome; report their status honestly.",
+        "placeholder": "UTM version:\nHost OS and chip:\nInstallation media version (name only; do not upload):\nDoes the installer open?\nKeyboard input, mouse movement and clicks:\nKnown issues:"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "textarea",
+      "id": "source-license",
+      "attributes": {
+        "label": "Author, source and license",
+        "description": "For original work, specify the author and license. For modified configurations, provide the upstream URL, license and your changes.",
+        "placeholder": "Author:\nSource URL:\nLicense:\nChanges:"
+      },
+      "validations": {
+        "required": true
+      }
+    },
+    {
+      "type": "checkboxes",
+      "id": "package-content",
+      "attributes": {
+        "label": "Confirm package contents",
+        "options": [
+          {
+            "label": "The ZIP contains only configuration, documentation, licenses and optional icons. It contains no installation images, virtual disks, ROMs or personal data.",
+            "required": true
+          },
+          {
+            "label": "I have accurately reported the source, license and test results, and understand that this submission enters the review queue first.",
+            "required": true
+          }
+        ]
+      }
+    }
+  ]
+}

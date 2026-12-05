@@ -6,6 +6,7 @@
 
 - 38 个目录项，37 个可下载配置；Sierra 暂停下载。Linux 只保留 ARM64 / x86_64 两个通用模板，旧发行版下载保留兼容链接。
 - Windows、Linux、经典 PowerPC Mac、BSD，支持系统分类、搜索、架构和验证状态筛选。
+- 页顶支持中文 / English 切换，记住访客选择；目录、详情、使用说明、投稿及公开验收页均提供英文。可用 `?lang=en` 或 `?lang=zh` 分享指定语言；两种语言的投稿入口分别打开对应的 GitHub 表单。
 - 每个包包含配置、说明、可选图标与新建空白 QCOW2 目标盘，提供 SHA-256。
 - 已验证 7 项：Puma 为用户实测确认；Windows 3.11 / 98、Windows 10 x86_64、Windows 11 ARM64 图形加速、Linux ARM64（Debian 参照）、Mac OS 9.2.2 为按用户授权对齐本机可用配置并核验一致。详情注明验证方式，参见 [MacD 对照记录](docs/macd-comparison.html)。
 - [公开上传配置](https://liaovoxuan.github.io/UTM-Archive/submit.html)：GitHub 表单接收纯配置 ZIP，由维护者验证后手动上架。
@@ -21,6 +22,7 @@
 ```sh
 python3 scripts/build_catalog.py
 python3 scripts/verify_catalog.py
+python3 scripts/test_i18n.py
 python3 -m http.server 8768 --bind 127.0.0.1
 ```
 
