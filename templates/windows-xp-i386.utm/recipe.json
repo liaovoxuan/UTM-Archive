@@ -5,9 +5,9 @@
   "architecture": "i386",
   "backend": "QEMU / TCG",
   "description": "从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。",
-  "note": "需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。",
-  "status": "static",
-  "statusText": "结构与空盘检查通过；安装器待实测",
+  "note": "用户于 2026-12-06 确认 32 位 XP 配置包验证通过（安装器启动与操控）。Apple Silicon 上使用跨架构模拟；请自备 32 位 XP 安装介质。",
+  "status": "verified",
+  "statusText": "已验证（用户实测确认）",
   "source": "WorkBuddy 整理，UTM Archive 复核修订",
   "sourceUrl": "https://docs.getutm.app/guides/windows/",
   "license": "MIT",
@@ -18,5 +18,14 @@
   "changes": [
     "经典 Windows 使用年代相符 CPU 和 PS/2，禁用自动 USB 与随机数设备"
   ],
-  "updated": "2026-12-05"
+  "updated": "2026-12-06",
+  "validation": {
+    "method": "user-confirmed-installer",
+    "date": "2026-12-06",
+    "guestArchitecture": "i386",
+    "coverage": [
+      "32-bit Windows XP installer boot and controls"
+    ],
+    "confirmed_by": "user"
+  }
 }

@@ -1,10 +1,10 @@
 # 当前目录验收与来源
 
-更新于 2026-12-05。
+更新于 2026-12-06。
 
 - Linux 的 QEMU 后端按架构合并为 **ARM64、x86_64 两个通用模板**，另提供一个 ARM64 Apple 创建预设。Ubuntu、Debian、Fedora、Kali、openSUSE、Alpine 等使用支持 UEFI / VirtIO 的对应架构介质；发行版名称仍可搜索。不以“通用”冒充每个发行版都已实测。
 - 当前目录 **41 项、40 个下载**，Sierra 一项暂停。
-- 已验证共 **8 项**：Puma 与 OS X 10.8 保留用户可用确认；六项按用户授权对齐本机可用实例并逐字段对照，包括 Windows 3.11 / 98 i386、Windows 10 x86_64、Windows 11 ARM64 图形加速、Linux 通用 ARM64（覆盖本机 Debian）、Mac OS 9.2.2。**配置对照不冒充本轮安装器重测，不继承到其他架构、后端或未测试发行版。** 详见 [MacD 对照记录](macd-comparison.html)。
+- 已验证共 **9 项**：Puma、OS X 10.8 与 Windows XP 32 位保留用户可用确认；六项按用户授权对齐本机可用实例并逐字段对照，包括 Windows 3.11 / 98 i386、Windows 10 x86_64、Windows 11 ARM64 图形加速、Linux 通用 ARM64（覆盖本机 Debian）、Mac OS 9.2.2。**配置对照不冒充本轮安装器重测，不继承到其他架构、后端或未测试发行版。** 详见 [MacD 对照记录](macd-comparison.html)。
 - Linux 原 18 个发行版/变体 recipe 移至 `archive/linux-v1/`，不再挤占目录。原 17 个可下载 ZIP 保留兼容旧链接，仍参与校验；暂停的 Arch ARM 不发布。旧版本初次报告保存在 [AUDIT-initial.md](../archive/AUDIT-initial.md)。
 - [上传入口](../submit.html) 使用 GitHub Issue Forms 的必填 ZIP 上传字段；投稿默认 `submission` / `needs-validation`，由维护者查看与验证。**没有从公开投稿自动发布正式下载的流程**。规则与操作见 [REVIEW.md](REVIEW.md)。
 
@@ -58,4 +58,8 @@ python3 scripts/test_review_submission.py
 
 原安装目标盘已有非零文件系统数据，不复制；构建时重新生成全零的 64 GiB QCOW2。EFI 引导卷只保留 EFI/ 下 14 个非隐藏引导文件，逐个确认内容哈希与来源相同；删除 186 个旧日志、索引及隐藏元数据文件，清空目录空闲区和释放的簇。EFI 卷不是安装镜像或已安装系统盘。OVMF 与随附 EFI 变量模板哈希均与原始上游 ZIP 一致，没有复制个人实例的 NVRAM。各组件来源与条款分别注明，不将第三方固件或驱动一概标为 Unlicense。
 
-见 [逐文件引导审计](mountain-lion-audit.json)。当前目录 41 项、40 个下载，8 项已验证；其他系统状态不随本次确认变化。
+见 [逐文件引导审计](mountain-lion-audit.json)。该次更新后目录为 41 项、40 个下载、8 项已验证；后续验证记录见下文。
+
+## Windows XP 32 位（2026-12-06）
+
+用户明确确认 `windows-xp-i386` 配置包验证通过，按安装器启动与操控标准标记已验证。当前共 9 项已验证。XP x86_64 仅保留使用 32 位安装介质可启动的记录，64 位安装介质仍未验证。此次只更新验证记录和下载包说明，配置、目标空盘及其他文件内容不变。

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "utmVersion": "5.0.9",
   "items": [
     {
@@ -335,6 +335,47 @@
         "references": true,
         "emptyDisk": true,
         "archiveCRC": true
+      }
+    },
+    {
+      "id": "windows-xp-i386",
+      "name": "Windows XP Professional",
+      "family": "Windows",
+      "architecture": "i386",
+      "backend": "QEMU / TCG",
+      "description": "从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。",
+      "note": "用户于 2026-12-06 确认 32 位 XP 配置包验证通过（安装器启动与操控）。Apple Silicon 上使用跨架构模拟；请自备 32 位 XP 安装介质。",
+      "status": "verified",
+      "statusText": "已验证（用户实测确认）",
+      "source": "WorkBuddy 整理，UTM Archive 复核修订",
+      "sourceUrl": "https://docs.getutm.app/guides/windows/",
+      "license": "MIT",
+      "diskFile": "Data/disk-0.qcow2",
+      "diskBytes": 21474836480,
+      "memoryMiB": 512,
+      "cores": 1,
+      "changes": [
+        "经典 Windows 使用年代相符 CPU 和 PS/2，禁用自动 USB 与随机数设备"
+      ],
+      "updated": "2026-12-06",
+      "download": "downloads/windows-xp-i386.utm.zip",
+      "sha256": "d9e703edebb6c92fbeb00412fdfb034d41f6551ebaca12a51bd2bfba1cc59af5",
+      "bytes": 4241,
+      "configurationVersion": 4,
+      "checks": {
+        "plist": true,
+        "references": true,
+        "emptyDisk": true,
+        "archiveCRC": true
+      },
+      "validation": {
+        "method": "user-confirmed-installer",
+        "date": "2026-12-06",
+        "guestArchitecture": "i386",
+        "coverage": [
+          "32-bit Windows XP installer boot and controls"
+        ],
+        "confirmed_by": "user"
       }
     },
     {
@@ -1091,38 +1132,6 @@
       "updated": "2026-12-05",
       "download": "downloads/windows-vista-x86_64.utm.zip",
       "sha256": "925dc1f9634e537685cacc8b51a8f4b7592e44f14d6fd8773cd9063ad616ce5e",
-      "bytes": 4230,
-      "configurationVersion": 4,
-      "checks": {
-        "plist": true,
-        "references": true,
-        "emptyDisk": true,
-        "archiveCRC": true
-      }
-    },
-    {
-      "id": "windows-xp-i386",
-      "name": "Windows XP Professional",
-      "family": "Windows",
-      "architecture": "i386",
-      "backend": "QEMU / TCG",
-      "description": "从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。",
-      "note": "需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。",
-      "status": "static",
-      "statusText": "结构与空盘检查通过；安装器待实测",
-      "source": "WorkBuddy 整理，UTM Archive 复核修订",
-      "sourceUrl": "https://docs.getutm.app/guides/windows/",
-      "license": "MIT",
-      "diskFile": "Data/disk-0.qcow2",
-      "diskBytes": 21474836480,
-      "memoryMiB": 512,
-      "cores": 1,
-      "changes": [
-        "经典 Windows 使用年代相符 CPU 和 PS/2，禁用自动 USB 与随机数设备"
-      ],
-      "updated": "2026-12-05",
-      "download": "downloads/windows-xp-i386.utm.zip",
-      "sha256": "b047b73d8be10eea96c65668f0795f9a8fa24e94a9bda33d47fc865e43195545",
       "bytes": 4230,
       "configurationVersion": 4,
       "checks": {
