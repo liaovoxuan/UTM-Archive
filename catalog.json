@@ -1139,9 +1139,9 @@
       "architecture": "x86_64",
       "backend": "QEMU / TCG",
       "description": "从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。",
-      "note": "需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。",
+      "note": "用户确认：此 x86_64 配置使用 32 位 Windows XP 安装镜像可启动。尚无 64 位 XP 安装介质，未验证 64 位安装器、完整安装或安装后功能。Apple Silicon 上使用跨架构模拟。",
       "status": "static",
-      "statusText": "结构与空盘检查通过；安装器待实测",
+      "statusText": "32 位 XP 镜像已实测启动；64 位镜像待验证",
       "source": "WorkBuddy 整理，UTM Archive 复核修订",
       "sourceUrl": "https://docs.getutm.app/guides/windows/",
       "license": "MIT",
@@ -1160,6 +1160,18 @@
         "references": true,
         "emptyDisk": true,
         "archiveCRC": true
+      },
+      "validation": {
+        "method": "user-confirmed-boot",
+        "date": "2026-12-05",
+        "guestArchitecture": "i386",
+        "coverage": [
+          "Boot with 32-bit Windows XP installation media"
+        ],
+        "notTested": [
+          "64-bit Windows XP installation media",
+          "Complete installation and post-installation functionality"
+        ]
       }
     },
     {
