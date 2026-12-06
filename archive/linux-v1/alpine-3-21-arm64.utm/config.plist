@@ -59,9 +59,29 @@
 		<key>Name</key>
 		<string>Alpine Linux 3.21</string>
 		<key>Notes</key>
-		<string>预设处理器、显示、网络与空白安装目标盘。
-需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 这是历史版本模板，请自行核对目标版本维护状态。
-安装器实测状态：结构与空盘检查通过；安装器待实测</string>
+		<string>Alpine Linux 3.21
+
+中文 · 大致安装流程
+请自备匹配版本与架构的安装介质；分区或格式化只针对新建的安装目标盘。
+1. 在可移动 CD/DVD 光驱挂载 ARM64 / aarch64、适用于此 UEFI/VirtIO 虚拟机的安装 ISO，保留模板引导和磁盘接口。不要使用不同架构、树莓派等板卡专用镜像或把预装 raw 磁盘当作 ISO。
+2. 从 Alpine ISO 启动后以 root 登录，官方安装环境通常无初始密码；运行 setup-alpine，配置键盘、网络、密码、时区和软件源。
+3. 在磁盘步骤确认空白目标盘，选择 sys 模式以安装持久化系统及引导器；data/none 等模式不等于完整硬盘安装。
+4. 软件包和引导器全部安装成功后，按安装器提示弹出 ISO 再重启；若无法热弹出，正常关机后在 UTM 清除光驱的安装介质挂载，再从系统盘启动。不要删除目标硬盘。
+5. 进入安装后的系统再进行更新和客户机工具配置；需要工具/驱动 ISO 时单独挂载，用完弹出。若安装完成后的重启停在黑屏，先确认安装器已结束，再关机移除 ISO 并重新启动。
+
+English · Installation overview
+Alpine Linux 3.21
+Supply your own version/architecture-matched installation media. Partition or format only the new installation target.
+1. Mount a ARM64 / aarch64 installer ISO suitable for this UEFI/VirtIO VM in the removable CD/DVD drive. Keep its boot mode and disk interface. Do not substitute another architecture, board-specific images such as Raspberry Pi, or an installed raw disk for an ISO.
+2. Boot the Alpine ISO and log in as root; official installation media normally has no initial password. Run setup-alpine and configure keyboard, networking, password, time zone and repositories.
+3. At the disk step, confirm the blank target and choose sys mode to install a persistent system and bootloader. Modes such as data/none are not a full system-disk installation.
+4. After packages and the bootloader finish successfully, eject the ISO when prompted and reboot. If hot eject is unavailable, shut down normally, clear the CD’s installation-media attachment in UTM, then boot the system disk. Do not delete the target hard disk.
+5. Configure updates and guest integration from the installed system. Mount any separate tools/driver ISO only when needed and eject it afterwards. If the final reboot stalls on a black screen, first confirm installation has finished, then shut down, remove the ISO attachment and start again.
+
+参考 / References
+https://docs.getutm.app/settings-qemu/drive/drive/
+https://docs.alpinelinux.org/user-handbook/0.1a/Installing/setup_alpine.html
+https://docs.alpinelinux.org/user-handbook/0.1a/Installing/manual.html</string>
 		<key>UUID</key>
 		<string>16558698-84D1-503C-9E4A-4B0DB01B034F</string>
 	</dict>

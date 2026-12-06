@@ -59,9 +59,26 @@
 		<key>Name</key>
 		<string>FreeBSD 15.1</string>
 		<key>Notes</key>
-		<string>标准 PC 硬件、BIOS 引导、IDE 安装目标盘，面向 BSD 体验。
-自行准备 amd64 安装 ISO。仅完成模板与设备初始化检查，尚未验证 BSD 安装器。
-安装器实测状态：结构与空盘检查通过；安装器待实测</string>
+		<string>FreeBSD 15.1
+
+中文 · 大致安装流程
+请自备匹配版本与架构的安装介质；分区或格式化只针对新建的安装目标盘。
+1. 在 CD/DVD 光驱挂载 FreeBSD 15.1 amd64 的 disc1、dvd1 或 bootonly 安装 ISO，按模板原有 BIOS/UEFI 方式启动，选择 Install 进入 bsdinstall；bootonly 需要网络下载系统。
+2. 设置键盘、主机名和安装组件，确认空白目标盘，再选择适合资源的 UFS 或 ZFS 自动分区；若以 UEFI 启动，由安装器建立 EFI 引导分区。
+3. 等待发行文件下载/复制完成，设置 root 密码、网络、时区和普通账户。不要把 Live CD/Shell 当成已经安装的系统。
+4. bsdinstall 完成并准备 Reboot 时弹出安装 ISO，再从系统盘启动。运行中不能弹出时完成关机后清除光驱挂载；保留系统盘及引导分区。
+
+English · Installation overview
+FreeBSD 15.1
+Supply your own version/architecture-matched installation media. Partition or format only the new installation target.
+1. Attach a FreeBSD 15.1 amd64 disc1, dvd1 or bootonly installer ISO to the CD/DVD drive. Boot in the preset BIOS/UEFI mode and select Install for bsdinstall; bootonly needs networking to fetch the system.
+2. Set keyboard, hostname and components, verify the blank target, then choose UFS or ZFS automatic partitioning suitable for the available resources. For a UEFI boot, let the installer create the EFI boot partition.
+3. Wait for distribution sets to download/copy, then configure the root password, networking, time zone and a regular account. A Live CD/Shell session alone is not an installation.
+4. When bsdinstall finishes and offers Reboot, eject the installer ISO and boot the system disk. If hot eject is unavailable, finish shutting down before clearing the CD attachment. Retain the system disk and boot partitions.
+
+参考 / References
+https://docs.freebsd.org/en/books/handbook/bsdinstall/
+https://docs.getutm.app/settings-qemu/drive/drive/</string>
 		<key>UUID</key>
 		<string>E41650CB-379A-527A-84DA-E884C04F0F65</string>
 	</dict>

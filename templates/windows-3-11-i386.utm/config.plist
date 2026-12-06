@@ -159,9 +159,26 @@
 		<key>IconCustom</key>
 		<false/>
 		<key>Notes</key>
-		<string>从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。
-需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 先安装 MS-DOS，再安装 Windows 3.11；本包不含 DOS。 本次硬件、启动顺序、网络和输入设置已按用户授权对齐 MacD 的可用实例；只生成独立空盘，不复制已安装系统或变量状态。
-已验证（本机可用配置对照）</string>
+		<string>Windows 3.11
+
+中文 · 大致安装流程
+请自备匹配版本与架构的安装介质；分区或格式化只针对新建的安装目标盘。
+1. 先用自备的 MS-DOS 安装软盘启动，在本包空白硬盘上建立 FAT16 活动主分区并安装 DOS；按提示更换 DOS 软盘，DOS 完成后弹出软盘，从硬盘启动。
+2. 把 Windows 3.11 第一张安装软盘挂到 Floppy 软驱，执行 A:\SETUP；若文件来自光盘或已复制的目录，先确认 DOS 已加载光驱驱动与 MSCDEX，再进入实际安装目录执行 SETUP。
+3. 按安装器要求更换 Windows 软盘，保留模板的 PS/2 输入与 VGA 兼容显示设置，选择适合安装版本的驱动。
+4. 安装全部完成后退出安装器，弹出最后一张安装软盘/光盘，从 DOS 硬盘启动并输入 WIN。若鼠标不响应，使用 UTM 工具栏捕获输入。
+
+English · Installation overview
+Windows 3.11
+Supply your own version/architecture-matched installation media. Partition or format only the new installation target.
+1. Boot your own MS-DOS installation floppy, create an active FAT16 primary partition on the blank target, and install DOS. Swap DOS disks as prompted. When DOS is installed, eject the floppy and boot the hard disk.
+2. Mount Windows 3.11 Setup Disk 1 in the Floppy drive and run A:\SETUP. For files on a CD or copied directory, first load the DOS CD-ROM driver and MSCDEX when needed, then run SETUP from the actual source directory.
+3. Swap Windows disks when prompted. Keep the preset PS/2 input and VGA-compatible display, selecting drivers appropriate for the Windows edition.
+4. Once setup is completely finished, exit it and eject the last installation floppy or CD. Boot DOS from the hard disk and type WIN. Use the UTM capture-input toolbar control if the mouse does not respond.
+
+参考 / References
+https://docs.getutm.app/settings-qemu/drive/drive/
+https://docs.getutm.app/guides/classic-windows/</string>
 	</dict>
 </dict>
 </plist>

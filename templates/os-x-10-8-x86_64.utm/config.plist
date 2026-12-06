@@ -83,7 +83,27 @@
 		<key>IconCustom</key>
 		<true/>
 		<key>Notes</key>
-		<string>用户确认 OS X 10.8 配置可用；本轮不重复启动安装器。保留原始 Penryn、4 核、2 GiB 内存及 UEFI / OpenCore 引导设置，不使用改名为 Sierra 的实验副本。需自行准备 Mountain Lion 安装镜像并挂载 IDE 光驱，首次安装前在磁盘工具中初始化新建的 64 GiB 空盘。EFI 引导盘只保留 14 个原始引导文件，移除旧日志与索引；固件及随附变量模板与上游发行包一致，不包含安装镜像或已安装系统盘。</string>
+		<string>OS X 10.8 Mountain Lion
+
+中文 · 大致安装流程
+请自备匹配版本与架构的安装介质；分区或格式化只针对新建的安装目标盘。
+1. 在 IDE 光驱挂载能供本配置启动的 Intel OS X 10.8 安装介质，保持原有 Penryn、UEFI/OpenCore 与 EFI-LEGACY 引导盘。启动后在引导菜单选择安装介质。
+2. 打开安装器的磁盘工具，只选择新建的 64 GiB 安装目标盘，使用 GUID 分区表与 Mac OS Extended（Journaled）。不要抹掉 EFI-LEGACY.qcow2，也不要将其选为系统安装位置。
+3. 关闭磁盘工具并安装到新卷。重启后根据当前阶段选择安装继续项或目标系统卷，保留安装介质，直到所有安装阶段和所需文件复制完成。
+4. 进入系统设置助理/桌面后，关机并只弹出安装光盘，再通过原 EFI 引导系统盘。保留 EFI-LEGACY、OVMF 和 EFI 变量文件；这些引导组件不能随安装 ISO 一起移除。
+
+English · Installation overview
+OS X 10.8 Mountain Lion
+Supply your own version/architecture-matched installation media. Partition or format only the new installation target.
+1. Mount Intel OS X 10.8 installation media bootable by this preset in the IDE CD drive. Retain the original Penryn, UEFI/OpenCore setup and EFI-LEGACY boot disk. Select the installation medium in the boot menu.
+2. Open the installer’s Disk Utility and select only the new 64 GiB installation target. Use GUID Partition Table and Mac OS Extended (Journaled). Do not erase EFI-LEGACY.qcow2 or select it as the OS target.
+3. Quit Disk Utility and install to the new volume. After each restart, select the installer continuation entry or target system volume appropriate to that stage. Retain the installation medium until every stage and required copy has finished.
+4. After Setup Assistant/the desktop appears, shut down and eject only the installation CD, then boot the system disk through the original EFI setup. Retain EFI-LEGACY, OVMF and EFI variables; they are boot components, not disposable installation media.
+
+参考 / References
+https://docs.getutm.app/settings-qemu/drive/drive/
+https://support.apple.com/guide/disk-utility/dsku1c614201/mac
+https://www.seagate.com/support/kb/how-to-format-your-drive-mac-os-extended-journaled-on-mac-os-x-snow-leopard-to-yosemite/</string>
 		<key>Name</key>
 		<string>OS X 10.8 Mountain Lion</string>
 	</dict>

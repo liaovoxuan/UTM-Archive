@@ -61,9 +61,28 @@
 		<key>Name</key>
 		<string>Windows 8</string>
 		<key>Notes</key>
-		<string>从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。
-需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。
-安装器实测状态：结构与空盘检查通过；安装器待实测</string>
+		<string>Windows 8
+
+中文 · 大致安装流程
+请自备匹配版本与架构的安装介质；分区或格式化只针对新建的安装目标盘。
+1. 在 UTM 可移动 CD/DVD 光驱中挂载 Windows 8 的 x86_64 / amd64 安装 ISO，保持模板原有 BIOS/UEFI 模式。首次从光盘启动时，按提示按任意键。
+2. 选择“自定义/仅安装 Windows”，只选本包空白目标盘；让安装器按当前引导方式建立系统分区并复制文件。若目标盘不可见，先核对磁盘接口并加载匹配系统/架构的存储驱动。
+3. 安装中的自动重启应从 Windows Boot Manager 或目标硬盘继续，不要再次按键从 CD 启动。保留安装 ISO 至设置完成；若返回安装首页，选择硬盘启动而不是重新分区。
+4. 完成首次账户、地区及网络设置并进入桌面后，在 UTM 驱动器菜单弹出安装 ISO。若系统仍在请求安装文件，先完成复制再弹出。
+5. 按需挂载并安装支持此 Windows 版本的设备驱动；不要使用不支持旧系统的最新工具包。驱动安装及重启完成后再弹出驱动 ISO。
+
+English · Installation overview
+Windows 8
+Supply your own version/architecture-matched installation media. Partition or format only the new installation target.
+1. Attach a x86_64 / amd64 installer ISO for Windows 8 to the removable CD/DVD drive. Keep the preset BIOS/UEFI mode. Press a key when prompted for the initial CD boot.
+2. Choose Custom / Install Windows only, select only the blank target, and let Setup create partitions appropriate to the boot mode and copy files. If the disk is absent, check its interface and load a storage driver matching the OS and architecture.
+3. Automatic restarts must continue through Windows Boot Manager or the target disk. Do not trigger another CD boot. Keep the installer ISO until setup finishes; if the initial installer reappears, boot the disk instead of partitioning again.
+4. Finish first-run account, region and network setup and reach the desktop, then eject the installer ISO through UTM’s drive menu. If Windows still requests source files, finish that copy first.
+5. Install device drivers supporting this Windows release. Do not use a current tools package that no longer supports the old guest. Eject the driver ISO after its installation and required restart.
+
+参考 / References
+https://docs.getutm.app/settings-qemu/drive/drive/
+https://docs.getutm.app/guides/classic-windows/</string>
 		<key>UUID</key>
 		<string>A73DE76D-F96E-5668-BDE8-048B9C8FBB41</string>
 	</dict>

@@ -59,9 +59,23 @@
 		<key>Name</key>
 		<string>Arch Linux ARM</string>
 		<key>Notes</key>
-		<string>预设处理器、显示、网络与空白安装目标盘。
-需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。 Arch Linux ARM 没有这里可直接挂载的通用安装 ISO，需要手动部署根文件系统；不视为可直接启动的安装器模板。
-安装器实测状态：需手工部署，暂停下载</string>
+		<string>Arch Linux ARM
+
+中文 · 大致安装流程
+请自备匹配版本与架构的安装介质；分区或格式化只针对新建的安装目标盘。
+1. 此历史 ARM64 条目暂停下载。Arch Linux ARM 通常按具体平台部署，不能把 x86_64 ISO 或板卡专用镜像当作此 UEFI 虚拟机的通用安装盘。
+2. 只有先确认适用此虚拟平台的 ARM64 部署方法后，才按项目文档分区、部署根文件系统并安装可启动的 ARM64 引导器。
+3. 完成写盘和引导器配置后移除临时安装介质，再从系统盘验证启动；当前没有将此流程标为已验证。
+
+English · Installation overview
+Arch Linux ARM
+Supply your own version/architecture-matched installation media. Partition or format only the new installation target.
+1. This historical ARM64 entry has no download. Arch Linux ARM uses platform-specific deployment; an x86_64 ISO or board-specific image is not a generic UEFI installer for this VM.
+2. First establish a deployment method for this virtual ARM64 platform, then follow the project documentation to partition, deploy the root filesystem and install a working ARM64 bootloader.
+3. Remove temporary installation media only after deployment and bootloader setup, then verify booting the system disk. This workflow has not been marked as validated.
+
+参考 / References
+https://archlinuxarm.org/platforms</string>
 		<key>UUID</key>
 		<string>DFD5E28C-69FB-5552-9552-3805743EBEBF</string>
 	</dict>

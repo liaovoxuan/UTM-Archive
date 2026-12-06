@@ -56,5 +56,26 @@
 			<string>Shared</string>
 		</dict>
 	</array>
+	<key>InstallationNotes</key>
+	<string>macOS 12 Monterey+ · Apple 虚拟化
+
+中文 · 大致安装流程
+本包是本机创建预设。由 UTM 在使用者本机新建实例与空盘，再安装自备系统。
+1. 在 Apple Silicon、macOS 13+ 上使用本创建包：解压后运行 Create.command，选择与宿主兼容的 macOS 12+ IPSW；也可在 UTM 新建向导选择“虚拟化 → macOS 12+”。
+2. 由 UTM 新建实例和空白磁盘，在 UTM 中打开这个新实例并确认恢复安装。IPSW 兼容性由 UTM 和宿主判断，不保证任意旧版或新版 IPSW 都可安装。
+3. 等待恢复安装完成，再按 macOS 设置助理配置语言、账户等；安装过程中不要中断或移除 IPSW 源文件。普通全新恢复安装不需要另挂 Intel macOS ISO 或 OpenCore。
+4. IPSW 是恢复输入，不是虚拟光驱，无需按 ISO 的方式“弹出”。安装后保留新实例的系统盘、辅助存储和平台文件；只有另行挂载的客户机工具 ISO 才在用完后弹出。
+
+English · Installation overview
+macOS 12 Monterey+ / Apple Virtualization
+This kit creates a fresh VM and blank disk locally through UTM, then uses your own installation media.
+1. On Apple Silicon with a macOS 13+ host, unzip this creation kit and run Create.command with a host-compatible macOS 12+ IPSW. Alternatively choose Virtualize → macOS 12+ in the UTM wizard.
+2. Let UTM create a fresh VM and blank disk. Open that new VM in UTM and confirm the restore installation. UTM and the host determine IPSW compatibility; arbitrary older or newer releases are not guaranteed.
+3. Wait for restoration to finish, then complete macOS Setup Assistant. Do not interrupt restoration or move its IPSW source while it is in use. A normal fresh restore does not require an Intel macOS ISO or OpenCore.
+4. An IPSW is restore input, not a virtual CD, so it has no ISO-style eject step. Retain the VM system disk, auxiliary storage and platform files. Eject any separately mounted guest-tools ISO after using it.
+
+参考 / References
+https://docs.getutm.app/guest-support/macos/
+https://docs.getutm.app/scripting/cheat-sheet/</string>
 </dict>
 </plist>

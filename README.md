@@ -39,3 +39,5 @@ python3 -m http.server 8768 --bind 127.0.0.1
 ## 许可
 
 网页及新配置 MIT；adespoton/utmconfigs 的派生内容保留逐包 Unlicense。安装镜像与已安装磁盘均不在分发范围内。
+
+- [配置内中英文安装流程](docs/installation-guides.json)：按操作系统说明安装、换盘、重启与弹出介质；同步普通及历史 .utm 注释、Apple 创建预设和包内 README。

@@ -3,6 +3,7 @@
 import argparse, hashlib, json, plistlib, shutil, subprocess, zipfile
 from pathlib import Path
 from build_apple_presets import build as build_apple_presets
+from installation_notes import render_notes, with_notes
 
 ROOT=Path(__file__).resolve().parents[1]
 FORBIDDEN={'.iso','.dmg','.cdr','.vhd','.vhdx','.vdi','.vmdk','.ova','.ovf','.ipsw'}
@@ -36,6 +37,8 @@ def main():
                 assert target.is_relative_to(dest) and '..' not in target.relative_to(dest).parts
                 target.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(src,target)
+        config=with_notes(config,m)
+        (dest/'config.plist').write_bytes(plistlib.dumps(config,sort_keys=False))
         disk=dest/m['diskFile']
         disk.parent.mkdir(exist_ok=True)
         subprocess.run(['qemu-img','create','-q','-f','qcow2',str(disk),str(m['diskBytes'])],check=True)
@@ -70,9 +73,9 @@ def main():
 
 ## 使用
 
-解压并双击 .utm 导入 UTM。通过虚拟机的可移动驱动器菜单选择自己的安装介质，
-确认架构匹配后启动。空白目标盘可能需要在安装器中分区或格式化。
-ARM64 QEMU/HVF 模板面向 Apple Silicon Mac；跨架构模板使用模拟，速度较慢。
+解压并双击 .utm 导入 UTM。以下内容同时写入 UTM 的注释。
+
+{render_notes(m)}
 
 {m['note']}
 
@@ -122,7 +125,7 @@ ARM64 QEMU/HVF 模板面向 Apple Silicon Mac；跨架构模板使用模拟，�
     entries.sort(key=lambda m:(m['status']!='verified',m['family'],m['name'],m['architecture']))
     legacy_path=ROOT/'archive/legacy-downloads.json'
     legacy=json.loads(legacy_path.read_text()) if legacy_path.exists() else []
-    payload={'updated':'2026-12-05','utmVersion':'5.0.9','items':entries,'legacyDownloads':legacy}
+    payload={'updated':'2026-12-06','utmVersion':'5.0.9','items':entries,'legacyDownloads':legacy}
     (ROOT/'catalog.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n')
     (ROOT/'assets/catalog.js').write_text('window.UTM_CATALOG='+json.dumps(payload,ensure_ascii=False)+';\n')
     (ROOT/'downloads/SHA256SUMS.txt').write_text(''.join(m['sha256']+'  '+m['download'].split('/')[-1]+'\n' for m in entries+legacy if m.get('download')))

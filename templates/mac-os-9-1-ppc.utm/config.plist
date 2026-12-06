@@ -53,20 +53,27 @@
 		<key>IconCustom</key>
 		<true/>
 		<key>Notes</key>
-		<string>UTM Archive 修订候选版，2026-11-28。原作者 adespoton，来源 https://github.com/adespoton/utmconfigs 。
-本包完成配置修复与结构检查，除单独说明外尚未完成逐系统安装和功能验收。
-更改：独立 UUID，避免与原包及其他模板重复；独立本地管理 MAC 地址（有网卡时）；CPU 统一在系统字段指定 G3，移除重复 -cpu；保留 PMU/USB，补齐明确的 USB 键盘；去除重复 tablet；移除上游历史截图、调试日志和窗口状态，避免冒充本次启动结果。
+		<string>Mac OS 9.1
 
-原作者说明：
+中文 · 大致安装流程
+请自备匹配版本与架构的安装介质；分区或格式化只针对新建的安装目标盘。
+1. 在可移动 IDE 光驱挂载可启动、适用于 PowerPC 的 Mac OS 9.1 安装光盘，并从光盘启动；不要使用 Intel Mac 或其他机型专用恢复盘。
+2. 在光盘的 Utilities 中打开 Drive Setup，只初始化本包空白目标硬盘，使用 Mac OS Extended（HFS+）；保留适合 PowerPC 的 Apple 分区图。
+3. 运行光盘安装器并选择新卷。在安装器的 Options 中取消“Update Apple Hard Disk Drivers / 更新 Apple 硬盘驱动”，再开始复制；不要提前弹出正在使用的光盘。
+4. 全部安装完成后关机，在 UTM 弹出安装 ISO，或将系统硬盘的启动顺序放到光驱之前，再从硬盘启动并完成初始设置。后续需要光盘文件时可临时重新挂载。
+
+English · Installation overview
 Mac OS 9.1
+Supply your own version/architecture-matched installation media. Partition or format only the new installation target.
+1. Mount a bootable PowerPC-compatible Mac OS 9.1 installation CD in the removable IDE CD drive and boot it. Do not use Intel Mac media or a restore disc restricted to another machine.
+2. Open Drive Setup in the CD’s Utilities folder and initialize only the blank target as Mac OS Extended (HFS+), using the Apple partition map appropriate for PowerPC.
+3. Launch the CD installer and select the new volume. In Options, uncheck “Update Apple Hard Disk Drivers” before starting the copy. Keep the CD mounted while the installer uses it.
+4. Once all installation is finished, shut down and eject the ISO in UTM, or place the system hard disk ahead of the CD in boot order. Boot the disk and finish initial setup; remount the CD later only if needed.
 
-To configure, use the CD/DVD drop-down to select a retail Mac OS 9.1 CD image.  ISO, CDR and uncompressed DMG are accepted formats.
-
-Then boot from the image, install onto the existing virtual HD, and shut down the guest VM.  Edit this configuration, select the top IDE drive, and click Move Down.  Save and boot into your new OS.
-
-Some extensions may not be compatible with the emulator.  You can disable them by holding space during boot and using Extension Manager to turn them off.
-
-If the VM won’t start, your device may not support the audio sampling rate used by the emulator. You can disable sound and try again.</string>
+参考 / References
+https://docs.getutm.app/settings-qemu/drive/drive/
+https://docs.getutm.app/guides/classic-macos/
+https://support.apple.com/guide/disk-utility/dsku1c614201/mac</string>
 	</dict>
 	<key>Input</key>
 	<dict>

@@ -59,9 +59,27 @@
 		<key>Name</key>
 		<string>Windows 2000 Professional</string>
 		<key>Notes</key>
-		<string>从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。
-需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。
-安装器实测状态：结构与空盘检查通过；安装器待实测</string>
+		<string>Windows 2000 Professional
+
+中文 · 大致安装流程
+请自备匹配版本与架构的安装介质；分区或格式化只针对新建的安装目标盘。
+1. 挂载 Windows 2000 Professional 对应的 32 位 x86 可启动安装光盘，在 BIOS 引导提示时按键进入安装器；没有可启动光盘时使用与版本匹配的安装启动软盘。
+2. 在文字安装界面选择本包空白 IDE 目标盘，按需创建分区，通常选择 NTFS；不要对安装光盘或其他数据盘执行格式化。随后等待文件复制。
+3. 首次重启时弹出安装启动软盘；光盘仍保留。出现“Press any key to boot from CD”时不要再按键，让安装器从硬盘继续图形安装。
+4. 完成地区、账户和设备配置，进入桌面后再弹出安装 ISO。驱动若要求系统光盘可临时挂回；安装与本系统及架构匹配的显示、网络、声卡驱动，不盲装现代客户机工具。
+
+English · Installation overview
+Windows 2000 Professional
+Supply your own version/architecture-matched installation media. Partition or format only the new installation target.
+1. Mount bootable 32-bit x86 installation media for Windows 2000 Professional. Press a key at the BIOS CD boot prompt. Alternatively use Setup floppies matching that exact release.
+2. In text-mode setup, select the blank IDE target, create partitions as needed and normally choose NTFS. Do not format the installation CD or another data disk. Wait for copying to complete.
+3. At the first restart, eject any Setup floppy but keep the CD mounted. Do not press a key at the next “Press any key to boot from CD” prompt; continue GUI-mode setup from the hard disk.
+4. Finish regional, account and device setup and reach the desktop before ejecting the ISO. Remount it if a driver needs system files. Use display/network/audio drivers matching this OS and architecture rather than installing modern guest tools indiscriminately.
+
+参考 / References
+https://docs.getutm.app/settings-qemu/drive/drive/
+https://docs.getutm.app/guides/classic-windows/
+https://support.microsoft.com/windows</string>
 		<key>UUID</key>
 		<string>0B0E4B47-6C58-5B30-9A8A-A0B8FD455D20</string>
 	</dict>

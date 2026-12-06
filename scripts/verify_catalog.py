@@ -5,6 +5,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
 from efi_fat16 import EfiFat16
+from installation_notes import render_notes
 ROOT=Path(__file__).resolve().parents[1]
 
 def sha(data):return hashlib.sha256(data).hexdigest()
@@ -33,7 +34,8 @@ def main():
                 assert profile['Backend']=='Apple' and profile['System']['Architecture']=='aarch64'
                 assert profile['DiskMiB']*1048576==m['diskBytes']
                 assert profile['System']['MemorySize']==m['memoryMiB'] and profile['System']['CPUCount']==m['cores']
-                assert set(profile)=={'GuestOS','DiskMiB','Backend','ConfigurationVersion','System','Display','Virtualization','Serial','Network'}
+                assert set(profile)=={'GuestOS','DiskMiB','Backend','ConfigurationVersion','System','Display','Virtualization','Serial','Network','InstallationNotes'}
+                assert profile['InstallationNotes']==render_notes(m)
                 assert set(profile['System'])=={'Architecture','CPUCount','MemorySize'}
                 assert profile['Network']==[{'Mode':'Shared'}]
                 assert not any(x in str(profile) for x in ['MacPlatform','MachineIdentifier','GenericPlatform','UUID','/Users/','/Volumes/'])
@@ -51,6 +53,8 @@ def main():
             if m['license']=='MIT':expected.add('LICENSE')
             assert set(relative)==expected, (m['id'],set(relative)^expected)
             c=plistlib.loads(z.read(prefix+'config.plist'))
+            info=c['Information'] if c['ConfigurationVersion']==4 else c['Info']
+            assert info['Notes']==render_notes(m), m['id']+' installation notes are stale'
             manifest=json.loads(z.read(prefix+'CONTENT-MANIFEST.json'))
             assert manifest['no_installed_disk'] and manifest['no_installer_image']
             assert set(manifest['files'])==set(relative)-{'CONTENT-MANIFEST.json'}

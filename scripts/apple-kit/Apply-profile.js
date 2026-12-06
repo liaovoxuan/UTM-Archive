@@ -1,4 +1,4 @@
-// Apply only hardware settings to the new VM returned by UTM. MIT license.
+// Apply hardware settings and installation notes to the new VM returned by UTM. MIT license.
 ObjC.import('Foundation');
 function run(argv) {
   if (argv.length !== 2) throw Error('Expected new VM config and hardware profile');
@@ -18,6 +18,11 @@ function run(argv) {
   network.setObjectForKey($('Shared'), 'Mode');
   networks.replaceObjectAtIndexWithObject(0, network);
   config.setObjectForKey(networks, 'Network');
+  const notes = profile.objectForKey('InstallationNotes');
+  if (!notes || !ObjC.unwrap(notes).includes('English · Installation overview')) throw Error('Missing bilingual installation notes');
+  const information = config.objectForKey('Information').mutableCopy;
+  information.setObjectForKey(notes, 'Notes');
+  config.setObjectForKey(information, 'Information');
   // Fresh UUIDs, drive IDs, filenames, MAC, hardware model, machine ID and
   // fresh EFI/auxiliary storage created by UTM are deliberately retained.
   if (!config.writeToFileAtomically(target, true)) throw Error('Could not save the new VM configuration');

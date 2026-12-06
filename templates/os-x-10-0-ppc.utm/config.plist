@@ -56,18 +56,29 @@
 		<key>IconCustom</key>
 		<true/>
 		<key>Notes</key>
-		<string>UTM Archive 修订候选版，2026-11-28。原作者 adespoton，来源 https://github.com/adespoton/utmconfigs 。
-本包完成配置修复与结构检查，除单独说明外尚未完成逐系统安装和功能验收。
-更改：独立 UUID，避免与原包及其他模板重复；独立本地管理 MAC 地址（有网卡时）；早期 OS X 显式 CUDA/ADB，关闭 USB 与重定向；移除上游历史截图、调试日志和窗口状态，避免冒充本次启动结果。
+		<string>OS X 10.0
 
-原作者说明：
-Mac OS X 10.0.4
+中文 · 大致安装流程
+请自备匹配版本与架构的安装介质；分区或格式化只针对新建的安装目标盘。
+1. 挂载可启动、版本匹配的 PowerPC OS X 10.0 零售安装光盘到 IDE 光驱，保留本模板输入和机器类型，从光盘启动。不能用 Intel 或 Apple Silicon 安装介质替代。
+2. 从安装器菜单打开磁盘工具（具体名称以该版本为准），只初始化本包空白目标盘，使用 Apple Partition Map（APM）及 Mac OS Extended（HFS+；早期版本不要套用 APFS 或新系统的格式选项），不要为 PowerPC 改成 GUID 分区。
+3. 选择新卷开始安装。遇到多张安装盘时，按屏幕要求弹出当前盘并挂载指定的下一张；安装器仍需文件时不要永久断开光驱。
+4. 阶段性重启从新硬盘继续，需要安装盘时保留/更换对应盘。全部安装完成后关机，在 UTM 弹出最后的安装盘，或把系统硬盘移到光驱之前，再从硬盘启动。
+5. 从硬盘进入设置助理并创建账户；按该版本提供的选项完成设置。若需要光盘中的附加组件，临时重新挂载安装盘，用完再弹出。
 
-To configure, use the CD/DVD drop-down to select a retail Mac OS X 10.0 CD image.  ISO, CDR and uncompressed DMG are accepted formats.
+English · Installation overview
+OS X 10.0
+Supply your own version/architecture-matched installation media. Partition or format only the new installation target.
+1. Mount bootable, version-matched PowerPC OS X 10.0 retail installation media in the IDE CD drive. Keep the preset input and machine model and boot the CD. Intel or Apple Silicon media is not interchangeable.
+2. Open the disk utility supplied by that installer (its menu name varies by release). Initialize only the blank target with Apple Partition Map (APM) and Mac OS Extended (HFS+; do not apply APFS or modern-only format choices to these early releases). Do not switch a PowerPC target to GUID.
+3. Select the new volume and begin installation. For multi-disc sets, eject the current disc and mount the requested next disc when prompted. Do not leave the CD drive empty while setup still requires source files.
+4. Intermediate restarts should continue from the new hard disk, with the requested installation disc retained or swapped as needed. Once all installation is finished, shut down and eject the last disc in UTM, or place the system disk ahead of the CD in boot order.
+5. Boot the disk into Setup Assistant and create an account using the choices supplied by that release. Temporarily remount installation media for optional components and eject it afterwards.
 
-Then boot from the image, install onto the existing virtual HD, and shut down the guest VM.  Edit this configuration, select the top IDE drive, and click Move Down.  Save and boot into your new OS.
-
-If the VM won’t start, your device may not support the audio sampling rate used by the emulator. You can disable sound and try again.</string>
+参考 / References
+https://docs.getutm.app/settings-qemu/drive/drive/
+https://support.apple.com/guide/disk-utility/dsku1c614201/mac
+https://github.com/adespoton/utmconfigs</string>
 	</dict>
 	<key>Input</key>
 	<dict>

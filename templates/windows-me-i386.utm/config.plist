@@ -59,9 +59,29 @@
 		<key>Name</key>
 		<string>Windows Millennium Edition</string>
 		<key>Notes</key>
-		<string>从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。
-需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。
-安装器实测状态：结构与空盘检查通过；安装器待实测</string>
+		<string>Windows Millennium Edition
+
+中文 · 大致安装流程
+请自备匹配版本与架构的安装介质；分区或格式化只针对新建的安装目标盘。
+1. 在 IDE CD/DVD 光驱挂载 Windows Me 安装 ISO。不能直接引导的光盘，需另挂兼容的启动软盘并选择带光驱支持的启动方式；Windows Me 使用兼容 Me 的启动环境。
+2. 只对空白目标硬盘执行 FDISK/FORMAT，建立活动主分区；分区后按要求重启。Windows Me 可使用 FAT32；用对应版本的启动环境进行分区和格式化。
+3. 确认 DOS 中的实际光驱盘符。进入光盘的安装目录后运行 SETUP（95 常见 WIN95、98 常见 WIN98、Me 常见 WIN9X 目录；以介质内容为准），开始 Windows Me 安装。
+4. 安装器要求首次从硬盘重启时弹出启动软盘，选择硬盘启动；保留安装光盘供后续硬件检测和文件复制使用，不要重新启动安装流程。
+5. 完成全部设置并进入桌面后再弹出安装 ISO。后续安装网卡/声卡驱动若要求系统光盘，可临时重新挂载；使用适合此系统的驱动，旧版 Windows 不适用现代 SPICE 工具。
+
+English · Installation overview
+Windows Millennium Edition
+Supply your own version/architecture-matched installation media. Partition or format only the new installation target.
+1. Mount the Windows Me installer ISO in the IDE CD/DVD drive. If it is not bootable, attach a compatible startup floppy and choose CD-ROM support. Windows Me needs a Me-compatible startup environment.
+2. Use FDISK/FORMAT only on the blank target and make its primary partition active; reboot after partitioning when required. Windows Me supports FAT32; partition and format using a startup environment compatible with that release.
+3. Identify the actual DOS CD drive letter. Run SETUP in the installer directory on the CD (commonly WIN95 for 95, WIN98 for 98, or WIN9X for Me; inspect your media) to start Windows Me setup.
+4. When setup first needs to continue from the hard disk, eject the startup floppy and boot the hard disk. Leave the installation CD mounted for hardware detection and further file copies; do not start setup again.
+5. Finish setup and reach the desktop before ejecting the ISO. Temporarily remount it if later driver installation requests system files. Use period-compatible drivers; modern SPICE tools do not support these old Windows releases.
+
+参考 / References
+https://docs.getutm.app/settings-qemu/drive/drive/
+https://docs.getutm.app/guides/classic-windows/
+https://wiki.qemu.org/Documentation/GuestOperatingSystems/Windows95</string>
 		<key>UUID</key>
 		<string>3B3135A8-CC5D-542E-909B-AED8482732FB</string>
 	</dict>

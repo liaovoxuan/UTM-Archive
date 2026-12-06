@@ -59,9 +59,26 @@
 		<key>Name</key>
 		<string>OpenBSD 8.0</string>
 		<key>Notes</key>
-		<string>标准 PC 硬件、BIOS 引导、IDE 安装目标盘，面向 BSD 体验。
-自行准备 amd64 安装 ISO。仅完成模板与设备初始化检查，尚未验证 BSD 安装器。
-安装器实测状态：结构与空盘检查通过；安装器待实测</string>
+		<string>OpenBSD 8.0
+
+中文 · 大致安装流程
+请自备匹配版本与架构的安装介质；分区或格式化只针对新建的安装目标盘。
+1. 在 CD/DVD 光驱挂载 OpenBSD 8.0 amd64 的 install80.iso 并启动；cd80.iso 不含完整安装集合，需要可用的软件源。
+2. 在提示处选择 (I)nstall，依次设置键盘、主机名、网络、root 密码和普通账户；确认选择本包空白目标硬盘。
+3. 按安装器选择适合引导方式的整盘分区及默认磁盘标签布局。使用完整 ISO 时从光盘获取安装集合；网络安装则选择可用镜像站，等待集合全部解包。
+4. 看到安装完成提示后，弹出 ISO 再重启，从目标硬盘进入系统；不要在安装集合尚未读取完时弹出光盘。后续按 OpenBSD 文档处理固件与更新。
+
+English · Installation overview
+OpenBSD 8.0
+Supply your own version/architecture-matched installation media. Partition or format only the new installation target.
+1. Boot an OpenBSD 8.0 amd64 install80.iso in the CD/DVD drive. The smaller cd80.iso omits the installation sets and requires an accessible package source.
+2. Choose (I)nstall and configure keyboard, hostname, networking, root password and a regular account. Confirm that the destination is this bundle’s blank hard disk.
+3. Follow the installer’s whole-disk partitioning appropriate to the boot mode and its default disklabel layout. Read sets from CD with the full ISO, or choose a reachable mirror for a network installation. Wait for extraction to finish.
+4. After the installation-complete prompt, eject the ISO and reboot from the target hard disk. Do not eject while sets are still being read. Follow OpenBSD documentation for firmware and subsequent updates.
+
+参考 / References
+https://www.openbsd.org/faq/faq4.html
+https://docs.getutm.app/settings-qemu/drive/drive/</string>
 		<key>UUID</key>
 		<string>4213CA08-2582-5C8B-A531-C265DF7CAA3F</string>
 	</dict>

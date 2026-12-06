@@ -59,9 +59,29 @@
 		<key>Name</key>
 		<string>Kali Linux</string>
 		<key>Notes</key>
-		<string>预设处理器、显示、网络与空白安装目标盘。
-需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。
-安装器实测状态：结构与空盘检查通过；安装器待实测</string>
+		<string>Kali Linux
+
+中文 · 大致安装流程
+请自备匹配版本与架构的安装介质；分区或格式化只针对新建的安装目标盘。
+1. 在可移动 CD/DVD 光驱挂载 ARM64 / aarch64、适用于此 UEFI/VirtIO 虚拟机的安装 ISO，保留模板引导和磁盘接口。不要使用不同架构、树莓派等板卡专用镜像或把预装 raw 磁盘当作 ISO。
+2. 使用适用于此虚拟平台的 Kali Installer ISO，选择 Graphical install 或 Install；ARM64 不能改用只面向特定开发板的镜像。
+3. 配置语言、网络和账户，确认空白目标盘后分区、选择软件集合并安装引导器；若项目没有适配此平台的安装 ISO，不把其他介质强行当 ISO 安装。
+4. 软件包和引导器全部安装成功后，按安装器提示弹出 ISO 再重启；若无法热弹出，正常关机后在 UTM 清除光驱的安装介质挂载，再从系统盘启动。不要删除目标硬盘。
+5. 进入安装后的系统再进行更新和客户机工具配置；需要工具/驱动 ISO 时单独挂载，用完弹出。若安装完成后的重启停在黑屏，先确认安装器已结束，再关机移除 ISO 并重新启动。
+
+English · Installation overview
+Kali Linux
+Supply your own version/architecture-matched installation media. Partition or format only the new installation target.
+1. Mount a ARM64 / aarch64 installer ISO suitable for this UEFI/VirtIO VM in the removable CD/DVD drive. Keep its boot mode and disk interface. Do not substitute another architecture, board-specific images such as Raspberry Pi, or an installed raw disk for an ISO.
+2. Use a Kali Installer ISO suitable for this virtual platform and choose Graphical install or Install. An ARM64 preset cannot use an image restricted to a specific development board.
+3. Configure language, networking and accounts, partition the confirmed blank target, choose software collections and install the bootloader. If no installer ISO supports this platform, do not force an unrelated image into this workflow.
+4. After packages and the bootloader finish successfully, eject the ISO when prompted and reboot. If hot eject is unavailable, shut down normally, clear the CD’s installation-media attachment in UTM, then boot the system disk. Do not delete the target hard disk.
+5. Configure updates and guest integration from the installed system. Mount any separate tools/driver ISO only when needed and eject it afterwards. If the final reboot stalls on a black screen, first confirm installation has finished, then shut down, remove the ISO attachment and start again.
+
+参考 / References
+https://docs.getutm.app/settings-qemu/drive/drive/
+https://www.kali.org/docs/installation/hard-disk-install/
+https://www.kali.org/docs/introduction/download-official-kali-linux-images/</string>
 		<key>UUID</key>
 		<string>ABCD7C82-F13D-5660-9A06-D7965D58C592</string>
 	</dict>

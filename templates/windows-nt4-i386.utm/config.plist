@@ -59,9 +59,28 @@
 		<key>Name</key>
 		<string>Windows NT 4.0</string>
 		<key>Notes</key>
-		<string>从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。
-需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。
-安装器实测状态：结构与空盘检查通过；安装器待实测</string>
+		<string>Windows NT 4.0
+
+中文 · 大致安装流程
+请自备匹配版本与架构的安装介质；分区或格式化只针对新建的安装目标盘。
+1. 保持传统 BIOS、IDE 硬盘与光驱。把 NT 4.0 x86 安装 ISO 设为“CD/DVD (ISO) 映像”；不要把只读 ISO 设成普通硬盘。先尝试从可启动的 NT 光盘引导。
+2. 光盘不可启动时，可使用与光盘匹配的三张 NT 安装启动软盘，或先在目标盘安装 DOS。本包 2 GiB 目标盘可准备 FAT16 活动主分区；DOS 中须加载 ATAPI 光驱驱动和 MSCDEX。
+3. DOS 路线：确认光驱可读后运行 D:\I386\WINNT /B（D: 仅为示例）。/B 将后续启动文件放到硬盘；在继续安装时保留已准备文件的分区，不要中途重新格式化它。直接光盘/NT 软盘路线则按安装器选择目标分区。
+4. 按 NT 安装器提示更换启动软盘。文件复制完成且要求重启时弹出软盘，从硬盘继续；安装光盘保留到图形安装阶段及全部文件复制结束。
+5. 进入 NT 桌面后弹出安装光盘，按需安装匹配 NT 4.0 的补丁和设备驱动。PS/2 鼠标通过 UTM 捕获输入使用；不要为解决光盘问题改成只读目标硬盘。
+
+English · Installation overview
+Windows NT 4.0
+Supply your own version/architecture-matched installation media. Partition or format only the new installation target.
+1. Keep legacy BIOS and the IDE hard disk/CD drive. Attach an x86 NT 4.0 ISO as CD/DVD (ISO) Image, not as a read-only hard disk. Try a bootable NT CD first.
+2. For a non-bootable CD, use the three NT Setup floppies matching that CD, or install DOS on the target first. The 2 GiB target can use an active FAT16 primary partition. DOS needs an ATAPI CD-ROM driver plus MSCDEX.
+3. DOS route: confirm CD access, then run D:\I386\WINNT /B, replacing D: with the actual drive. /B stages startup files on disk; retain that prepared partition rather than reformatting it during setup. CD/NT-floppy installs instead follow their partition-selection prompts.
+4. Swap NT Setup floppies when asked. Once file copying requests a reboot, eject the floppy and continue from the hard disk. Keep the NT CD mounted through GUI-mode setup and all remaining file copies.
+5. After reaching the NT desktop, eject the installation CD and install NT 4.0-compatible updates/drivers as needed. Use UTM input capture for the PS/2 mouse. The target hard disk must remain writable.
+
+参考 / References
+https://docs.getutm.app/settings-qemu/drive/drive/
+https://support.dynabook.com/support/viewContentDetail?contentId=441089</string>
 		<key>UUID</key>
 		<string>F8FE87F3-65BA-58BD-9F98-255F12BBC924</string>
 	</dict>

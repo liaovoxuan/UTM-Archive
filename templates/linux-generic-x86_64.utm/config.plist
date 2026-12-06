@@ -59,9 +59,28 @@
 		<key>Name</key>
 		<string>Linux 通用 · x86_64</string>
 		<key>Notes</key>
-		<string>适用于 Ubuntu、Debian、Fedora、Kali、openSUSE、Alpine 等支持 UEFI / VirtIO 的安装介质。
-选择对应架构的安装 ISO；各发行版共用这套硬件预设，无需重复下载模板。按实际安装需求调整内存与磁盘。ARM64 方案面向 Apple Silicon；Arch Linux ARM 等没有通用安装 ISO 的系统仍需手工部署。通用性不等于每个发行版都已实测。
-结构与空盘检查通过；安装器待实测</string>
+		<string>Linux 通用 · x86_64
+
+中文 · 大致安装流程
+请自备匹配版本与架构的安装介质；分区或格式化只针对新建的安装目标盘。
+1. 在可移动 CD/DVD 光驱挂载 x86_64 / amd64、适用于此 UEFI/VirtIO 虚拟机的安装 ISO，保留模板引导和磁盘接口。不要使用不同架构、树莓派等板卡专用镜像或把预装 raw 磁盘当作 ISO。
+2. 启动发行版的 Install/Graphical install；Live 桌面需另外选择安装到硬盘。配置语言、网络和账户，仅选择本包空白目标盘。
+3. 按发行版安装器分区并安装引导器；UEFI 需要 EFI 系统分区，VirtIO 磁盘常显示为 vda。Arch 等手工安装须按其官方指南完成写盘与引导器；Arch Linux ARM 等无通用 ISO 的项目不能直接套用此向导。
+4. 软件包和引导器全部安装成功后，按安装器提示弹出 ISO 再重启；若无法热弹出，正常关机后在 UTM 清除光驱的安装介质挂载，再从系统盘启动。不要删除目标硬盘。
+5. 进入安装后的系统再进行更新和客户机工具配置；需要工具/驱动 ISO 时单独挂载，用完弹出。若安装完成后的重启停在黑屏，先确认安装器已结束，再关机移除 ISO 并重新启动。
+
+English · Installation overview
+Generic Linux / x86_64 / amd64
+Supply your own version/architecture-matched installation media. Partition or format only the new installation target.
+1. Mount a x86_64 / amd64 installer ISO suitable for this UEFI/VirtIO VM in the removable CD/DVD drive. Keep its boot mode and disk interface. Do not substitute another architecture, board-specific images such as Raspberry Pi, or an installed raw disk for an ISO.
+2. Start the distribution’s Install/Graphical install action; a live desktop needs its separate Install to Disk action. Configure language, networking and accounts, selecting only this bundle’s blank target.
+3. Use distribution-guided partitioning and install a bootloader. UEFI needs an EFI System Partition; a VirtIO disk often appears as vda. Manual distributions such as Arch need their official deployment/bootloader steps. Projects without a generic installer ISO, such as Arch Linux ARM, cannot simply follow a desktop wizard.
+4. After packages and the bootloader finish successfully, eject the ISO when prompted and reboot. If hot eject is unavailable, shut down normally, clear the CD’s installation-media attachment in UTM, then boot the system disk. Do not delete the target hard disk.
+5. Configure updates and guest integration from the installed system. Mount any separate tools/driver ISO only when needed and eject it afterwards. If the final reboot stalls on a black screen, first confirm installation has finished, then shut down, remove the ISO attachment and start again.
+
+参考 / References
+https://docs.getutm.app/settings-qemu/drive/drive/
+https://www.debian.org/releases/bookworm/amd64/ch03s01.en.html</string>
 		<key>UUID</key>
 		<string>C629502D-07DB-56E9-9E41-932ADAA0370B</string>
 	</dict>

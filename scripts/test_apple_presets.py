@@ -17,7 +17,7 @@ class ApplePresetTests(unittest.TestCase):
             subprocess.run(['osacompile','-o',str(Path(td)/'Create.scpt'),str(ROOT/'scripts/apple-kit/Create.applescript')],check=True,capture_output=True)
         subprocess.run(['zsh','-n',str(ROOT/'scripts/apple-kit/Create.command')],check=True)
 
-    def test_only_hardware_changes_and_fresh_platform_identity_survives(self):
+    def test_hardware_and_notes_change_while_fresh_platform_identity_survives(self):
         for folder in (ROOT/'presets/apple').iterdir():
             with self.subTest(preset=folder.name), tempfile.TemporaryDirectory() as td:
                 profile=plistlib.loads((folder/'hardware-profile.plist').read_bytes())
@@ -32,8 +32,10 @@ class ApplePresetTests(unittest.TestCase):
                 path=Path(td)/'config.plist';path.write_bytes(plistlib.dumps(fresh))
                 subprocess.run(['osascript','-l','JavaScript',str(ROOT/'scripts/apple-kit/Apply-profile.js'),str(path),str(folder/'hardware-profile.plist')],check=True,capture_output=True)
                 result=plistlib.loads(path.read_bytes())
-                for key in ('Information','Drive','Network'):
+                for key in ('Drive','Network'):
                     self.assertEqual(before[key],result[key])
+                self.assertEqual({k:v for k,v in result['Information'].items() if k!='Notes'},before['Information'])
+                self.assertEqual(result['Information']['Notes'],profile['InstallationNotes'])
                 for key in ('MacPlatform','Boot'):
                     self.assertEqual(before['System'][key],result['System'][key])
                 for key in ('CPUCount','MemorySize'):

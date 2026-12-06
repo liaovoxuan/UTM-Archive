@@ -149,9 +149,27 @@
 		<key>IconCustom</key>
 		<true/>
 		<key>Notes</key>
-		<string>经典 PowerPC Mac 配置，保留对应年代的输入与机器设置。
-需自行准备对应的零售安装介质；安装前可能需在磁盘工具中格式化空盘。 本次硬件、启动顺序、网络和输入设置已按用户授权对齐 MacD 的可用实例；只生成独立空盘，不复制已安装系统或变量状态。
-已验证（本机可用配置对照）</string>
+		<string>Mac OS 9.2.2
+
+中文 · 大致安装流程
+请自备匹配版本与架构的安装介质；分区或格式化只针对新建的安装目标盘。
+1. 在可移动 IDE 光驱挂载可启动、适用于 PowerPC 的 Mac OS 9.2.2 安装光盘，并从光盘启动；不要使用 Intel Mac 或其他机型专用恢复盘。
+2. 在光盘的 Utilities 中打开 Drive Setup，只初始化本包空白目标硬盘，使用 Mac OS Extended（HFS+）；保留适合 PowerPC 的 Apple 分区图。
+3. 运行光盘安装器并选择新卷。在安装器的 Options 中取消“Update Apple Hard Disk Drivers / 更新 Apple 硬盘驱动”，再开始复制；不要提前弹出正在使用的光盘。
+4. 全部安装完成后关机，在 UTM 弹出安装 ISO，或将系统硬盘的启动顺序放到光驱之前，再从硬盘启动并完成初始设置。后续需要光盘文件时可临时重新挂载。
+
+English · Installation overview
+Mac OS 9.2.2
+Supply your own version/architecture-matched installation media. Partition or format only the new installation target.
+1. Mount a bootable PowerPC-compatible Mac OS 9.2.2 installation CD in the removable IDE CD drive and boot it. Do not use Intel Mac media or a restore disc restricted to another machine.
+2. Open Drive Setup in the CD’s Utilities folder and initialize only the blank target as Mac OS Extended (HFS+), using the Apple partition map appropriate for PowerPC.
+3. Launch the CD installer and select the new volume. In Options, uncheck “Update Apple Hard Disk Drivers” before starting the copy. Keep the CD mounted while the installer uses it.
+4. Once all installation is finished, shut down and eject the ISO in UTM, or place the system hard disk ahead of the CD in boot order. Boot the disk and finish initial setup; remount the CD later only if needed.
+
+参考 / References
+https://docs.getutm.app/settings-qemu/drive/drive/
+https://docs.getutm.app/guides/classic-macos/
+https://support.apple.com/guide/disk-utility/dsku1c614201/mac</string>
 	</dict>
 </dict>
 </plist>

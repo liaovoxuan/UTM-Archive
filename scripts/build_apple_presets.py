@@ -5,6 +5,8 @@ import json
 import shutil
 import zipfile
 from pathlib import Path
+import plistlib
+from installation_notes import render_notes
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -18,6 +20,9 @@ def build():
             shutil.rmtree(dest)
         dest.mkdir(parents=True)
         shutil.copyfile(folder / 'hardware-profile.plist', dest / 'hardware-profile.plist')
+        profile=plistlib.loads((dest/'hardware-profile.plist').read_bytes())
+        profile['InstallationNotes']=render_notes(meta)
+        (dest/'hardware-profile.plist').write_bytes(plistlib.dumps(profile,sort_keys=False))
         for name in ('Create.command', 'Create.applescript', 'Apply-profile.js'):
             shutil.copyfile(ROOT / 'scripts/apple-kit' / name, dest / name)
         (dest / 'Create.command').chmod(0o755)
@@ -40,7 +45,11 @@ def build():
 选择自己的镜像，设置 4 核、8192 MiB 内存、{meta['diskBytes']//1024**3} GiB 空盘。
 hardware-profile.plist 提供显示与输入等具体参数；不要把此文件当作完整 .utm 导入。
 
-## English
+## 分系统安装流程 / OS-specific installation overview
+
+{render_notes(meta)}
+
+## Creation kit details
 
 This is a local creation preset, not a directly importable .utm bundle.
 No virtual disk, installer, existing EFI/auxiliary storage, machine identity or OS is included.

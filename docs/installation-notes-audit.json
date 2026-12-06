@@ -1,0 +1,1069 @@
+{
+  "date": "2026-12-06",
+  "baseCommit": "b969b8c76b62fe14a776485da8f96bed52158b23",
+  "scope": "Bilingual OS-specific installation notes; no runtime tests or validation-status changes.",
+  "sources": [
+    {
+      "id": "freebsd-15-1-x86_64",
+      "path": "templates/freebsd-15-1-x86_64.utm/config.plist",
+      "before": "92e86663664ac56f154ab28b7e57aa9ff19d35e9c29e6f19ee93e33c47cad6d0",
+      "after": "6bfdcc17ced073b662f74fe03755cebb1fdbd281b52abdd7df9b8ab65609ceec",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "linux-generic-aarch64",
+      "path": "templates/linux-generic-aarch64.utm/config.plist",
+      "before": "97aa3fd512e416649a0ce7258d1d4e8b996c786bdc7f26b386f08331ea4e4a4c",
+      "after": "9b282a0a2433b3fb54bc3ea0ca497f9384243fb79b51f0225945f9a58bc6dce6",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "linux-generic-x86_64",
+      "path": "templates/linux-generic-x86_64.utm/config.plist",
+      "before": "eccf169a44cda953643cd01e1fa0a10a5663292b71f08f3121a83622960c6077",
+      "after": "4782e08b03a386f9567857c6a4d62df528561e7257f7e3efffe94c9e3b37fd66",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "mac-os-9-1-ppc",
+      "path": "templates/mac-os-9-1-ppc.utm/config.plist",
+      "before": "7cd7a5d473bd05fb1973d0a5852a7b4c041bd72e02e9ea7475f1624bf738ef09",
+      "after": "d4aa9e6f4cd40925e00b9e794b09d8f357dacd72162ae1a154f16bb7878e1b5c",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "mac-os-9-2-1-ppc",
+      "path": "templates/mac-os-9-2-1-ppc.utm/config.plist",
+      "before": "050872c2ec7e24a3f1c4316e585c2ce35ce07294d985bb50e308600d70893131",
+      "after": "4b40b1055bd9a63d98c1e85aca25b39402ea5194b77c23a31173506074b440b5",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "mac-os-9-2-2-ppc",
+      "path": "templates/mac-os-9-2-2-ppc.utm/config.plist",
+      "before": "e81c2a10aa07286800f2b3dff42251791dc178a285522135baf960c6befbfd95",
+      "after": "8fb95b2201c6bb38ac521820d02350f00f57db2d7d02d32f1dde4829cb30b62d",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "openbsd-8-0-x86_64",
+      "path": "templates/openbsd-8-0-x86_64.utm/config.plist",
+      "before": "e99909d4cb483a59ab6ca133876539bed4484526a3a9017c6fdc0b436ac1ea2a",
+      "after": "832400ae5340261c96a8604710828a48d7eadb78208b69ff5a4e2438340e232d",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "os-x-10-0-ppc",
+      "path": "templates/os-x-10-0-ppc.utm/config.plist",
+      "before": "02c30ae1407aa85ae3e2383490ba363723fb193e60ca51d0dd6bb191e1d7d3de",
+      "after": "0b599f3d2d889ce854103765aea9482f90f70d2d9a0b3e2b944fe60d3b3687c4",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "os-x-10-1-ppc",
+      "path": "templates/os-x-10-1-ppc.utm/config.plist",
+      "before": "84deee4feb6eaab567467baf489b2393451e94c2b9a3e33c8db20302d0d70d51",
+      "after": "42875ebf487f9fb89a3407411a0ac02d9d889ce26e637267a838050da5ea687c",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "os-x-10-2-ppc",
+      "path": "templates/os-x-10-2-ppc.utm/config.plist",
+      "before": "f7b704b26bff63eb44ef5b2796746598c81c4965bb2206b456e879944f6e30e7",
+      "after": "c46b962e5f68cc5625f92094f8c266657bd308b9acb6e7872ccb338c8a0bf1ab",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "os-x-10-3-ppc",
+      "path": "templates/os-x-10-3-ppc.utm/config.plist",
+      "before": "73fb79ddae1d69567c97b5e57e1164064ebae4c4ff395d90dd5a50e60a98a3ce",
+      "after": "703dae4beb0bfdcf2deb3f10ca26fcf0be5724b52c8d614f5dbee2cc8dd0ce29",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "os-x-10-4-ppc-ppc",
+      "path": "templates/os-x-10-4-ppc-ppc.utm/config.plist",
+      "before": "159948a220acc97727b90e9e86e08b2ee06158ba11e2085eb57887702866a3c0",
+      "after": "bf69100a9a204db4b28178fbc2e903ff8369fe1a6a5995553b5d22188188d878",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "os-x-10-5-ppc-ppc",
+      "path": "templates/os-x-10-5-ppc-ppc.utm/config.plist",
+      "before": "4066f7084de0c8a28c748b7e16b88a5d0b330eb4b1e580c7f831dcee64e5a337",
+      "after": "0f90fa014cd1296a8546b1db642d275bc0cf822a58009a4d8db9e435b84ccfe4",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "os-x-10-8-x86_64",
+      "path": "templates/os-x-10-8-x86_64.utm/config.plist",
+      "before": "f642633db57656fc0aa8cd0a7174212ea882b7b85398c46de865a3d062c41bdf",
+      "after": "99c916d56716f64ae67882f71caa0fd1e6084b1a9c26e628d88affef89a75f87",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "os-x-10-public-beta-ppc",
+      "path": "templates/os-x-10-public-beta-ppc.utm/config.plist",
+      "before": "f59e79b1b56312dcc91c46ca2bd84dbc12ef7578881dc5a85587bdc84b32655d",
+      "after": "9283052fda4eefbc9a8dbf6fa54322ca1355d55579ab7e8d42ccd837511bcad5",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "os-x-server-10-0-ppc",
+      "path": "templates/os-x-server-10-0-ppc.utm/config.plist",
+      "before": "84292625d045477ad0d28ca2641db16581f8320e0067b964f625adf291029adf",
+      "after": "5d08f65561a9bd66b1a310626e54426d04818fd6ee2d50b838b25e6936032ce1",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "os-x-server-10-1-ppc",
+      "path": "templates/os-x-server-10-1-ppc.utm/config.plist",
+      "before": "5498cb04fa31811ebc31387f48a8533ccb6ff6ee830a39a00275568b3a0b1d5e",
+      "after": "44f92ac92a09777d00a11f27463d4cfb69acb4d3365552fafcf551d1fd2b7fbb",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "os-x-server-10-2-ppc",
+      "path": "templates/os-x-server-10-2-ppc.utm/config.plist",
+      "before": "1177e0efeaf7e50862c37fc9f6ff3d524a9e90a51dc1b5cc7afcbad0b552469b",
+      "after": "1e947e5cdabfa11c2c837ec5b8ab984332b688268dc181b8a9655952caa6192d",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "os-x-server-10-3-ppc",
+      "path": "templates/os-x-server-10-3-ppc.utm/config.plist",
+      "before": "c4b32def704d5d386cf9981976a61fb762eeb5499b288cef71c8f43c3b388fdd",
+      "after": "6b34cb00247f9a3d52fd80e3cf23e1bad20519960fdeb2570259c2b129fbf144",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "os-x-server-10-4-ppc-ppc",
+      "path": "templates/os-x-server-10-4-ppc-ppc.utm/config.plist",
+      "before": "4848c95b628ff45cca310db91147606752b3329ce32d4d21794d7cfcea5e9f9f",
+      "after": "bf7de5e1ea8c2c97efd09f9096593430546854393348038b976045c04844024d",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "os-x-server-10-5-ppc-ppc",
+      "path": "templates/os-x-server-10-5-ppc-ppc.utm/config.plist",
+      "before": "ca6d350d67450fc0e42edb7f299ad976077e1706f58076573378b384266ef5aa",
+      "after": "feb2723721bf754c8123d47ba15043e59923b4b6b95de688fa96fbdc57a6016b",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "windows-10-arm64",
+      "path": "templates/windows-10-arm64.utm/config.plist",
+      "before": "285d32dfaed52c1478e4278b1382ace6e0c65bb5d5875192d9e13c96ce1386c6",
+      "after": "2139431135fecd457816ba0a8b5e086921f85c061ea78fa490d634ba47b28e6f",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "windows-10-x86_64",
+      "path": "templates/windows-10-x86_64.utm/config.plist",
+      "before": "20525bcf28e82c1ce6b7d92555f392271e20d0bffc135e3a1e394779095bdaaa",
+      "after": "4d38ff1a0c666dd40e35d17058095408860e73d0a917a1dfc7faa26ae3165799",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "windows-11-arm64-qemu-dx11",
+      "path": "templates/windows-11-arm64-qemu-dx11.utm/config.plist",
+      "before": "996b3d8c39f38e25b12126610e6d3cd260d6f3d0d04ead912d18a03578807747",
+      "after": "109a6839eb4281c78bec4b357cb11a829a137bfd76714f612b8299b0ec1feafa",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "windows-11-arm64",
+      "path": "templates/windows-11-arm64.utm/config.plist",
+      "before": "dd35fc4b79a269f38037acda702dbbbe78f0e11b4223cbea59a975e335ff65fc",
+      "after": "c093fa61fefc63629a0687ba4224a70c11ecdeaf89cd2a1943bf971298c1a4d0",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "windows-11-x86_64",
+      "path": "templates/windows-11-x86_64.utm/config.plist",
+      "before": "56ae5c0d6fe5d656589e67439b7cf160688dd999834bc373f651d332024fd50d",
+      "after": "403a11cf06a512b5db0fd19194d18cd167b943a5ba7a86463aa05bedbdf133ca",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "windows-2000-i386",
+      "path": "templates/windows-2000-i386.utm/config.plist",
+      "before": "0b89299e61be76d0bb300d6a28ee339742fed953290e9f0cf8dbd71a469b3044",
+      "after": "08214705b252bbe726d92822fd1248dae5729fdc587169bcc722cf837b1ec320",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "windows-3-11-i386",
+      "path": "templates/windows-3-11-i386.utm/config.plist",
+      "before": "9080ec71002c41c9e63207120000b4bd6d6abeb2c7edef15ee48ad698d9e5dba",
+      "after": "57fd2c7922a5ab02e426065ae9b0d94b06663181314717ea607d033be9d1fb2d",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "windows-7-x86_64",
+      "path": "templates/windows-7-x86_64.utm/config.plist",
+      "before": "bb2b2ab5f3872d03d4ea413a4b9391639366d3d18e1558239913924f353bf0a3",
+      "after": "2fab7c3dce21044df93f0e8247d33d365f64d59ece47a8ad3950da5ea4e48852",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "windows-8-1-x86_64",
+      "path": "templates/windows-8-1-x86_64.utm/config.plist",
+      "before": "44da1b1e9eb2176bdf8bebcafd50d721b7d4393a867a79ceafe2cff7a3b432fc",
+      "after": "9ed967e94e315ff64d0e5a433042cd7bee143d54ebeb98bbee46d2be4d1d60f8",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "windows-8-x86_64",
+      "path": "templates/windows-8-x86_64.utm/config.plist",
+      "before": "a71ed4b3cbe029b9e4d331fd3ced0978be8f00117d5c82a1d51cf22205ef0fe0",
+      "after": "084a384ca5061d006da5627220c7c09f2afb4eba95ee8d51f5e8f1b603062c2b",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "windows-95-i386",
+      "path": "templates/windows-95-i386.utm/config.plist",
+      "before": "d7efaa4a4aeaf100e4fb02f47af3e5c0060a2c2cc0e7e7f9f05fa6e3c8b37072",
+      "after": "1f22756a0cacbb12350727972081f8fd7f246fb3ac653a56e3d26c72480e971e",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "windows-98se-i386",
+      "path": "templates/windows-98se-i386.utm/config.plist",
+      "before": "6e37687544f006d461ac9453e6b55a8308971353e53c128218e8c46bf8bba05d",
+      "after": "d4eb37ca9f9ce8ff3ab38fa52c6b5c769f87232780e2e89e844c2e64a4dd767f",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "windows-me-i386",
+      "path": "templates/windows-me-i386.utm/config.plist",
+      "before": "0d74812e52ef1433553b2c5587b82ee3c72af000a73de7c9e2030bcac17d79b1",
+      "after": "8d94479f03d3d282ecc7b4e64984c74a4a4542c6520d9edf1d8eb37d31035e94",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "windows-nt4-i386",
+      "path": "templates/windows-nt4-i386.utm/config.plist",
+      "before": "039d1bb6145840f75d0786fbbf216155030e92a66c383596deced09be4d1c212",
+      "after": "9b9dce41f3a80995e097a8ba56f18276e146fe4ecd937dc1bf9d6ba5158d68b6",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "windows-vista-x86_64",
+      "path": "templates/windows-vista-x86_64.utm/config.plist",
+      "before": "c890af65698f678ef002c49a150084f2404e4f099d6821acbf23464d619bf88c",
+      "after": "6b332870d5c4fb2e0ac0aa9ee953fca7fceab8b1559773df31f48d763f5c2128",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "windows-xp-i386",
+      "path": "templates/windows-xp-i386.utm/config.plist",
+      "before": "79e68127ea9a36ceda901492cd09bd704149a34728f5a31062decff185b87e23",
+      "after": "a12c4529f2f4d88428a65a6f69fefb1e1156279e6f42b1e788c9a755fe410d5d",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "windows-xp-x86_64",
+      "path": "templates/windows-xp-x86_64.utm/config.plist",
+      "before": "77e39642ac784a60068e781120f05a8df16bed9b5f3ce562182d71f82d7e7b83",
+      "after": "b2165b5dbc67e1d390577d58713fb5e5e8ea59d3f3b1fea77568b3e31b27bf54",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "alpine-3-21-arm64",
+      "path": "archive/linux-v1/alpine-3-21-arm64.utm/config.plist",
+      "before": "d0ae17d41cbe53b4de7fcd2b7d5279f48b3095a8055571cabaca81d067a767ae",
+      "after": "91650783476480ec7fb0fadb819ef653b862e28d75b7bd5ed282df57509685c8",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "alpine-3-21-x86_64",
+      "path": "archive/linux-v1/alpine-3-21-x86_64.utm/config.plist",
+      "before": "35e381274e7f7e96f35a47eac107edfcfb3ee96a28db19499c3e98ee92bd01d9",
+      "after": "87db5e90505c0be78234085df1268869cbdc208e42c2019406f7adc3e9a37929",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "archlinux-arm64",
+      "path": "archive/linux-v1/archlinux-arm64.utm/config.plist",
+      "before": "42bc87eb83aed76f36546b3811a92cc3245b1238f180643d3c78c8e733e560aa",
+      "after": "d10d0002959b34c341a421049b0581620b54d370023302564c196142ba2eb7ff",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "archlinux-x86_64",
+      "path": "archive/linux-v1/archlinux-x86_64.utm/config.plist",
+      "before": "a197f4242c9bdbcaf54529be11448c95c816b6baf9a715d7cd78d99bb8fa0629",
+      "after": "f886b6b7434329e5c52b4fa0f223eb31c6953d79c2eb0b5362f1e6309ca0b4db",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "debian-12-arm64-qemu",
+      "path": "archive/linux-v1/debian-12-arm64-qemu.utm/config.plist",
+      "before": "08cc34d2ae10a02e8819fdffad71fbf04dcb8f934539c7a61f7ecd020e465300",
+      "after": "96b9526e31ac8857d3616f1c5fa65a6d081d9ca69fa269beedd5950ed666dbb1",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "debian-12-arm64",
+      "path": "archive/linux-v1/debian-12-arm64.utm/config.plist",
+      "before": "a2327fc72d1fab13cf391b8823b842b96c5d57aee957e146f168bf434dbc5c3b",
+      "after": "5e34b5fe5cdbe4dbc7d6876e621ef11bf826f5e6c3dfe22bb7304bcd22f6f53e",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "debian-12-x86_64",
+      "path": "archive/linux-v1/debian-12-x86_64.utm/config.plist",
+      "before": "e689980d8ac75df06452236d40fb1bb9d5332448990e8a04d48baad26ac7d0a0",
+      "after": "e257670693f170c7ca08eaada1b20f7716c03513634801b8f793c490c9f41433",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "debian-13-aarch64",
+      "path": "archive/linux-v1/debian-13-aarch64.utm/config.plist",
+      "before": "94545875617f54d29ede8184f8d271f51fa8368e3848be374e3d9c263a7a3325",
+      "after": "b8f81ac5cc8ec8f6a730e5d7d23f1e60f3d02cc1e0171c7a86a73efcc448ab9b",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "debian-13-x86_64",
+      "path": "archive/linux-v1/debian-13-x86_64.utm/config.plist",
+      "before": "fa5825861cbb6c1035780c3795ef991ee55e7eaa2dbec804bbd92191c6722b42",
+      "after": "216dae89c7aba5b466bf18df69986037f149024b17eddc05bc0eee780e45e657",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "fedora-41-arm64",
+      "path": "archive/linux-v1/fedora-41-arm64.utm/config.plist",
+      "before": "4836e18417270c92b744f8d9bba4aea9a84b59e09b37d8551d51f2af17b8e31e",
+      "after": "edd60e2a081354c7d71c4cce29c74059c6397c62db17129aef44b34536199c94",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "fedora-41-x86_64",
+      "path": "archive/linux-v1/fedora-41-x86_64.utm/config.plist",
+      "before": "20d64316cf352d727e568ae1fb3e5ed382289e3204c6dcb4054540e3e564bf84",
+      "after": "bfacdf587a7104e4c4bbae71367006d24311ac1528add4032f608840c6b50302",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "kali-2025-arm64",
+      "path": "archive/linux-v1/kali-2025-arm64.utm/config.plist",
+      "before": "2f5b1977e724b1205664443119b51e1debcc443c42a91ca11525c3ca89bcfe80",
+      "after": "dbdea545ab1c63146a7d06f3a622f84e3a790688a5b4be7c1d19cd9f908e597d",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "kali-2025-x86_64",
+      "path": "archive/linux-v1/kali-2025-x86_64.utm/config.plist",
+      "before": "aca4af06ec647dccd5275984557a0c8a2cb1920bede99238f99fade9deaee4ff",
+      "after": "75c4806772362409ce39e1f1693d71d294dcf40a583bfd779c49e6749f7c84ee",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "opensuse-tumbleweed-arm64",
+      "path": "archive/linux-v1/opensuse-tumbleweed-arm64.utm/config.plist",
+      "before": "aa2c11e5cb63fd813b133e8ed51e1d84e91af4ccae13fe62ba237adfc8be5de9",
+      "after": "1b9e53f36c8f4b82a6b2b3d084f8a695c6ef9bedc4f63b12071c1e2046022b9c",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "opensuse-tumbleweed-x86_64",
+      "path": "archive/linux-v1/opensuse-tumbleweed-x86_64.utm/config.plist",
+      "before": "f0c6978ff5882988fe1f73aaef2d1944c97b4709887fe178cc03d9cdae7eeb41",
+      "after": "2ad13fcd70a98eb708938349a7c5b8379c91794cbce38ab696ce75c5e3476827",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "ubuntu-22-04-arm64",
+      "path": "archive/linux-v1/ubuntu-22-04-arm64.utm/config.plist",
+      "before": "2d2d7f002b92a88264b74f7123291af6f80f5b28f23a246ac143204c7f1e6400",
+      "after": "dcbe5ff9b9dbfc6d7e7a4032808c96d33b72ba36af257fb8fa5fe5c4163d0588",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "ubuntu-24-04-arm64",
+      "path": "archive/linux-v1/ubuntu-24-04-arm64.utm/config.plist",
+      "before": "e2eb317a7f1ee0f54db797a8305eedd4d089b6b3bb35535aff254199cbffd71c",
+      "after": "d5b7139445550cc64b195bd72d75a96f4dbc491a54fc825e83b6617692a52ca7",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "ubuntu-24-04-x86_64",
+      "path": "archive/linux-v1/ubuntu-24-04-x86_64.utm/config.plist",
+      "before": "22f99b22e7e1c361cc66bae3226a050fe0b72b6076fcb4ec196468c01f45d808",
+      "after": "2ad39f3989bb74feecf8acde1bfdef17d930712941ae158b3a0698363cb72f55",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "linux-generic-apple-aarch64",
+      "path": "presets/apple/linux-generic-apple-aarch64/hardware-profile.plist",
+      "before": "0cec60ea90cb942b90bbee0e581881c41d8ce4d98e2905bdad8046604c6560ab",
+      "after": "d022ca5021bfd0f858579de9fed3d31ae16c14cb83543662c60234618dc26508",
+      "hardwareAndIdentityUnchanged": true
+    },
+    {
+      "id": "macos-12-plus-apple-aarch64",
+      "path": "presets/apple/macos-12-plus-apple-aarch64/hardware-profile.plist",
+      "before": "b4329f040c8da8a12cf6c25cd03bdbe340f2e58c6adf86cda5b4587bbf9ffc3b",
+      "after": "b9d6a67f02dfc84dcd11e8d252264aae5cdf18ab3d5c55763e5c93c36dc49f96",
+      "hardwareAndIdentityUnchanged": true
+    }
+  ],
+  "archives": [
+    {
+      "id": "linux-generic-aarch64",
+      "path": "downloads/linux-generic-aarch64.utm.zip",
+      "before": "5ec90e7dcb004f8fb400c01355282002ba70ae981904f073a44a32082a1f51ee",
+      "after": "8ce07442b8e90be279dca7ec064764b251dfe54e615142b0f62df404b1be9405",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "d540e67a60a1b940ac9dda21e516b9570e8db916d2fb1a12766d3d67453cc573",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "windows-10-x86_64",
+      "path": "downloads/windows-10-x86_64.utm.zip",
+      "before": "693d5264761f0cd9cacce4d51536f9e428c8d6bcd287713bf1362be23c01ceb0",
+      "after": "a52072815a0621965600ce753ac24a9727b23546246ef3fbe9726b2e5350b86a",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "9a998bb072ff507034d23a9faad92dc6768d08791377486cb77ff490e5bf7039",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "windows-11-arm64-qemu-dx11",
+      "path": "downloads/windows-11-arm64-qemu-dx11.utm.zip",
+      "before": "cf35cb9f8fb3cf320b365d1d17b5120f4c63ee05429c0de354c0ff9b05f2f361",
+      "after": "5f68490f8fae57221852885a08b0f28369220889df730b62c4795d639e78b9c8",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "9a998bb072ff507034d23a9faad92dc6768d08791377486cb77ff490e5bf7039",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "windows-3-11-i386",
+      "path": "downloads/windows-3-11-i386.utm.zip",
+      "before": "5e7bc07e14311d466e52f4598c19521d69a700fbb33378d84d4c91dad112f978",
+      "after": "d02233c4b20a376fadc5ec1392f61a1519cbcae6bdead6eab528f4302f037659",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "3b107e52f63fab104395d42dbb0d08b9ef9cb3f10b1e32fe083674dba258e7f8",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "windows-98se-i386",
+      "path": "downloads/windows-98se-i386.utm.zip",
+      "before": "fcd7acaba4472a3b6e982df62125819b96e45ba3ab52592f8ac971013d344eda",
+      "after": "fb22639a80905095c41565ab4a1916fe794569f3bb52fdd4050b40fad9018010",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "8cf73f8d367b56e81afc7e25dba3226168f8f05790ccf7e846de51e931478133",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "windows-nt4-i386",
+      "path": "downloads/windows-nt4-i386.utm.zip",
+      "before": "ed82fdd230c161c9d87e4001f141d3304a6105790ae75fe7e28933d8f7e93c41",
+      "after": "d6f8c4cf35a2074421f2ebda7de216aa3c7add03b2a25c5839860e47fddf4e86",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "08587a3503226a49b8739afba6a79783190995c042d6f0c330a988bd44ec0d49",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "windows-xp-i386",
+      "path": "downloads/windows-xp-i386.utm.zip",
+      "before": "d9e703edebb6c92fbeb00412fdfb034d41f6551ebaca12a51bd2bfba1cc59af5",
+      "after": "0b3a86dfa23db43883b786cec7289b64f582706c7acbdb8edd4e2fb5acbd2bb2",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "693313d3d5af9d7c4b7f145b141bb3342d439bfa1a445b5ffd1f1cdef5716476",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "mac-os-9-2-2-ppc",
+      "path": "downloads/mac-os-9-2-2-ppc.utm.zip",
+      "before": "71b04a7092bf9dce68bb87f95d4a187c682328100941d86f2c13fd65d79f34ce",
+      "after": "b5886792105472a0416a0771348a4a52d57608f6fd500ab4aaa39e5f3b5980b6",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "036c4aabd93a72a0c98d64c5f796ce0bd9f06a2e55c99a5699d928872de28298",
+        "LICENSE.upstream": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+        "MacOS9.2.2.icns": "81ee6e7a99418f4360aa88b61b8eb8e9ea60c32e7cd89051357305163fa6e4d2"
+      }
+    },
+    {
+      "id": "os-x-10-1-ppc",
+      "path": "downloads/os-x-10-1-ppc.utm.zip",
+      "before": "4ce7871447def1641d7407fa17b871d0e1af09c7a05f9939f6f2dfde4c69880c",
+      "after": "635081a6f1304f4d5aab2e2a9c36b56ed13eab0201ec75fe9e899c8bdcfdd436",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Images/OS X 10.1.qcow2": "8cf73f8d367b56e81afc7e25dba3226168f8f05790ccf7e846de51e931478133",
+        "LICENSE.upstream": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+        "OSX10.1.icns": "1773168848757929518fcfe64dcc68b060cf4a6fcdd6e8bd579b900989241be6"
+      }
+    },
+    {
+      "id": "os-x-10-8-x86_64",
+      "path": "downloads/os-x-10-8-x86_64.utm.zip",
+      "before": "0255b01e35f23a2c40931ec6fedf4eca39f28502bde0f1095a3d1af82f1a3ac6",
+      "after": "01d851233aa82ce908477dfb7e53c0d021bb67b3ce1d871b42410c32683af6d1",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Images/EFI-LEGACY.qcow2": "ffd0c3fad2404f02a1f186b1f418dee262dcb689b777c877b1f06a0275a71fd6",
+        "Images/OVMF.bin": "8a7ef5356384de4e6859a070ffe6d2e1aefddfc568e9cb19b17cf9fba78b25f6",
+        "Images/disk-0.qcow2": "19eb403b49ebb8007177a5f8cc49713c69a517d81c30fb31673336e5dd298cc3",
+        "Images/efi_vars.fd": "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+        "LICENSE.upstream": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+        "OSX10.8.png": "99edbdc8af628fe7d0866a8f04a04fdec410dad70a8b16b1c49d2f2d7df20814",
+        "THIRD-PARTY.md": "b9406b2da54ee93ac827645abaf95f81edec458b848388a80a0e6a2669bd10a0"
+      }
+    },
+    {
+      "id": "freebsd-15-1-x86_64",
+      "path": "downloads/freebsd-15-1-x86_64.utm.zip",
+      "before": "e24a9f44dc3c1578b849b43de039ebcd17b65b26cc21f84ad9b58dbd6e55a8ef",
+      "after": "ac61871789e8e2452d178d7dcf26a2af0b775e4cea17afa9c0cb487e9f39b408",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "d540e67a60a1b940ac9dda21e516b9570e8db916d2fb1a12766d3d67453cc573",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "openbsd-8-0-x86_64",
+      "path": "downloads/openbsd-8-0-x86_64.utm.zip",
+      "before": "09b8d15a67b329cd29d0f5b951554459f2c56f0052cb2d713799bf9d82c35934",
+      "after": "037e1d13812d4ef7438b642abbc9380f2775d073c86a45d99467647100788a6d",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "d540e67a60a1b940ac9dda21e516b9570e8db916d2fb1a12766d3d67453cc573",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "linux-generic-apple-aarch64",
+      "path": "downloads/linux-generic-apple-aarch64.zip",
+      "before": "7a783a3793b542180d007954a594eb50259ac1e7857c42b18182236e4d26701a",
+      "after": "caff35b5542afa8882c60c6101ec63d0df308d659d3b033a9ee68266e09cb782",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Create.applescript": "f07371aa10a01e1c9dfc9b05fa5cc89437cd9d4fa57204357c3bdcdc500e6701",
+        "Create.command": "cd8a5a7ef6f3902c14a2e775ab5179b489c78fa8a3abe414ac32048b69f2d993",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "linux-generic-x86_64",
+      "path": "downloads/linux-generic-x86_64.utm.zip",
+      "before": "0b0ffd1756ad6a3b7ec849f534d20b3a1f40c1fa116b68b05099fe1fa7a71489",
+      "after": "44a2e7f61f8476cabe44c690b1908980fb363644a77dad99bd4d62ce9a0957ee",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "19eb403b49ebb8007177a5f8cc49713c69a517d81c30fb31673336e5dd298cc3",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "windows-10-arm64",
+      "path": "downloads/windows-10-arm64.utm.zip",
+      "before": "bbb1fde07689487ee57ff3c13c21ee12dad764587187434a5696b987a5445049",
+      "after": "61e8b09b873527da9326442aa374de4f4385b47d38a4a46a41b1780e91675110",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "9a998bb072ff507034d23a9faad92dc6768d08791377486cb77ff490e5bf7039",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "windows-11-arm64",
+      "path": "downloads/windows-11-arm64.utm.zip",
+      "before": "1cd1dc42718e649c8fe05e122e2c9dcac29a456fc3a5d0656b0f3247cca8845e",
+      "after": "f7db9443f8c3f1403a52e4307688fd67372c7f212e2847aab0c797897112eafe",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "9a998bb072ff507034d23a9faad92dc6768d08791377486cb77ff490e5bf7039",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "windows-11-x86_64",
+      "path": "downloads/windows-11-x86_64.utm.zip",
+      "before": "4c347be286ea32d6152011e8412509f06e7f71f3cf6532d4e40a9c0eca324d27",
+      "after": "276f94970a446b57d907bf10b603b84c05fc6639507523002805a4eaefe02510",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "9a998bb072ff507034d23a9faad92dc6768d08791377486cb77ff490e5bf7039",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "windows-2000-i386",
+      "path": "downloads/windows-2000-i386.utm.zip",
+      "before": "00d295193c810b2f29da1fac534942cadf93d3feb43dfd249ca179b2ce099174",
+      "after": "b7e53fb64096ee022c3243c532780557d1a9c9e39dc7abfce65d2a2160165a0c",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "036c4aabd93a72a0c98d64c5f796ce0bd9f06a2e55c99a5699d928872de28298",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "windows-7-x86_64",
+      "path": "downloads/windows-7-x86_64.utm.zip",
+      "before": "022b1af4baca9c034d8264b26c329497c1e5672c76331bd0c94efcb83649154c",
+      "after": "9f1432b275fb354be6ab737ecb879c1142e5fc76c54056249f506e5d51fa4963",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "19eb403b49ebb8007177a5f8cc49713c69a517d81c30fb31673336e5dd298cc3",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "windows-8-x86_64",
+      "path": "downloads/windows-8-x86_64.utm.zip",
+      "before": "401c2814846fb080d9c7cc3eced37b0d0de385859d06106708a2d9692d816a63",
+      "after": "022806d5930a11c721a3719e63d8b6e29de264978c465e4d2b6732360a79cfba",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "19eb403b49ebb8007177a5f8cc49713c69a517d81c30fb31673336e5dd298cc3",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "windows-8-1-x86_64",
+      "path": "downloads/windows-8-1-x86_64.utm.zip",
+      "before": "c11a653656db6a7974389f89fe54d5a732dd2b2e03ee66b432b24c49aae0cdfc",
+      "after": "17a253935587d2dd469d3f3124a1c3d404e3e5ce3119271617202b3063528bb9",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "19eb403b49ebb8007177a5f8cc49713c69a517d81c30fb31673336e5dd298cc3",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "windows-95-i386",
+      "path": "downloads/windows-95-i386.utm.zip",
+      "before": "d128dc7ebffc42d902fb7cb861f382cf081a8e0d7bfeb0915e08ec811a776f11",
+      "after": "f7889d68efef82bdca514d82ecd1ef3728764612e7aa007727d090fd08f9cbac",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "3b107e52f63fab104395d42dbb0d08b9ef9cb3f10b1e32fe083674dba258e7f8",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "windows-me-i386",
+      "path": "downloads/windows-me-i386.utm.zip",
+      "before": "c5fe95a8440a3c05c88e91fd511738e8a6c62996d0c5995252362e1c7c6587b6",
+      "after": "1437477543083430a846bf7fcd344a3da3dfba4ff70f67949d0f3edc850c3cc9",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "8cf73f8d367b56e81afc7e25dba3226168f8f05790ccf7e846de51e931478133",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "windows-vista-x86_64",
+      "path": "downloads/windows-vista-x86_64.utm.zip",
+      "before": "925dc1f9634e537685cacc8b51a8f4b7592e44f14d6fd8773cd9063ad616ce5e",
+      "after": "9c7bb04b9589e36e138eee226f606355b7f5b51d8c785d36f6446b95a86a22f2",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "04082b5e0bf83aa59cde7b5bb9328d9707bb1e6389bbf5bc824ed23111cb225e",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "windows-xp-x86_64",
+      "path": "downloads/windows-xp-x86_64.utm.zip",
+      "before": "a9b628a8a2827f14aa6f2f857211822ffc3b0a5be87a0b8ba37d77aa07e515b4",
+      "after": "abebc60bff212cfc1ad7b4d5c2b2380e2c87e3bf805335238cf4f17218b9f62e",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "d540e67a60a1b940ac9dda21e516b9570e8db916d2fb1a12766d3d67453cc573",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "mac-os-9-1-ppc",
+      "path": "downloads/mac-os-9-1-ppc.utm.zip",
+      "before": "fcbdf001323a276648737db0a80dd353dd40d23e0daed3437ff78e2e3332cc97",
+      "after": "8ffbb99decd017a8ca5a33539b509b92e92b5a28f40d05a7947e8e4c4ba13b5d",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Images/Mac OS 9.1.qcow2": "08587a3503226a49b8739afba6a79783190995c042d6f0c330a988bd44ec0d49",
+        "LICENSE.upstream": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+        "MacOS9.1.icns": "ef4d88ad9247d4ea8c10dc8efa829b392abd0f8786b7af78738b9bc81232301f"
+      }
+    },
+    {
+      "id": "mac-os-9-2-1-ppc",
+      "path": "downloads/mac-os-9-2-1-ppc.utm.zip",
+      "before": "759e893b46c2e076ffd50c95fb125625ff0d4d70b0ec3ee8c92947f0210bb17e",
+      "after": "ccb6f02a34e76bcb808ef86ec4ba1974bfc316d3103fd6bfdc7c4beca0281d96",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Images/disk-0.qcow2": "08587a3503226a49b8739afba6a79783190995c042d6f0c330a988bd44ec0d49",
+        "LICENSE.upstream": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+        "macos921.png": "282c27ff0ab79b76f726d8cd3ea7e75a3ea4c0314e9aa6d1aa4886cbb9f3e429"
+      }
+    },
+    {
+      "id": "os-x-10-public-beta-ppc",
+      "path": "downloads/os-x-10-public-beta-ppc.utm.zip",
+      "before": "a45c644a1d6450760bb731c8c30a9e9380ce4f23441bb33cf406be708ed3eb3a",
+      "after": "39d3aa6098d71562ca67da192a974ef5fd90863ff4b1b04901adf4d1e900b23a",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Images/OS X Public Beta.qcow2": "d540e67a60a1b940ac9dda21e516b9570e8db916d2fb1a12766d3d67453cc573",
+        "LICENSE.upstream": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+        "OSX10 PB.icns": "853c9e096955c3af2d75104d89db715cae56c51c5099fe3aaddbe208e027becb"
+      }
+    },
+    {
+      "id": "os-x-10-0-ppc",
+      "path": "downloads/os-x-10-0-ppc.utm.zip",
+      "before": "829779c491a5edbe59a78b08dc1b993d3d7dd0274291022b9a74eb8d5eded8fa",
+      "after": "b75a4289a417168480be4300efdb0ae9cc6dc82ab516a241ad7992476aec083e",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Images/OS X 10.0.qcow2": "d540e67a60a1b940ac9dda21e516b9570e8db916d2fb1a12766d3d67453cc573",
+        "LICENSE.upstream": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+        "OSX10.0.icns": "89f1b03cd56d92e3c05c1ce1adc0a01420cadbc93225366ffe83fac9b0da8bdd"
+      }
+    },
+    {
+      "id": "os-x-10-2-ppc",
+      "path": "downloads/os-x-10-2-ppc.utm.zip",
+      "before": "052d604b788c9ef0a3d65163b150f227a9d5e20bd39f41f6c0f07de7c8a61244",
+      "after": "7d1f6892084f29a5d5c3b998a667ddae589ebdfe92f1b6df306f6fe2af61a5fb",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Images/OS X 10.2.img.qcow2": "d540e67a60a1b940ac9dda21e516b9570e8db916d2fb1a12766d3d67453cc573",
+        "LICENSE.upstream": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+        "OSX10.2.icns": "567fea9a250fed55955a6fb2c7aa1e8311307db51ffb3eba9290d782b3c5812a"
+      }
+    },
+    {
+      "id": "os-x-10-3-ppc",
+      "path": "downloads/os-x-10-3-ppc.utm.zip",
+      "before": "79c716a7d26e13cbd3e21ec26facaa3b1fbe849b77d6e4dfd41658cc8f2926ba",
+      "after": "d8ef9016b7470ed5ef69f6845f88b9bd4a2dd3bb72b396e09553c02c3fe29530",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "10.3.png": "a67c7c40a54f094f93f834acc5cb569277829c7735675ddcbe28bc3503c6c63a",
+        "Images/disk-0.qcow2": "d540e67a60a1b940ac9dda21e516b9570e8db916d2fb1a12766d3d67453cc573",
+        "LICENSE.upstream": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e"
+      }
+    },
+    {
+      "id": "os-x-10-4-ppc-ppc",
+      "path": "downloads/os-x-10-4-ppc-ppc.utm.zip",
+      "before": "505d3ff525f6808c08cb11cbc92d922f1f0cad3f6d94516dbcacd273b9c0af06",
+      "after": "9b858d25a03cb137df7fb27e25ef8210dc73f40f08cf462f41c91488a906851b",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Images/OS X 10.4.qcow2": "d540e67a60a1b940ac9dda21e516b9570e8db916d2fb1a12766d3d67453cc573",
+        "LICENSE.upstream": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+        "OSX10.4.6.png": "d645f0f8a5208532e4e45c4f0b908e42e0a760655e61d8908a55f5246c67fe12"
+      }
+    },
+    {
+      "id": "os-x-10-5-ppc-ppc",
+      "path": "downloads/os-x-10-5-ppc-ppc.utm.zip",
+      "before": "7cf0df550c83bb2e91570b16b8ca4dd697a7febf30f1bf17ff2bda5ed177fb9f",
+      "after": "ee09663a51ceb69105a45b2e1a77957dc3470a21c0779741b2f721368a484718",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Images/OS X 10.5.qcow2": "d540e67a60a1b940ac9dda21e516b9570e8db916d2fb1a12766d3d67453cc573",
+        "LICENSE.upstream": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+        "OSX10.5.1.png": "9771ed591e8bc9b1280151e987e47413320752f0bcc2549c2c7851a1bd9fb997"
+      }
+    },
+    {
+      "id": "os-x-server-10-0-ppc",
+      "path": "downloads/os-x-server-10-0-ppc.utm.zip",
+      "before": "6d7873dcfbe47afb35d556c13287811a19770bfa5fdea9f7c2ea02dfe9aff436",
+      "after": "166c8d390f0a1162ee89a1fe14e96aa9aa042bb5d5447139792bcae89c7bf2a8",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Images/OS X 10.0 Server.qcow2": "d540e67a60a1b940ac9dda21e516b9570e8db916d2fb1a12766d3d67453cc573",
+        "LICENSE.upstream": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+        "OSXS10.0.4.icns": "f58b80dd3a914c650d0ea6278f4e9ce3ea45c5c9497ce07168f13dd4c5569891"
+      }
+    },
+    {
+      "id": "os-x-server-10-1-ppc",
+      "path": "downloads/os-x-server-10-1-ppc.utm.zip",
+      "before": "9e9447f68ac55b9e302934bc1584cb67bbef187a6212a08d53756b424c63e88b",
+      "after": "bed3065c1629c5a11d81649e07490fc90930b90e24c9ffd38f097269d4c33232",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Images/OS X 10.1 Server.qcow2": "d540e67a60a1b940ac9dda21e516b9570e8db916d2fb1a12766d3d67453cc573",
+        "LICENSE.upstream": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+        "OSXS10.1.icns": "1773168848757929518fcfe64dcc68b060cf4a6fcdd6e8bd579b900989241be6"
+      }
+    },
+    {
+      "id": "os-x-server-10-2-ppc",
+      "path": "downloads/os-x-server-10-2-ppc.utm.zip",
+      "before": "d8b86809c4e0fec4486f92982760ec047096ff7ec96f955e30b31ddef4cbe0b5",
+      "after": "a102907914e757da8783972f2dc55eb87a166a3663b72b549289b800210855d0",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Images/OS X 10.2 Server.qcow2": "d540e67a60a1b940ac9dda21e516b9570e8db916d2fb1a12766d3d67453cc573",
+        "LICENSE.upstream": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+        "OSXS10.2.icns": "a6168094b7647f89be4b3e19e52dcfaf1556f1f3421f1f20cbcf581f7944b7f6"
+      }
+    },
+    {
+      "id": "os-x-server-10-3-ppc",
+      "path": "downloads/os-x-server-10-3-ppc.utm.zip",
+      "before": "16684ae45ac3a85e2471e0d5436a81d1c3edc94fcff63f0a732f63e7117dcf7b",
+      "after": "e60ef7c0731b8611e8acb6367c84326a85dfb03ce1145fc30938748753fce8be",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "10.3 server.png": "775537eb2b81fa2e312f69a6d9d2c6b9618fe9d4209346917854e734c7b4e5d7",
+        "Images/disk-0.qcow2": "d540e67a60a1b940ac9dda21e516b9570e8db916d2fb1a12766d3d67453cc573",
+        "LICENSE.upstream": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e"
+      }
+    },
+    {
+      "id": "os-x-server-10-4-ppc-ppc",
+      "path": "downloads/os-x-server-10-4-ppc-ppc.utm.zip",
+      "before": "87adb75bca9d673ea1e515ae188be8baaa90a9a4256f3fb22a48f6557832331b",
+      "after": "4ab71acd0413bae8adb54f498a480eca4f3431159cbcfe6db5543156f358f59a",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "10.4 server.png": "baaa901984c13179cf2bd4e86afe1a5da3e019e715adf64e84275d750e5c9d64",
+        "Images/disk-0.qcow2": "d540e67a60a1b940ac9dda21e516b9570e8db916d2fb1a12766d3d67453cc573",
+        "LICENSE.upstream": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e"
+      }
+    },
+    {
+      "id": "os-x-server-10-5-ppc-ppc",
+      "path": "downloads/os-x-server-10-5-ppc-ppc.utm.zip",
+      "before": "a991e07d2b270c27cce69ec6dcff909801fa7f2575309c15437d6b4c0494c034",
+      "after": "db0de61a074cd019cde42d37101df609e1c2a9f21765b2ea6b633c37e31fa153",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Images/disk-0.qcow2": "d540e67a60a1b940ac9dda21e516b9570e8db916d2fb1a12766d3d67453cc573",
+        "LICENSE.upstream": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+        "OSXS10.5.png": "a164d7732de9a28bb483388f84b054edd4cc6771819655e443bf46f90d4b78bb"
+      }
+    },
+    {
+      "id": "macos-12-plus-apple-aarch64",
+      "path": "downloads/macos-12-plus-apple-aarch64.zip",
+      "before": "1ae10a3ebe2fddb594b92a5850b172d1695fcdce72a7f8c1e1397bc48f0f2e5c",
+      "after": "49b68257add05cf177b34b90965081c33be9934f1f315b56746c8aeacd93d5fd",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Create.applescript": "f07371aa10a01e1c9dfc9b05fa5cc89437cd9d4fa57204357c3bdcdc500e6701",
+        "Create.command": "cd8a5a7ef6f3902c14a2e775ab5179b489c78fa8a3abe414ac32048b69f2d993",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "alpine-3-21-arm64",
+      "path": "downloads/alpine-3-21-arm64.utm.zip",
+      "before": "4c6a8e8d3e9d1237549ebf812279d6cc4dce2d55ab9e7462c01cb32bf838baa3",
+      "after": "e0ec6d8c91835e1fd57f3673804b76cb005a61089d6e10c3a7309a3c8b94c056",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "036c4aabd93a72a0c98d64c5f796ce0bd9f06a2e55c99a5699d928872de28298",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "alpine-3-21-x86_64",
+      "path": "downloads/alpine-3-21-x86_64.utm.zip",
+      "before": "64934c4f3ae6e1d7c39611026fd23e793dcbb8a45793f25165d6a0a51202c41e",
+      "after": "d851ac491ab33791ef34f700e69acac2672264b1a6b761295dad52b1764b0ddd",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "036c4aabd93a72a0c98d64c5f796ce0bd9f06a2e55c99a5699d928872de28298",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "archlinux-x86_64",
+      "path": "downloads/archlinux-x86_64.utm.zip",
+      "before": "12c650b7642dcc572a6a9b2163e783b7145c5037e2a79e14c428a2c510183c67",
+      "after": "f0965472a2bbf0412dcb28e1dc451d14f79b7adf621bc6967a91f9be08f1d45e",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "04082b5e0bf83aa59cde7b5bb9328d9707bb1e6389bbf5bc824ed23111cb225e",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "debian-12-arm64",
+      "path": "downloads/debian-12-arm64.utm.zip",
+      "before": "1889c3c8f127d691bd29b30a74d158c8428a4eb574daf37a2c328deb80f24171",
+      "after": "a57bc2ad88426fa474f2f2ebc7c358683fd92d6709981cd5e4a362c4144d33be",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "518db23acb7abf0329220d43294f0e8926d8ee6e4bbc7fdef29b5ec10055b05b",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "debian-12-x86_64",
+      "path": "downloads/debian-12-x86_64.utm.zip",
+      "before": "13cc5ccef02597d3941719af189392c73ac225ae23d3d17642d8942413c02776",
+      "after": "cc3992a7347d1aff7a4e4f6683345b5ec2ddc41c691186d98552f9c4fe293d85",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "518db23acb7abf0329220d43294f0e8926d8ee6e4bbc7fdef29b5ec10055b05b",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "debian-12-arm64-qemu",
+      "path": "downloads/debian-12-arm64-qemu.utm.zip",
+      "before": "03d1592c6672662092419846791504f9e9ed6769fcbdff9e5ab5bb0506bf47ad",
+      "after": "c37685869bdc3735e100fcc521c0bd64cae2f419eba02f2b85de1fa4033f44f5",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "518db23acb7abf0329220d43294f0e8926d8ee6e4bbc7fdef29b5ec10055b05b",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "debian-13-aarch64",
+      "path": "downloads/debian-13-aarch64.utm.zip",
+      "before": "f54ce59ca52966ec5d643222567aeb6bf24e115b6a3c93a1b9432e2cb52c48c8",
+      "after": "cfea056343d2cf811d91939aa77f95fd76bb3dabc6c311a35d2bd3c4a876b452",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "518db23acb7abf0329220d43294f0e8926d8ee6e4bbc7fdef29b5ec10055b05b",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "debian-13-x86_64",
+      "path": "downloads/debian-13-x86_64.utm.zip",
+      "before": "dfb4ab8168667bffd4581cc6fcf8f4362c63de1290ff1fc46afcaea9e0afed63",
+      "after": "56b0bc146ee6aed7c9741644840d3cf38bc3675017ff1185dc350aae911fc1a2",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "518db23acb7abf0329220d43294f0e8926d8ee6e4bbc7fdef29b5ec10055b05b",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "fedora-41-arm64",
+      "path": "downloads/fedora-41-arm64.utm.zip",
+      "before": "bc98b134fc1b7bb3cd9bd7789e6f90670f676931203062b4d4bfd9396fed67dd",
+      "after": "916cfcd23229f9bf735c13b371fa172196d7e50592b7252d34181916abf50007",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "d311f6cf31a85c5b59929e2ca21b367f64d3c4da66b987227d9dd121457ca32d",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "fedora-41-x86_64",
+      "path": "downloads/fedora-41-x86_64.utm.zip",
+      "before": "fc433b755d59eb9cf2e95b72d843e3e3c347498ce073c7e29a8bcb64285f87dc",
+      "after": "125c4530cf1950e333c9e6cc9764f1f6c0b871d05088ea347aaf4aaf58ee0be4",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "d311f6cf31a85c5b59929e2ca21b367f64d3c4da66b987227d9dd121457ca32d",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "kali-2025-arm64",
+      "path": "downloads/kali-2025-arm64.utm.zip",
+      "before": "9b765e011c19da98493d9723e04981c71015716af2e39d6632ec1f9f06e7d303",
+      "after": "fb3bb8f5031b2fb60f4566c11bcd2320d3b0c087aca542a29de59f97f7ab0637",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "c681b031057030da783c4a444904e2a91ef991393a099abaaf3c66363738ab76",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "kali-2025-x86_64",
+      "path": "downloads/kali-2025-x86_64.utm.zip",
+      "before": "627dfd8e8d56b53d37a7a9586eab934b0b85d47a8a6d1e6d4ca696d13c5fa249",
+      "after": "f616b7747c685720f9c53ff4b88a7c3d55e842800b9ec775a9a4b7679d2758e6",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "c681b031057030da783c4a444904e2a91ef991393a099abaaf3c66363738ab76",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "ubuntu-22-04-arm64",
+      "path": "downloads/ubuntu-22-04-arm64.utm.zip",
+      "before": "cb0dc924fc56945020984cbf1a742c95655a7a6bd37ff21991d8841126d8c4a9",
+      "after": "c348bf861fc82323ac6bdf5a6a73335fa64435e6b5a3e2f1ba63987939037008",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "518db23acb7abf0329220d43294f0e8926d8ee6e4bbc7fdef29b5ec10055b05b",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "ubuntu-24-04-arm64",
+      "path": "downloads/ubuntu-24-04-arm64.utm.zip",
+      "before": "9c8236775a06a58f423ab404268716513228b198b105d6823f270597604e97fb",
+      "after": "254e6672322fa0591e5ca300a40e267e48f530a473c89b21853890d9b4a0d741",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "518db23acb7abf0329220d43294f0e8926d8ee6e4bbc7fdef29b5ec10055b05b",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "ubuntu-24-04-x86_64",
+      "path": "downloads/ubuntu-24-04-x86_64.utm.zip",
+      "before": "23d51327ca2482a80f9b5352c4ed3ad4b56e15fc06dd0eeb1419090e835b08d7",
+      "after": "2ce046fccad61a656787b314642e6a9cc4cd63e5969e518ccda7cc4d07994b12",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "518db23acb7abf0329220d43294f0e8926d8ee6e4bbc7fdef29b5ec10055b05b",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "opensuse-tumbleweed-arm64",
+      "path": "downloads/opensuse-tumbleweed-arm64.utm.zip",
+      "before": "0e368f4f85a2beec02f12d21c38e66d853d72f41a4e0520a285d63a810cd6e26",
+      "after": "04d664b7f36ab1b0bf7b1b8da516994c8e778fa93b44659dda75015718ff909c",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "518db23acb7abf0329220d43294f0e8926d8ee6e4bbc7fdef29b5ec10055b05b",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    },
+    {
+      "id": "opensuse-tumbleweed-x86_64",
+      "path": "downloads/opensuse-tumbleweed-x86_64.utm.zip",
+      "before": "6137999f604497330c430848e9f6d8596d7c1d5f549ce2018ccb147eec8bac4d",
+      "after": "e40d65ced48b82a7ae5673d6320d7614d771f8d7d73410724581263dfd433bd3",
+      "onlyDocumentationAndNotesChanged": true,
+      "unchangedPayloadFiles": {
+        "Data/disk-0.qcow2": "518db23acb7abf0329220d43294f0e8926d8ee6e4bbc7fdef29b5ec10055b05b",
+        "LICENSE": "d6a4c2a8635f1366b24d8550ae940a524bd3927cc9ad8a085c48038e58411cac"
+      }
+    }
+  ],
+  "sourceNotes": 58,
+  "archivesUpdated": 57,
+  "guideEntries": 59,
+  "verifiedEntries": 10
+}
