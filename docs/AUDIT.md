@@ -4,7 +4,7 @@
 
 - Linux 的 QEMU 后端按架构合并为 **ARM64、x86_64 两个通用模板**，另提供一个 ARM64 Apple 创建预设。Ubuntu、Debian、Fedora、Kali、openSUSE、Alpine 等使用支持 UEFI / VirtIO 的对应架构介质；发行版名称仍可搜索。不以“通用”冒充每个发行版都已实测。
 - 当前目录 **41 项、40 个下载**，Sierra 一项暂停。
-- 已验证共 **9 项**：Puma、OS X 10.8 与 Windows XP 32 位保留用户可用确认；六项按用户授权对齐本机可用实例并逐字段对照，包括 Windows 3.11 / 98 i386、Windows 10 x86_64、Windows 11 ARM64 图形加速、Linux 通用 ARM64（覆盖本机 Debian）、Mac OS 9.2.2。**配置对照不冒充本轮安装器重测，不继承到其他架构、后端或未测试发行版。** 详见 [MacD 对照记录](macd-comparison.html)。
+- 已验证共 **10 项**：Puma、OS X 10.8、Windows XP 32 位与 Windows NT 4.0 保留用户可用确认；六项按用户授权对齐本机可用实例并逐字段对照，包括 Windows 3.11 / 98 i386、Windows 10 x86_64、Windows 11 ARM64 图形加速、Linux 通用 ARM64（覆盖本机 Debian）、Mac OS 9.2.2。**配置对照不冒充本轮安装器重测，不继承到其他架构、后端或未测试发行版。** 详见 [MacD 对照记录](macd-comparison.html)。
 - Linux 原 18 个发行版/变体 recipe 移至 `archive/linux-v1/`，不再挤占目录。原 17 个可下载 ZIP 保留兼容旧链接，仍参与校验；暂停的 Arch ARM 不发布。旧版本初次报告保存在 [AUDIT-initial.md](../archive/AUDIT-initial.md)。
 - [上传入口](../submit.html) 使用 GitHub Issue Forms 的必填 ZIP 上传字段；投稿默认 `submission` / `needs-validation`，由维护者查看与验证。**没有从公开投稿自动发布正式下载的流程**。规则与操作见 [REVIEW.md](REVIEW.md)。
 
@@ -62,4 +62,10 @@ python3 scripts/test_review_submission.py
 
 ## Windows XP 32 位（2026-12-06）
 
-用户明确确认 `windows-xp-i386` 配置包验证通过，按安装器启动与操控标准标记已验证。当前共 9 项已验证。XP x86_64 仅保留使用 32 位安装介质可启动的记录，64 位安装介质仍未验证。此次只更新验证记录和下载包说明，配置、目标空盘及其他文件内容不变。
+用户明确确认 `windows-xp-i386` 配置包验证通过，按安装器启动与操控标准标记已验证。该次更新后共 9 项已验证。XP x86_64 仅保留使用 32 位安装介质可启动的记录，64 位安装介质仍未验证。此次只更新验证记录和下载包说明，配置、目标空盘及其他文件内容不变。
+
+## Windows NT 4.0（2026-12-06）
+
+用户确认 `windows-nt4-i386` 安装程序正常加载，按用户要求标记可用，当前共 10 项已验证。此次实测以 DOS 加载光驱驱动和 MSCDEX 后，从 NT 光盘运行 `I386\WINNT /B`；不具备光盘引导记录的 ISO 需要此前置准备，或改用兼容的 NT 安装启动软盘。光盘设备使用 CD/DVD (ISO) 映像、IDE，目标硬盘保持可写。
+
+验证范围为安装程序加载，不扩展为完整安装或安装后全部功能。仅更新验证记录和包内说明，配置与全零目标盘字节未改变；DOS、光驱驱动、引导软盘和安装介质均未加入正式下载。

@@ -5,9 +5,9 @@
   "architecture": "i386",
   "backend": "QEMU / TCG",
   "description": "从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。",
-  "note": "需要自行准备对应架构的安装介质。ARM64 在 Apple Silicon 上使用 HVF；x86 在 M 系列 Mac 上为模拟运行。",
-  "status": "static",
-  "statusText": "结构与空盘检查通过；安装器待实测",
+  "note": "用户于 2026-12-06 确认 NT 4.0 安装程序正常加载。本次使用 DOS 加载光驱驱动后，从 NT 光盘运行 I386\\WINNT /B；不可直接引导的 ISO 需此类前置步骤。光盘应设为 CD/DVD (ISO) 映像、IDE；目标硬盘保持可写。DOS、光驱驱动和安装介质均需自备，不包含在配置包内。",
+  "status": "verified",
+  "statusText": "可用（用户确认：安装程序正常加载）",
   "source": "WorkBuddy 整理，UTM Archive 复核修订",
   "sourceUrl": "https://docs.getutm.app/guides/windows/",
   "license": "MIT",
@@ -18,5 +18,22 @@
   "changes": [
     "经典 Windows 使用年代相符 CPU 和 PS/2，禁用自动 USB 与随机数设备"
   ],
-  "updated": "2026-12-05"
+  "updated": "2026-12-06",
+  "validation": {
+    "method": "user-confirmed-installer-load",
+    "date": "2026-12-06",
+    "guestArchitecture": "i386",
+    "coverage": [
+      "NT 4.0 installer loads normally after DOS CD-ROM preparation"
+    ],
+    "notTested": [
+      "Complete installation and post-installation functionality"
+    ],
+    "confirmed_by": "user",
+    "bootPrerequisites": [
+      "Use bootable NT media or a compatible boot preparation route",
+      "This test used DOS with a CD-ROM driver and MSCDEX, followed by I386\\WINNT /B"
+    ],
+    "bundledInstallationMedia": false
+  }
 }
