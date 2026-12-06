@@ -5,9 +5,9 @@
   "architecture": "i386",
   "backend": "QEMU / TCG",
   "description": "从 Windows 3.11 到 Windows 11，按年代配置虚拟硬件。",
-  "note": "用户于 2026-12-06 确认 NT 4.0 安装程序正常加载。本次使用 DOS 加载光驱驱动后，从 NT 光盘运行 I386\\WINNT /B；不可直接引导的 ISO 需此类前置步骤。光盘应设为 CD/DVD (ISO) 映像、IDE；目标硬盘保持可写。DOS、光驱驱动和安装介质均需自备，不包含在配置包内。",
+  "note": "用户于 2026-12-06 确认 NT 4.0 安装程序正常加载，安装后鼠标也可正常使用。本次使用 DOS 加载光驱驱动后，从 NT 光盘运行 I386\\WINNT /B；不可直接引导的 ISO 需此类前置步骤。光盘应设为 CD/DVD (ISO) 映像、IDE；目标硬盘保持可写。DOS、光驱驱动和安装介质均需自备，不包含在配置包内。",
   "status": "verified",
-  "statusText": "可用（用户确认：安装程序正常加载）",
+  "statusText": "可用（用户确认：安装程序与安装后鼠标）",
   "source": "WorkBuddy 整理，UTM Archive 复核修订",
   "sourceUrl": "https://docs.getutm.app/guides/windows/",
   "license": "MIT",
@@ -20,14 +20,15 @@
   ],
   "updated": "2026-12-06",
   "validation": {
-    "method": "user-confirmed-installer-load",
+    "method": "user-confirmed-installer-and-mouse",
     "date": "2026-12-06",
     "guestArchitecture": "i386",
     "coverage": [
-      "NT 4.0 installer loads normally after DOS CD-ROM preparation"
+      "NT 4.0 installer loads normally after DOS CD-ROM preparation",
+      "Mouse input works after installation"
     ],
     "notTested": [
-      "Complete installation and post-installation functionality"
+      "Other post-installation functionality"
     ],
     "confirmed_by": "user",
     "bootPrerequisites": [
