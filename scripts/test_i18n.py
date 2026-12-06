@@ -41,7 +41,7 @@ class TranslationTests(unittest.TestCase):
             self.assertFalse(CHINESE.search(TRANSLATIONS[text]), text)
 
     def test_public_pages(self):
-        for name in ('index.html', 'submit.html', 'docs/audit.html', 'docs/macd-comparison.html', 'docs/index.html'):
+        for name in ('index.html', 'submit.html', 'docs/audit.html', 'docs/macd-comparison.html', 'docs/index.html', 'media.html'):
             with self.subTest(page=name):
                 content = (ROOT / name).read_text()
                 parser = InterfaceText()
