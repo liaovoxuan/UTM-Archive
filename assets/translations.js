@@ -324,5 +324,19 @@ window.UTM_TRANSLATIONS={
   "打开来源页面（新窗口）": "Open source page (new window)",
   "前往来源页面": "Visit source page",
   "显示 {count} 个镜像来源": "Showing {count} media sources",
-  "文档中心": "Documentation"
+  "文档中心": "Documentation",
+  "配置包下载源": "Configuration download source",
+  "Gitee 镜像": "Gitee mirror",
+  "GitHub 原站": "GitHub origin",
+  "正在识别 IP 地区…": "Identifying your IP region…",
+  "中国大陆 IP · 已锁定 Gitee": "Mainland China IP · Gitee locked",
+  "地区识别暂不可用 · 使用 Gitee": "Region lookup unavailable · Using Gitee",
+  "已识别非中国大陆 IP · 可选择下载源": "IP outside mainland China · Source selection available",
+  "正在选择下载源…": "Selecting download source…",
+  "Gitee 镜像待同步": "Gitee mirror update pending",
+  "下载源与 IP 识别说明": "Download sources and IP lookup",
+  "页面通过 Country.is 查询公网 IP 所属国家或地区，失败时使用 IPQuery 备用服务；本站仅使用地区代码，不保存 IP。中国大陆 IP 自动锁定 Gitee，其他地区可自行选择。识别失败时使用 Gitee，不自动回退 GitHub；代理或 VPN 的出口会影响识别结果。": "The page uses Country.is to identify the country or region of your public IP, with IPQuery as a fallback. This site uses only the region code and does not store your IP. Mainland China IPs are locked to Gitee; other regions can choose a source. Lookup failures use Gitee without switching to GitHub. Proxy or VPN exits affect the result.",
+  "Gitee 下载指向已逐包校验的固定版本，校验值与原站一致。新配置尚未同步时会暂停镜像下载。": "Gitee downloads use a fixed revision verified against the original package checksums. Downloads of new configurations pause until their mirror has been verified.",
+  "查看 Gitee 镜像仓库": "View the Gitee mirror",
+  "查看镜像校验记录": "View mirror verification records"
 };

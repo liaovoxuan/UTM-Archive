@@ -34,10 +34,25 @@ python3 -m http.server 8768 --bind 127.0.0.1
 
 构建需 Python 3、qemu-img 和 macOS plutil。浏览 `http://127.0.0.1:8768/`。
 
-网站无需 npm、CDN 或 GitHub API；相对链接兼容 GitHub Pages 项目路径。`.nojekyll` 让静态文件直接发布。仓库现有 Pages 源为 main 分支根目录。
+网站无需 npm 或 CDN；IP 地区识别使用 Country.is，IPQuery 备用。相对链接兼容 GitHub Pages 项目路径。`.nojekyll` 让静态文件直接发布。仓库现有 Pages 源为 main 分支根目录。
 
 ## 许可
 
 网页及新配置 MIT；adespoton/utmconfigs 的派生内容保留逐包 Unlicense。安装镜像与已安装磁盘均不在分发范围内。
 
 - [配置内中英文安装流程](docs/installation-guides.json)：按操作系统说明安装、换盘、重启与弹出介质；同步普通及历史 .utm 注释、Apple 创建预设和包内 README。
+
+
+## 下载源与中国大陆访问
+
+Gitee 镜像：https://gitee.com/liao-boxuan/UTM-Archive 。仅同步本仓库的配置与空白安装目标盘，不加入任何操作系统镜像或预装系统盘。
+
+页面每次加载先识别当前公网 IP 的国家/地区代码。`CN` 自动锁定 Gitee；`HK`、`MO`、`TW` 和其他明确识别的地区默认使用 GitHub，并可切换 Gitee。识别超时、响应无效或两个服务均不可用时，固定使用 Gitee，不自动回退 GitHub。识别完成前不生成 ZIP 下载链接，避免点击时抢先走原站。代理或 VPN 出口会影响识别。
+
+识别请求使用 `https://api.country.is/`，备用 `https://api.ipquery.io/?format=json`，不发送登录凭据或页面 Referer。本网站仅使用地区代码，不存储 IP、精确位置或跨访问的地区缓存；服务提供方仍会收到连接所需的公网 IP。
+
+Gitee 下载链接固定到已核验提交，卡片、详情和 SHA-256 文件共用同一下载源。`docs/download-mirror-audit.json` 记录全部 57 个 ZIP 的匿名下载核验；`assets/download-mirror.js` 仅放行哈希匹配的包。新增或变更配置包若尚未核验 Gitee，暂停对应镜像下载。
+
+更新镜像：先从 Gitee 仓库首页同步 GitHub；将 `scripts/verify_gitee_mirror.py` 的 `REVISION` 更新为镜像已包含的提交，再执行该脚本逐包校验。审阅生成的核验记录与下载清单，并按已批准的识别服务配置设置 `geolocationEnabled` 后发布。不要只改链接而跳过镜像内容校验。
+
+下载源回归测试：`node --test scripts/test_downloads.cjs`。
