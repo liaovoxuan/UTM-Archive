@@ -2,10 +2,17 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>获取安装镜像 · UTM Archive</title><meta name="description" content="现代系统的安装镜像来源：Windows 10/11 微软官网、macOS IPSW 与 Apple 安装器、Linux 中科大镜像站及国产 Linux 官方下载入口。">
 <link rel="icon" href="assets/archive.svg"><link rel="stylesheet" href="assets/style.css?v=20261205-docs"><link rel="stylesheet" href="assets/media.css?v=20261206-media">
-<script defer src="assets/media-sources.js?v=20261206-media"></script><script defer src="assets/translations.js?v=20261206-media"></script><script defer src="assets/i18n.js?v=20261205-docs"></script><script defer src="assets/media.js?v=20261206-media"></script></head>
+<script defer src="assets/media-sources.js?v=20261206-media"></script><script defer src="assets/translations.js?v=20261206-media"></script><script defer src="assets/i18n.js?v=20261205-docs"></script><script defer src="assets/media.js?v=20261206-media"></script><style>
+.official-fallback { margin: 1.25rem 0; overflow-wrap: anywhere; }
+.official-fallback h2 { margin: 0 0 .5rem; font-size: 1.125rem; }
+.official-fallback p, .official-fallback ul { margin: .5rem 0; }
+.official-fallback a { text-decoration: underline; }
+html:not([lang="en"]) .fallback-en, html[lang="en"] .fallback-zh { display: none; }
+</style></head>
 <body><a class="skip" href="#media-content">跳转到镜像来源</a><main class="media-page">
 <header class="media-header"><a class="brand" href="./"><img src="assets/archive.svg" width="38" height="38" alt=""><span>UTM <strong>Archive</strong></span></a><nav aria-label="镜像导航"><a href="./">配置目录</a><a href="docs/index.html">文档中心</a><label class="language-switch"><span class="sr-only">语言 / Language</span><select data-language aria-label="语言 / Language"><option value="zh">中文</option><option value="en">English</option></select></label></nav></header>
 <section class="media-hero"><p class="eyebrow">FIND THE RIGHT INSTALLER</p><h1>获取安装镜像</h1><p class="media-lead">选好系统与架构，前往对应的下载来源。</p><p class="media-intro">这里只整理现代系统的来源页面。安装镜像由外部网站提供，UTM Archive 不托管或打包操作系统镜像。</p></section>
+<p class="media-note"><span class="fallback-zh" lang="zh-CN">如果镜像链接报错，请前往对应官网。</span><span class="fallback-en" lang="en">If a media link returns an error, visit the provider’s official site.</span> <a href="#official-fallback"><span class="fallback-zh" lang="zh-CN">查看完整网址</span><span class="fallback-en" lang="en">View full URLs</span></a></p>
 <div class="media-controls"><nav class="media-jumps" aria-label="镜像类别"><a href="#windows">Windows</a><a href="#apple">Apple</a><a href="#linux">Linux / USTC</a><a href="#domestic">国产 Linux</a></nav><label for="media-architecture"><span>按架构选择</span><select id="media-architecture"><option value="all">全部架构</option><option value="x86_64">x86_64 / AMD64</option><option value="aarch64">ARM64 / aarch64</option></select></label></div>
 <p id="media-result" class="media-result" role="status" aria-live="polite">正在读取镜像来源…</p>
 <div id="media-content">
@@ -14,6 +21,22 @@
 <section class="media-source-group" id="linux"><div class="source-section-heading"><h2 data-source-title>Linux · 中科大镜像站</h2><p data-source-description>选择发行版和架构，再查找安装 ISO。镜像目录是否提供所需版本，以站点当前内容为准。</p></div><div class="source-grid"></div></section>
 <section class="media-source-group" id="domestic"><div class="source-section-heading"><h2 data-source-title>国产 Linux · 官方入口</h2><p data-source-description>这些入口指向各系统官网。ARM64 专用硬件镜像不保证兼容 UTM 通用虚拟平台，请核对安装介质的硬件支持。</p></div><div class="source-grid"></div></section>
 </div>
+<section class="media-note official-fallback" id="official-fallback" aria-labelledby="official-fallback-title">
+<h2 id="official-fallback-title"><span class="fallback-zh" lang="zh-CN">官网完整网址</span><span class="fallback-en" lang="en">Official site addresses</span></h2>
+<p><span class="fallback-zh" lang="zh-CN">如果下载页无法打开，可复制下面的完整网址到浏览器，再到官网查找下载或试用入口。</span><span class="fallback-en" lang="en">If the download page does not open, copy the full address below into your browser and look for the download or trial section.</span></p>
+<ul>
+<li><span class="fallback-zh" lang="zh-CN">银河麒麟</span><span class="fallback-en" lang="en">Kylin OS</span>：<a href="https://www.kylinos.cn/" target="_blank" rel="noopener noreferrer">https://www.kylinos.cn/</a></li>
+<li><span class="fallback-zh" lang="zh-CN">统信 UOS</span><span class="fallback-en" lang="en">UnionTech UOS</span>：<a href="https://www.chinauos.com/" target="_blank" rel="noopener noreferrer">https://www.chinauos.com/</a></li>
+<li><span class="fallback-zh" lang="zh-CN">Apple 支持</span><span class="fallback-en" lang="en">Apple Support</span>：<a href="https://support.apple.com/zh-cn/" target="_blank" rel="noopener noreferrer">https://support.apple.com/zh-cn/</a></li>
+<li><span class="fallback-zh" lang="zh-CN">macOS 下载指南（英文备用）</span><span class="fallback-en" lang="en">macOS download guide (English fallback)</span>：<a href="https://support.apple.com/en-us/102662" target="_blank" rel="noopener noreferrer">https://support.apple.com/en-us/102662</a></li>
+<li><span class="fallback-zh" lang="zh-CN">微软软件下载</span><span class="fallback-en" lang="en">Microsoft Software Download</span>：<a href="https://www.microsoft.com/software-download/" target="_blank" rel="noopener noreferrer">https://www.microsoft.com/software-download/</a></li>
+<li><span class="fallback-zh" lang="zh-CN">中科大镜像站</span><span class="fallback-en" lang="en">USTC Mirror</span>：<a href="https://mirrors.ustc.edu.cn/" target="_blank" rel="noopener noreferrer">https://mirrors.ustc.edu.cn/</a></li>
+<li><span class="fallback-zh" lang="zh-CN">深度操作系统</span><span class="fallback-en" lang="en">deepin</span>：<a href="https://www.deepin.org/" target="_blank" rel="noopener noreferrer">https://www.deepin.org/</a></li>
+<li><span class="fallback-zh" lang="zh-CN">开放麒麟</span><span class="fallback-en" lang="en">openKylin</span>：<a href="https://www.openkylin.top/" target="_blank" rel="noopener noreferrer">https://www.openkylin.top/</a></li>
+<li><span class="fallback-zh" lang="zh-CN">openEuler</span><span class="fallback-en" lang="en">openEuler</span>：<a href="https://www.openeuler.org/" target="_blank" rel="noopener noreferrer">https://www.openeuler.org/</a></li>
+<li><span class="fallback-zh" lang="zh-CN">龙蜥社区</span><span class="fallback-en" lang="en">OpenAnolis</span>：<a href="https://openanolis.cn/" target="_blank" rel="noopener noreferrer">https://openanolis.cn/</a></li>
+</ul>
+</section>
 <noscript><div class="media-noscript"><p>无需开启 JavaScript，也可使用以下来源入口：</p><ul><li><a href="https://www.microsoft.com/zh-cn/software-download/windows10ISO" target="_blank" rel="noopener noreferrer">Windows 10 · Microsoft</a></li><li><a href="https://www.microsoft.com/zh-cn/software-download/windows11" target="_blank" rel="noopener noreferrer">Windows 11 x64 · Microsoft</a></li><li><a href="https://www.microsoft.com/zh-cn/software-download/windows11arm64" target="_blank" rel="noopener noreferrer">Windows 11 ARM64 · Microsoft</a></li><li><a href="https://ipsw.me/product/Mac/" target="_blank" rel="noopener noreferrer">macOS IPSW · ipsw.me</a></li><li><a href="https://support.apple.com/zh-cn/102662" target="_blank" rel="noopener noreferrer">macOS · Apple</a></li><li><a href="https://mirrors.ustc.edu.cn/" target="_blank" rel="noopener noreferrer">Linux · USTC</a></li><li><a href="https://www.chinauos.com/resource/download-professional" target="_blank" rel="noopener noreferrer">UOS</a></li><li><a href="https://www.kylinos.cn/support/trial/" target="_blank" rel="noopener noreferrer">Kylin OS</a></li><li><a href="https://www.deepin.org/zh/download/" target="_blank" rel="noopener noreferrer">deepin</a></li><li><a href="https://www.openkylin.top/downloads/" target="_blank" rel="noopener noreferrer">openKylin</a></li><li><a href="https://www.openeuler.org/zh/download/" target="_blank" rel="noopener noreferrer">openEuler</a></li><li><a href="https://openanolis.cn/download/" target="_blank" rel="noopener noreferrer">Anolis OS</a></li></ul></div></noscript>
 <footer class="media-footer"><span>仅引导至来源页面；不提供经典 Windows 或 PowerPC Mac 镜像下载。</span><a href="docs/index.html">镜像准备好后，阅读配置调整教程</a></footer>
 </main></body></html>
