@@ -61,16 +61,16 @@
     if(state.status!=='ready'||state.locked||!['gitee','github'].includes(source))return false;
     state={...state,source};changed();return true;
   }
-  function mirrored(path){
-    if(!/^https:\/\/gitee\.com\/[a-z0-9_-]+\/[a-z0-9_-]+$/i.test(mirror?.repository||'')||!/^[a-f0-9]{40}$/.test(mirror?.revision||''))return null;
-    return mirror.repository+'/raw/'+mirror.revision+'/'+path;
+  function mirrored(path,revision=mirror?.revision){
+    if(!/^https:\/\/gitee\.com\/[a-z0-9_-]+\/[a-z0-9_-]+$/i.test(mirror?.repository||'')||!/^[a-f0-9]{40}$/.test(revision||''))return null;
+    return mirror.repository+'/raw/'+revision+'/'+path;
   }
   function href(item){
     if(state.status!=='ready'||!validPath(item?.download)||item.status==='blocked')return null;
     if(state.source==='github')return item.download;
     const verified=mirror?.files?.[item.download];
     if(!verified||verified.sha256!==item.sha256)return null;
-    return mirrored(item.download);
+    return mirrored(item.download,verified.revision||mirror.revision);
   }
   function checksums(){
     if(state.status!=='ready')return null;

@@ -67,3 +67,10 @@ test('catalog ZIPs are either verified or explicitly blocked pending manual mirr
  }
  assert.match(config.revision,/^[a-f0-9]{40}$/);
 });
+
+test('verified entries retain their own immutable revision while new files use the refreshed revision',async()=>{
+ const pinned={...mirror,files:{[item.download]:{sha256:item.sha256,revision:'c'.repeat(40)}}};
+ const router=create({mirror:pinned,fetchImpl:()=>response({country:'CN'})});await router.initialize();
+ assert.match(router.href(item),/raw\/c{40}\//);assert.match(router.checksums(),/raw\/d{40}\//);
+ pinned.files[item.download].revision='invalid';assert.equal(router.href(item),null);
+});

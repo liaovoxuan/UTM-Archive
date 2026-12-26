@@ -53,7 +53,7 @@ Gitee 镜像：https://gitee.com/liao-boxuan/UTM-Archive 。仅同步本仓库�
 
 识别请求使用 `https://api.country.is/`，备用 `https://api.ipquery.io/?format=json`，不发送登录凭据或页面 Referer。本网站仅使用地区代码，不存储 IP、精确位置或跨访问的地区缓存；服务提供方仍会收到连接所需的公网 IP。
 
-Gitee 下载链接固定到已核验提交，卡片、详情和 SHA-256 文件共用同一下载源。`docs/download-mirror-audit.json` 记录全部 57 个 ZIP 的匿名下载核验；`assets/download-mirror.js` 仅放行哈希匹配的包。新增或变更配置包若尚未核验 Gitee，暂停对应镜像下载。
+Gitee 下载链接固定到已核验提交，卡片、详情和 SHA-256 文件共用同一下载源。`docs/download-mirror-audit.json` 记录全部 66 个 ZIP 的匿名下载核验；`assets/download-mirror.js` 仅放行哈希匹配的包。新增或变更配置包若尚未核验 Gitee，暂停对应镜像下载。
 
 更新镜像：先从 Gitee 仓库首页同步 GitHub；将 `scripts/verify_gitee_mirror.py` 的 `REVISION` 更新为镜像已包含的提交，再执行该脚本逐包校验。审阅生成的核验记录与下载清单，并按已批准的识别服务配置设置 `geolocationEnabled` 后发布。不要只改链接而跳过镜像内容校验。
 
