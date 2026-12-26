@@ -4,12 +4,12 @@
 
 网站：https://liaovoxuan.github.io/UTM-Archive/
 
-- 41 个目录项，40 个下载；Sierra 暂停下载。Linux 提供 ARM64 / x86_64 QEMU 模板和 ARM64 Apple 虚拟化创建预设，旧发行版下载保留兼容链接。
+- 41 个目录项，40 个下载；Sierra 暂停下载。Linux 提供 ARM64 / x86_64 QEMU 模板和 ARM64 Apple 虚拟化 .utm 配置，旧发行版下载保留兼容链接。
 - Windows、Linux、经典 PowerPC 与 Intel Mac、BSD，支持系统分类、搜索、架构、后端和验证状态筛选。
 - 页顶支持中文 / English 切换，记住访客选择；目录、详情、使用说明、投稿及公开验收页均提供英文。可用 `?lang=en` 或 `?lang=zh` 分享指定语言；两种语言的投稿入口分别打开对应的 GitHub 表单。
 - 普通包包含配置、说明、可选图标与新建空白 QCOW2 安装目标盘，提供 SHA-256。OS X 10.8 另含经逐文件审计、清除旧日志与元数据的 EFI 引导组件，保留原引导文件内容和上游随附变量模板；不含安装镜像或已安装系统盘。
-- 新增 macOS 12 Monterey+ 和 Linux ARM64 Apple 虚拟化创建包：只含硬件预设、说明与脚本，由使用者本机的 UTM 生成新实例、raw 空盘与平台标识，不分发磁盘或安装镜像。需 Apple Silicon、macOS 13+ 和支持相应 AppleScript 创建命令的 UTM；创建流程及安装器待实测。
-- 已验证 8 项：Puma 和 OS X 10.8 为用户可用确认；Windows 3.11 / 98、Windows 10 x86_64、Windows 11 ARM64 图形加速、Linux ARM64（Debian 参照）、Mac OS 9.2.2 为按用户授权对齐本机可用配置并核验一致。详情注明验证方式，参见 [MacD 对照记录](docs/macd-comparison.html)。
+- macOS 12 Monterey+ 提供本机创建包：只含硬件预设、说明与脚本，由使用者本机的 UTM 生成新实例、raw 空盘与平台标识，不分发磁盘或安装镜像。需 Apple Silicon、macOS 13+ 和支持相应 AppleScript 创建命令的 UTM；创建流程及安装器待实测。
+- 已验证 11 项：Puma、OS X 10.8、NT 4.0、XP 32 位和 Linux Apple（Linux 2 参照）为用户可用确认；Windows 3.11 / 98、Windows 10 x86_64、Windows 11 ARM64 图形加速、Linux ARM64（Debian 参照）、Mac OS 9.2.2 为按用户授权对齐本机可用配置并核验一致。详情注明验证方式，参见 [MacD 对照记录](docs/macd-comparison.html)。
 - [公开上传配置](https://liaovoxuan.github.io/UTM-Archive/submit.html)：GitHub 表单接收纯配置 ZIP，由维护者验证后手动上架。
 - [查看与验证投稿](docs/REVIEW.md)。
 - 公众号：**UTM老玩家**。
@@ -56,3 +56,10 @@ Gitee 下载链接固定到已核验提交，卡片、详情和 SHA-256 文件�
 更新镜像：先从 Gitee 仓库首页同步 GitHub；将 `scripts/verify_gitee_mirror.py` 的 `REVISION` 更新为镜像已包含的提交，再执行该脚本逐包校验。审阅生成的核验记录与下载清单，并按已批准的识别服务配置设置 `geolocationEnabled` 后发布。不要只改链接而跳过镜像内容校验。
 
 下载源回归测试：`node --test scripts/test_downloads.cjs`。
+
+
+## Linux Apple 虚拟化导入修复（2026-12-26）
+
+Linux Apple 包已改为本机已验证的 Linux 2 完整 `.utm`：ARM64、4 核、8 GiB、UEFI、动态分辨率与共享网络。原配置仅增加中英文安装注释，原 ASIF 空盘和 EFI 文件完整保留。ASIF 与 Apple DiskImageKit 新建的同容量空盘对照，除磁盘 UUID 外逐字节一致，没有安装镜像或预装系统。需 Apple Silicon 与 macOS 26+；空盘虚拟容量 128 GiB，当前容器仅 4 MiB，随写入增长。解压 `linux-generic-apple-aarch64.utm.zip` 后双击其中的 `.utm` 导入，挂载自备 ARM64 UEFI Linux ISO 安装；安装完成并关机后清除 ISO，保留系统盘与 EFI。
+
+验证依据为用户确认的 Linux 2 实例及对应硬件对照，不代表所有发行版的完整安装过程都已重测。详细记录：`docs/linux-apple-validation.json`。macOS Apple 创建包保持原有流程。

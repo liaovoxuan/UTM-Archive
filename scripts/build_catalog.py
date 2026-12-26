@@ -4,12 +4,17 @@ import argparse, hashlib, json, plistlib, shutil, subprocess, zipfile
 from pathlib import Path
 from build_apple_presets import build as build_apple_presets
 from installation_notes import render_notes, with_notes
+from asif_empty import verify_empty_asif
 
 ROOT=Path(__file__).resolve().parents[1]
 FORBIDDEN={'.iso','.dmg','.cdr','.vhd','.vhdx','.vdi','.vmdk','.ova','.ovf','.ipsw'}
 
 def sha(p):
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    digest=hashlib.sha256()
+    with p.open('rb') as stream:
+        for chunk in iter(lambda:stream.read(1024*1024),b''):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 def main():
     parser=argparse.ArgumentParser()
@@ -41,10 +46,28 @@ def main():
         (dest/'config.plist').write_bytes(plistlib.dumps(config,sort_keys=False))
         disk=dest/m['diskFile']
         disk.parent.mkdir(exist_ok=True)
-        subprocess.run(['qemu-img','create','-q','-f','qcow2',str(disk),str(m['diskBytes'])],check=True)
-        extents=json.loads(subprocess.check_output(['qemu-img','map','--output=json',str(disk)]))
-        assert all(e.get('zero') for e in extents), 'Never package nonzero guest storage'
-        subprocess.run(['qemu-img','check','-q',str(disk)],check=True)
+        disk_format=m.get('diskFormat','qcow2')
+        assert disk_format in ('qcow2','raw','asif')
+        if disk_format=='asif':
+            verify_empty_asif(disk.read_bytes(),m['diskBytes'])
+            extents=[]
+        else:
+            subprocess.run(['qemu-img','create','-q','-f',disk_format,str(disk),str(m['diskBytes'])],check=True)
+            extents=json.loads(subprocess.check_output(['qemu-img','map','--output=json',str(disk)]))
+        if disk_format=='raw':
+            # APFS may report allocated zero blocks as data; inspect those bytes.
+            with disk.open('rb') as stream:
+                for extent in extents:
+                    if extent.get('zero'):continue
+                    stream.seek(extent['start']);remaining=extent['length']
+                    while remaining:
+                        chunk=stream.read(min(remaining,1024*1024))
+                        assert chunk and chunk.count(0)==len(chunk), 'Never package nonzero guest storage'
+                        remaining-=len(chunk)
+        else:
+            assert all(e.get('zero') for e in extents), 'Never package nonzero guest storage'
+        if disk_format=='qcow2':
+            subprocess.run(['qemu-img','check','-q',str(disk)],check=True)
         subprocess.run(['plutil','-lint',str(dest/'config.plist')],check=True,stdout=subprocess.DEVNULL)
         drives=config.get('Drive',config.get('Drives',[]))
         prefix='Data' if config.get('ConfigurationVersion')==4 else 'Images'
@@ -61,6 +84,13 @@ def main():
                       '本包仅有配置、说明、可选图标和新建的空白 QCOW2 目标盘。\n'
                       '没有安装镜像、预装操作系统、内核、根文件系统、激活信息、账户数据、\n'
                       '宿主路径、现有 NVRAM 或 TPM 状态。UEFI 模板由 UTM 使用其配套固件和工厂变量模板。')
+        if config.get('Backend')=='Apple':
+            content_note=('完整 Linux 2 .utm 包：原配置（仅增加中英文安装注释）、原 ASIF 空盘与原 EFI 变量文件。\n'
+                          '原盘与 Apple DiskImageKit 新建的同容量空盘逐字节对照，仅磁盘标识不同；不含安装镜像或预装系统。\n'
+                          'ASIF 虚拟容量 128 GiB，当前容器 4 MiB；随写入增长，需 Apple Silicon 与 macOS 26+。\n'
+                          'Complete Linux 2 .utm bundle: original settings with bilingual notes, original empty ASIF target and EFI store.\n'
+                          'The target matches a fresh native Apple ASIF image except for image UUIDs. No installer or installed OS.\n'
+                          '128 GiB virtual capacity, currently a 4 MiB container; grows with writes. Requires Apple Silicon and macOS 26+.')
         readme=f"""# {m['name']} — UTM Archive
 
 {m['description']}
@@ -96,14 +126,18 @@ def main():
             manifest['target_disk_guest_data_all_zero']=manifest.pop('disk_guest_data_all_zero')
             manifest['bootloader']=m['bootloaderAudit']
         (dest/'CONTENT-MANIFEST.json').write_text(json.dumps(manifest,indent=2)+'\n')
-        archive=ROOT/'downloads'/(m['id']+'.utm.zip')
+        archive=ROOT/'downloads'/m.get('archiveName',m['id']+'.utm.zip')
         with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=9) as z:
             for f in sorted(dest.rglob('*')):
                 if f.is_file():
                     info=zipfile.ZipInfo(str(Path(folder.name)/f.relative_to(dest)),(2026,12,5,0,0,0))
                     info.compress_type=zipfile.ZIP_DEFLATED
                     info.external_attr=0o100644<<16
-                    z.writestr(info,f.read_bytes())
+                    if f.stat().st_size>=2*1024**3:
+                        with f.open('rb') as source,z.open(info,'w',force_zip64=True) as target:
+                            shutil.copyfileobj(source,target,1024*1024)
+                    else:
+                        z.writestr(info,f.read_bytes())
         with zipfile.ZipFile(archive) as z:
             assert z.testzip() is None
             assert not any(Path(n).suffix.lower() in FORBIDDEN for n in z.namelist())
@@ -125,7 +159,7 @@ def main():
     entries.sort(key=lambda m:(m['status']!='verified',m['family'],m['name'],m['architecture']))
     legacy_path=ROOT/'archive/legacy-downloads.json'
     legacy=json.loads(legacy_path.read_text()) if legacy_path.exists() else []
-    payload={'updated':'2026-12-06','utmVersion':'5.0.9','items':entries,'legacyDownloads':legacy}
+    payload={'updated':max(m.get('updated','2026-12-06') for m in entries),'utmVersion':'5.0.9','items':entries,'legacyDownloads':legacy}
     (ROOT/'catalog.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n')
     (ROOT/'assets/catalog.js').write_text('window.UTM_CATALOG='+json.dumps(payload,ensure_ascii=False)+';\n')
     (ROOT/'downloads/SHA256SUMS.txt').write_text(''.join(m['sha256']+'  '+m['download'].split('/')[-1]+'\n' for m in entries+legacy if m.get('download')))

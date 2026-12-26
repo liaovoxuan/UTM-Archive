@@ -1,0 +1,66 @@
+{
+  "id": "linux-generic-apple-aarch64",
+  "name": "Linux 通用 · ARM64 · Apple 虚拟化",
+  "family": "Linux",
+  "architecture": "aarch64",
+  "backend": "Apple Virtualization",
+  "description": "适用于 ARM64 UEFI Linux 安装介质，使用 Apple Virtualization，不经过 QEMU。",
+  "note": "完整保留用户已验证的本机 Linux 2 配置、ASIF 空盘和 EFI 变量文件，仅增加中英文安装注释。解压后双击 .utm 导入；需 Apple Silicon 与 macOS 26+。在可移动驱动器挂载自备的 ARM64 UEFI Linux ISO，安装到 128 GiB ASIF 空盘（当前容器仅 4 MiB，随写入增长）。安装完成并关机后清除 ISO 挂载，保留系统盘与 EFI 文件。各发行版的完整安装过程未逐一重测。",
+  "status": "verified",
+  "statusText": "可用（用户确认：Linux 2 配置）",
+  "source": "UTM Archive · 本机 Linux 2（Apple 虚拟化）",
+  "sourceUrl": "https://docs.getutm.app/settings-apple/boot/",
+  "license": "MIT",
+  "diskBytes": 137438953472,
+  "diskFile": "Data/99B4F84E-F5DA-410B-B739-0F187B49D61B.img",
+  "memoryMiB": 8192,
+  "cores": 4,
+  "changes": [
+    "将创建脚本包替换为本机已验证的 Linux 2 完整 .utm 包，解压后可直接导入 UTM",
+    "保留全部原硬件设置、机器标识、驱动器引用、128 GiB ASIF 空盘和 EFI 文件；配置仅增加中英文安装注释",
+    "ASIF 与 Apple DiskImageKit 新建的同容量空白容器逐字节对照，仅磁盘 UUID 不同；没有安装镜像或预装系统"
+  ],
+  "updated": "2026-12-26",
+  "aliases": [
+    "Ubuntu",
+    "Debian",
+    "Fedora",
+    "Kali",
+    "openSUSE",
+    "Alpine",
+    "Linux",
+    "Apple",
+    "Virtualization",
+    "虚拟化"
+  ],
+  "configurationVersion": 4,
+  "delivery": "utm-bundle",
+  "minimumHost": "Apple Silicon · macOS 26+",
+  "diskFormat": "asif",
+  "archiveName": "linux-generic-apple-aarch64.utm.zip",
+  "fileDestinations": {
+    "99B4F84E-F5DA-410B-B739-0F187B49D61B.img": "Data/99B4F84E-F5DA-410B-B739-0F187B49D61B.img",
+    "efi_vars.fd": "Data/efi_vars.fd"
+  },
+  "referenceComparison": {
+    "reference": "MacD Linux 2 (Apple)",
+    "source_config_sha256": "2036e66128dfbe328a62d5a58cd5ebab2f179a5a54845f7d91ebdde1401d7bf5",
+    "compared": [
+      "All configuration fields except Information.Notes",
+      "Original target disk bytes",
+      "Original EFI variable-store bytes"
+    ],
+    "excluded": [
+      "Information.Notes: bilingual installation overview added"
+    ],
+    "guest_boot_retested": false
+  },
+  "validation": {
+    "method": "user-confirmed-local-reference",
+    "date": "2026-12-26",
+    "coverage": [
+      "用户确认本机 Linux 2 配置可用；分发包保留全部原设置和文件，仅增加安装注释",
+      "原 ASIF 盘与 Apple 新建空盘对照，仅磁盘标识不同；未逐一重测所有 Linux 发行版"
+    ]
+  }
+}

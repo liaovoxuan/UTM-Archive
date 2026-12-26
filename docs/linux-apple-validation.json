@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-26",
+  "reference": "MacD Linux 2 (Apple)",
+  "user_confirmed_reference_usable": true,
+  "source_config_sha256": "2036e66128dfbe328a62d5a58cd5ebab2f179a5a54845f7d91ebdde1401d7bf5",
+  "sources_untouched": true,
+  "source_files_sha256": {
+    "config.plist": "2036e66128dfbe328a62d5a58cd5ebab2f179a5a54845f7d91ebdde1401d7bf5",
+    "Data/99B4F84E-F5DA-410B-B739-0F187B49D61B.img": "63e16275752e113125c2f876513e06ec0ea88c260bbf28b8e3507bc80ed8f9a6",
+    "Data/efi_vars.fd": "917a5b580af77bae63fd51877e743eb858a336c3eabb16806c98323f8f3571f3"
+  },
+  "source_disks_copied": true,
+  "source_efi_copied": true,
+  "all_original_configuration_preserved_except": [
+    "Information.Notes"
+  ],
+  "bundled_installer": false,
+  "bundled_installed_disk": false,
+  "target_format": "asif",
+  "target_virtual_bytes": 137438953472,
+  "target_container_bytes": 4194304,
+  "minimum_host": "Apple Silicon / macOS 26+",
+  "empty_disk_validation": {
+    "method": "Byte-for-byte comparison with a new 128 GiB ASIF created by Apple DiskImageKit; normalize only header UUID and internal stable UUID. All other bytes match.",
+    "normalized_sha256": "ee54f9d0cfa3b02ab4962d1422efd1068f6d93ede00d78d3f2ba8c8ad4d09937",
+    "user_metadata": {},
+    "guest_data_all_zero": true
+  },
+  "guest_installation_retested": false,
+  "utm_import_checked": true,
+  "validation_scope": "User-confirmed original Linux 2 bundle, exact original storage files and configuration except added bilingual notes; no new installer run.",
+  "archive": "downloads/linux-generic-apple-aarch64.utm.zip",
+  "no_other_archive_changed": true,
+  "archive_sha256": "9499f127fe1841b8cf2e4c6a02c0211cc3fd506a1a215cff6009d7096bfa0114",
+  "archive_bytes": 11625,
+  "utm_import_result": "Finder recognized the .utm bundle and opened it in official UTM. UTM displayed Linux 2, aarch64, 8 GB RAM, an empty removable installer slot and the original ASIF drive. The temporary /private/tmp shortcut was removed using the non-deleting Remove Shortcut action; original Linux 2 was retained. Guest not started."
+}

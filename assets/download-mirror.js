@@ -1,12 +1,16 @@
 window.UTM_DOWNLOAD_MIRROR={
   "repository": "https://gitee.com/liao-boxuan/UTM-Archive",
-  "revision": "ddab96392c195b6ded944d3189f8156b4bab1519",
-  "verifiedAt": "2026-12-12T02:51:53.500112+00:00",
+  "revision": "dc4c4b92eaaf3d9a3172d8d5f4e3a1103acbbb24",
+  "verifiedAt": "2026-12-26T05:13:56.896544+00:00",
   "verification": "Anonymous HTTPS GET, ZIP signature and SHA-256 compared with the published checksum list.",
   "files": {
     "downloads/linux-generic-aarch64.utm.zip": {
       "sha256": "8ce07442b8e90be279dca7ec064764b251dfe54e615142b0f62df404b1be9405",
       "bytes": 7413
+    },
+    "downloads/linux-generic-apple-aarch64.utm.zip": {
+      "sha256": "9499f127fe1841b8cf2e4c6a02c0211cc3fd506a1a215cff6009d7096bfa0114",
+      "bytes": 11625
     },
     "downloads/windows-10-x86_64.utm.zip": {
       "sha256": "a52072815a0621965600ce753ac24a9727b23546246ef3fbe9726b2e5350b86a",
@@ -51,10 +55,6 @@ window.UTM_DOWNLOAD_MIRROR={
     "downloads/openbsd-8-0-x86_64.utm.zip": {
       "sha256": "037e1d13812d4ef7438b642abbc9380f2775d073c86a45d99467647100788a6d",
       "bytes": 6114
-    },
-    "downloads/linux-generic-apple-aarch64.zip": {
-      "sha256": "caff35b5542afa8882c60c6101ec63d0df308d659d3b033a9ee68266e09cb782",
-      "bytes": 8836
     },
     "downloads/linux-generic-x86_64.utm.zip": {
       "sha256": "44a2e7f61f8476cabe44c690b1908980fb363644a77dad99bd4d62ce9a0957ee",

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Backend</key>
+	<string>Apple</string>
+	<key>ConfigurationVersion</key>
+	<integer>4</integer>
+	<key>Display</key>
+	<array>
+		<dict>
+			<key>DynamicResolution</key>
+			<true/>
+			<key>HeightPixels</key>
+			<integer>1200</integer>
+			<key>PixelsPerInch</key>
+			<integer>80</integer>
+			<key>WidthPixels</key>
+			<integer>1920</integer>
+		</dict>
+	</array>
+	<key>Drive</key>
+	<array>
+		<dict>
+			<key>Identifier</key>
+			<string>78C042C7-459F-46A9-8EDE-BFE858B1B648</string>
+			<key>Nvme</key>
+			<false/>
+			<key>ReadOnly</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>99B4F84E-F5DA-410B-B739-0F187B49D61B</string>
+			<key>ImageName</key>
+			<string>99B4F84E-F5DA-410B-B739-0F187B49D61B.img</string>
+			<key>Nvme</key>
+			<false/>
+			<key>ReadOnly</key>
+			<false/>
+		</dict>
+	</array>
+	<key>Information</key>
+	<dict>
+		<key>Icon</key>
+		<string>linux</string>
+		<key>IconCustom</key>
+		<false/>
+		<key>Name</key>
+		<string>Linux 2</string>
+		<key>UUID</key>
+		<string>74060441-C217-4A07-AAB9-2A2011149570</string>
+		<key>Notes</key>
+		<string>Linux 通用 · ARM64 · Apple 虚拟化
+
+中文 · 大致安装流程
+请自备匹配版本与架构的安装介质；分区或格式化只针对新建的安装目标盘。
+1. 解压 ZIP，双击其中的 .utm 导入 UTM；本完整包采用 ASIF 空盘，需 Apple Silicon 与 macOS 26+。关机状态下，在可移动驱动器挂载自备的 ARM64 UEFI Linux 安装 ISO，保留原 128 GiB ASIF 系统目标盘。
+2. 启动新实例的 ISO 安装器。按发行版流程设置语言、网络和账户，选择本包空白目标盘；UEFI 安装应由安装器建立 EFI 系统分区并安装 ARM64 引导器。
+3. 桌面 Live 环境需要再启动“安装到硬盘”；仅进入 Live 环境并不等于已安装。等待系统、软件包和引导器全部写入完成。
+4. 在安装器提示移除介质时，或完成安装并正常关机后，弹出/清除 Linux ISO 的挂载；再从系统盘启动。运行中不能弹出时先正常关机，只移除安装介质，保留系统盘和 EFI 变量存储。
+
+English · Installation overview
+Generic Linux ARM64 / Apple Virtualization
+Supply your own version/architecture-matched installation media. Partition or format only the new installation target.
+1. Unzip the download and double-click its .utm bundle to import it into UTM on Apple Silicon with macOS 26+; this complete bundle uses ASIF storage. While shut down, attach your own ARM64 UEFI Linux installer ISO to the removable drive; retain the original empty 128 GiB ASIF target.
+2. Boot the new VM into its ISO installer. Configure language, networking and accounts, selecting this bundle’s empty target disk. For UEFI, let the installer create an EFI System Partition and install an ARM64 bootloader.
+3. A desktop live session still needs its Install to Disk action; booting a live environment alone is not an installation. Wait for all system packages and the bootloader to finish writing.
+4. When the installer asks for removal, or after installation completes and the VM shuts down normally, eject or clear the Linux ISO attachment, then boot the system disk. If hot eject is unavailable, shut down first. Retain the system disk and EFI variable storage.
+
+参考 / References
+https://docs.getutm.app/settings-apple/drive/
+https://docs.getutm.app/guides/debian/
+https://www.debian.org/releases/bookworm/arm64/install.en.pdf</string>
+	</dict>
+	<key>Network</key>
+	<array>
+		<dict>
+			<key>MacAddress</key>
+			<string>32:f7:02:eb:34:82</string>
+			<key>Mode</key>
+			<string>Shared</string>
+		</dict>
+	</array>
+	<key>Serial</key>
+	<array/>
+	<key>System</key>
+	<dict>
+		<key>Architecture</key>
+		<string>aarch64</string>
+		<key>Boot</key>
+		<dict>
+			<key>EfiVariableStoragePath</key>
+			<string>efi_vars.fd</string>
+			<key>OperatingSystem</key>
+			<string>Linux</string>
+			<key>SecureBoot</key>
+			<false/>
+			<key>UEFIBoot</key>
+			<true/>
+		</dict>
+		<key>CPUCount</key>
+		<integer>4</integer>
+		<key>GenericPlatform</key>
+		<dict>
+			<key>machineIdentifier</key>
+			<data>
+			YnBsaXN0MDDRAQJUVVVJRE8QEC5Yy0fgj0JGhC5cCTsQ990ICxAA
+			AAAAAAABAQAAAAAAAAADAAAAAAAAAAAAAAAAAAAAIw==
+			</data>
+		</dict>
+		<key>MemorySize</key>
+		<integer>8192</integer>
+	</dict>
+	<key>Virtualization</key>
+	<dict>
+		<key>Audio</key>
+		<true/>
+		<key>AudioInput</key>
+		<true/>
+		<key>Balloon</key>
+		<true/>
+		<key>ClipboardSharing</key>
+		<true/>
+		<key>Entropy</key>
+		<true/>
+		<key>Keyboard</key>
+		<string>Generic</string>
+		<key>Pointer</key>
+		<string>Mouse</string>
+		<key>Rosetta</key>
+		<false/>
+	</dict>
+</dict>
+</plist>

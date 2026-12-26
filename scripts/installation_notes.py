@@ -36,18 +36,18 @@ def guide_for(meta):
     elif ident == 'linux-generic-apple-aarch64':
         english_name = 'Generic Linux ARM64 / Apple Virtualization'
         zh = [
-            '在 Apple Silicon、macOS 13+ 上运行 Create.command，选择可用于此虚拟机的 ARM64 UEFI Linux 安装 ISO；或在 UTM 新建向导选择“虚拟化 → Linux”并勾选 Apple 虚拟化。',
-            '启动新实例的 ISO 安装器。按发行版流程设置语言、网络和账户，选择 UTM 新建的目标盘；UEFI 安装应由安装器建立 EFI 系统分区并安装 ARM64 引导器。',
+            '解压 ZIP，双击其中的 .utm 导入 UTM；本完整包采用 ASIF 空盘，需 Apple Silicon 与 macOS 26+。关机状态下，在可移动驱动器挂载自备的 ARM64 UEFI Linux 安装 ISO，保留原 128 GiB ASIF 系统目标盘。',
+            '启动新实例的 ISO 安装器。按发行版流程设置语言、网络和账户，选择本包空白目标盘；UEFI 安装应由安装器建立 EFI 系统分区并安装 ARM64 引导器。',
             '桌面 Live 环境需要再启动“安装到硬盘”；仅进入 Live 环境并不等于已安装。等待系统、软件包和引导器全部写入完成。',
             '在安装器提示移除介质时，或完成安装并正常关机后，弹出/清除 Linux ISO 的挂载；再从系统盘启动。运行中不能弹出时先正常关机，只移除安装介质，保留系统盘和 EFI 变量存储。',
         ]
         en = [
-            'On Apple Silicon with a macOS 13+ host, run Create.command and select an ARM64 UEFI Linux installer ISO suitable for this VM. Or choose Virtualize → Linux with Apple Virtualization enabled in the UTM wizard.',
-            'Boot the new VM into its ISO installer. Configure language, networking and accounts, selecting the newly created target disk. For UEFI, let the installer create an EFI System Partition and install an ARM64 bootloader.',
+            'Unzip the download and double-click its .utm bundle to import it into UTM on Apple Silicon with macOS 26+; this complete bundle uses ASIF storage. While shut down, attach your own ARM64 UEFI Linux installer ISO to the removable drive; retain the original empty 128 GiB ASIF target.',
+            'Boot the new VM into its ISO installer. Configure language, networking and accounts, selecting this bundle’s empty target disk. For UEFI, let the installer create an EFI System Partition and install an ARM64 bootloader.',
             'A desktop live session still needs its Install to Disk action; booting a live environment alone is not an installation. Wait for all system packages and the bootloader to finish writing.',
             'When the installer asks for removal, or after installation completes and the VM shuts down normally, eject or clear the Linux ISO attachment, then boot the system disk. If hot eject is unavailable, shut down first. Retain the system disk and EFI variable storage.',
         ]
-        refs = ['https://docs.getutm.app/guides/debian/', 'https://www.debian.org/releases/bookworm/arm64/install.en.pdf']
+        refs = ['https://docs.getutm.app/settings-apple/drive/', 'https://docs.getutm.app/guides/debian/', 'https://www.debian.org/releases/bookworm/arm64/install.en.pdf']
         media_policy = 'linux-eject-after-install'
     elif ident == 'windows-3-11-i386':
         zh = [
@@ -333,6 +333,6 @@ def export_guides(root=ROOT):
     for meta in catalog['items']:
         if meta['id'] not in guides:
             guides[meta['id']] = guide_for(meta)
-    payload = {'updated':'2026-12-06','scope':'Installation overviews; validation status is recorded separately in catalog.json.', 'guides':guides}
+    payload = {'updated':max(meta.get('updated','2026-12-06') for _,meta in source_metadata(root)),'scope':'Installation overviews; validation status is recorded separately in catalog.json.', 'guides':guides}
     (root/'docs/installation-guides.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n')
     return payload

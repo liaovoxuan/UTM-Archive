@@ -72,7 +72,7 @@ class InstallationNotesTests(unittest.TestCase):
         current={m['id']:m for m in self.catalog['items']}
         self.assertEqual(current['sierra-10-12']['status'],'blocked')
         self.assertEqual(current['windows-xp-x86_64']['status'],'static')
-        self.assertEqual(sum(m['status']=='verified' for m in current.values()),10)
+        self.assertEqual(sum(m['status']=='verified' for m in current.values()),11)
 
 
 if __name__=='__main__':unittest.main()

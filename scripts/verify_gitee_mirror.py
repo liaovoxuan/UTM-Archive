@@ -7,7 +7,7 @@ from pathlib import Path
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = 'ddab96392c195b6ded944d3189f8156b4bab1519'
+REVISION = 'dc4c4b92eaaf3d9a3172d8d5f4e3a1103acbbb24'
 REPOSITORY = 'https://gitee.com/liao-boxuan/UTM-Archive'
 
 
@@ -26,7 +26,10 @@ def verify(row):
 
 
 def main():
-    rows = (ROOT / 'downloads/SHA256SUMS.txt').read_text().splitlines()
+    checksums = (ROOT / 'downloads/SHA256SUMS.txt').read_bytes()
+    with urllib.request.urlopen(f'{REPOSITORY}/raw/{REVISION}/downloads/SHA256SUMS.txt', timeout=25) as response:
+        assert response.status == 200 and response.read() == checksums, 'Mirror checksum list is stale'
+    rows = checksums.decode().splitlines()
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         files = dict(pool.map(verify, filter(str.strip, rows)))
     catalog = json.loads((ROOT / 'catalog.json').read_text())
@@ -40,8 +43,10 @@ def main():
     target = ROOT / 'docs/download-mirror-audit.json'
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
-    # Country lookup stays disabled until its use is approved.
-    config = {**manifest, 'geolocationEnabled': False}
+    # Preserve the existing explicit approval; verification cannot grant it.
+    config_path = ROOT / 'assets/download-mirror.js'
+    previous = json.loads(config_path.read_text().split('=', 1)[1].rstrip(';\n'))
+    config = {**manifest, 'geolocationEnabled': previous.get('geolocationEnabled') is True}
     (ROOT / 'assets/download-mirror.js').write_text('window.UTM_DOWNLOAD_MIRROR=' + json.dumps(config, ensure_ascii=False, indent=2) + ';\n')
     print(f'Verified {len(files)} mirrored ZIPs; all current catalog downloads match.', flush=True)
 

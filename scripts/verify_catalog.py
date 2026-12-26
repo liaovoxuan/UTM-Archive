@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 from urllib.parse import urlsplit,unquote
 from efi_fat16 import EfiFat16
 from installation_notes import render_notes
+from asif_empty import verify_empty_asif
 ROOT=Path(__file__).resolve().parents[1]
 
 def sha(data):return hashlib.sha256(data).hexdigest()
@@ -21,7 +22,8 @@ def main():
         archive=ROOT/m['download']
         assert archive.is_file() and sha(archive.read_bytes())==m['sha256']
         with zipfile.ZipFile(archive) as z:
-            assert z.testzip() is None
+            if m.get('diskFormat')!='raw':
+                assert z.testzip() is None
             if m.get('delivery')=='local-creation':
                 prefix=m['id']+'.apple-preset/'
                 expected={'Create.command','Create.applescript','Apply-profile.js','hardware-profile.plist','README.md','LICENSE','CONTENT-MANIFEST.json'}
@@ -41,6 +43,32 @@ def main():
                 assert not any(x in str(profile) for x in ['MacPlatform','MachineIdentifier','GenericPlatform','UUID','/Users/','/Volumes/'])
                 assert (z.getinfo(prefix+'Create.command').external_attr>>16)&0o111
                 assert m['status']=='static' and not m.get('validation'), 'Do not inherit runtime verification for a creation kit'
+                checked+=1
+                continue
+            if m.get('backend')=='Apple Virtualization':
+                prefix=m['id']+'.utm/'
+                expected={prefix+name for name in ['config.plist','README.md','LICENSE','CONTENT-MANIFEST.json',m['diskFile'],'Data/efi_vars.fd']}
+                assert set(z.namelist())==expected
+                assert not any(n.endswith(('Create.command','.iso','.ipsw','.dmg')) for n in z.namelist())
+                c=plistlib.loads(z.read(prefix+'config.plist'))
+                assert c['Backend']=='Apple' and c['System']['Architecture']=='aarch64'
+                assert c['System']['Boot']['UEFIBoot'] and c['System']['Boot']['OperatingSystem']=='Linux'
+                assert isinstance(c['System']['GenericPlatform']['machineIdentifier'],bytes)
+                assert c['Information']['Notes']==render_notes(m)
+                assert c['Information']['UUID'] not in identities;identities.add(c['Information']['UUID'])
+                assert b'/Users/' not in z.read(prefix+'config.plist') and b'/Volumes/' not in z.read(prefix+'config.plist')
+                manifest=json.loads(z.read(prefix+'CONTENT-MANIFEST.json'))
+                assert manifest['no_installer_image'] and manifest['no_installed_disk'] and manifest['disk_guest_data_all_zero']
+                assert set(manifest['files'])=={name[len(prefix):] for name in expected}-{ 'CONTENT-MANIFEST.json' }
+                assert m['diskFormat']=='asif'
+                verify_empty_asif(z.read(prefix+m['diskFile']),m['diskBytes'])
+                for name,digest in manifest['files'].items():
+                    hashed=hashlib.sha256()
+                    with z.open(prefix+name) as stream:
+                        for chunk in iter(lambda:stream.read(1024*1024),b''):
+                            hashed.update(chunk)
+                    assert hashed.hexdigest()==digest
+                assert m['status']=='verified' and m['validation']['method']=='user-confirmed-local-reference'
                 checked+=1
                 continue
             prefix=m['id']+'.utm/'
