@@ -74,3 +74,18 @@ test('verified entries retain their own immutable revision while new files use t
  assert.match(router.href(item),/raw\/c{40}\//);assert.match(router.checksums(),/raw\/d{40}\//);
  pinned.files[item.download].revision='invalid';assert.equal(router.href(item),null);
 });
+
+
+test('default country lookup budget accommodates slow proxy connections',async()=>{
+ const fs=require('node:fs'),vm=require('node:vm'),budgets=[],context={module:{exports:{}},AbortController,
+  setTimeout:(fn,ms)=>{budgets.push(ms);return setTimeout(fn,ms);},clearTimeout};
+ vm.runInNewContext(fs.readFileSync(require.resolve('../assets/downloads.js'),'utf8'),context);
+ const router=context.module.exports({mirror,fetchImpl:()=>response({country:'JP'})});await router.initialize();
+ assert.deepEqual(budgets,[10000]);assert.equal(router.state().country,'JP');
+});
+
+test('a slower successful response stays on the primary service within its deadline',async()=>{
+ let requests=0;
+ const router=create({mirror,timeoutMs:100,fetchImpl:()=>{requests++;return new Promise(resolve=>setTimeout(()=>resolve({ok:true,json:async()=>({country:'CN'})}),25));}});
+ await router.initialize();assert.equal(requests,1);assert.equal(router.state().country,'CN');assert.equal(router.state().locked,true);
+});
