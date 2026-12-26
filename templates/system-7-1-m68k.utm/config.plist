@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Backend</key>
+	<string>QEMU</string>
+	<key>ConfigurationVersion</key>
+	<integer>4</integer>
+	<key>Display</key>
+	<array>
+		<dict>
+			<key>DownscalingFilter</key>
+			<string>Linear</string>
+			<key>DynamicResolution</key>
+			<false/>
+			<key>Hardware</key>
+			<string>nubus-macfb</string>
+			<key>NativeResolution</key>
+			<false/>
+			<key>UpscalingFilter</key>
+			<string>Nearest</string>
+		</dict>
+	</array>
+	<key>Drive</key>
+	<array>
+		<dict>
+			<key>Identifier</key>
+			<string>07BEE39E-9645-5D69-A70E-3711BBEF55A6</string>
+			<key>ImageType</key>
+			<string>BIOS</string>
+			<key>Interface</key>
+			<string>None</string>
+			<key>InterfaceVersion</key>
+			<integer>1</integer>
+			<key>ReadOnly</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>C0EB233C-0CB0-5BB0-A576-64C54C54EA20</string>
+			<key>ImageName</key>
+			<string>pram.bin</string>
+			<key>ImageType</key>
+			<string>Disk</string>
+			<key>Interface</key>
+			<string>MTD</string>
+			<key>InterfaceVersion</key>
+			<integer>1</integer>
+			<key>ReadOnly</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>9C43940B-8564-561A-8AFA-BE5A00D276BB</string>
+			<key>ImageType</key>
+			<string>CD</string>
+			<key>Interface</key>
+			<string>SCSI</string>
+			<key>InterfaceVersion</key>
+			<integer>1</integer>
+			<key>ReadOnly</key>
+			<true/>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>BB7E02E2-2117-5246-ABFC-F97ED671F911</string>
+			<key>ImageType</key>
+			<string>Disk</string>
+			<key>Interface</key>
+			<string>SCSI</string>
+			<key>InterfaceVersion</key>
+			<integer>1</integer>
+			<key>ReadOnly</key>
+			<false/>
+		</dict>
+		<dict>
+			<key>Identifier</key>
+			<string>40115122-258F-561C-984B-64C395D8C809</string>
+			<key>ImageName</key>
+			<string>disk-0.qcow2</string>
+			<key>ImageType</key>
+			<string>Disk</string>
+			<key>Interface</key>
+			<string>SCSI</string>
+			<key>InterfaceVersion</key>
+			<integer>1</integer>
+			<key>ReadOnly</key>
+			<false/>
+		</dict>
+	</array>
+	<key>Information</key>
+	<dict>
+		<key>Name</key>
+		<string>System 7.1</string>
+		<key>UUID</key>
+		<string>4DF0D9D3-1EA3-5385-A384-C512B19DEB80</string>
+		<key>IconCustom</key>
+		<false/>
+		<key>Notes</key>
+		<string>System 7.1
+
+中文 · 大致安装流程
+请自备匹配版本与架构的安装介质；分区或格式化只针对新建的安装目标盘。
+1. 解压 ZIP，双击 .utm 导入 UTM 4.6.3 或更新版本。保持 m68k / Macintosh Quadra 800（q800）、64 MiB 内存和原输入设置；本包不含 Quadra 800 ROM 或安装介质。
+2. 在虚拟机关机时，为预留的 BIOS 映像槽选择自己有权使用的 Quadra 800 ROM；保持映像类型 BIOS，不要把 ROM 作为光盘或系统盘。保留新建的 512 字节 PRAM 文件。
+3. 为 System 7.1 挂载兼容 Quadra 800 的可启动安装 CD 到 SCSI 光驱；若使用可启动的安装硬盘映像，挂载到另一个预留的 SCSI 安装盘槽。两种安装槽按实际介质选用，原始软盘集不能直接当作 ISO。
+4. 从自备安装介质启动，在该版本提供的 HD SC Setup / Drive Setup 等工具中，只初始化本包 1 GiB 空白目标盘。System 7.x 使用 Mac OS Standard（HFS）和 Apple 分区图；Mac OS 8.1 为兼容和首次安装也建议先用 HFS。这里没有预格式化或预装系统。
+5. 运行该版本安装器并选择新卷；有“Update Apple Hard Disk Drivers / 更新 Apple 硬盘驱动”选项时取消勾选。按照安装器提示更换光盘或安装盘，复制未完成前不要提前断开介质。
+6. 全部安装完成后正常关机，在 UTM 清除安装 CD 和安装硬盘槽的介质挂载，再从系统目标盘启动；保留 ROM、PRAM 与系统目标盘，不要把它们一起移除。
+
+English · Installation overview
+System 7.1
+Supply your own version/architecture-matched installation media. Partition or format only the new installation target.
+1. Unzip and double-click .utm to import into UTM 4.6.3 or newer. Keep m68k / Macintosh Quadra 800 (q800), 64 MiB RAM and the preset input settings. The bundle contains no Quadra 800 ROM or installer media.
+2. While the VM is shut down, select your own authorized Quadra 800 ROM for the reserved BIOS image slot. Keep its BIOS image type; do not mount the ROM as a CD or system disk. Retain the newly created 512-byte PRAM file.
+3. Attach a Quadra 800-compatible bootable System 7.1 installation CD to the SCSI CD drive. If using a bootable installer hard-disk image instead, attach it to the separate reserved SCSI installer-disk slot. Use the slot matching your media; a floppy set is not an ISO.
+4. Boot your installer and use that release’s HD SC Setup / Drive Setup or equivalent to initialize only the new 1 GiB target. Use Mac OS Standard (HFS) with an Apple Partition Map for System 7.x; HFS is also recommended for initial Mac OS 8.1 installation and compatibility. The target is neither preformatted nor preinstalled.
+5. Run the matching installer and select the new volume. If offered, uncheck “Update Apple Hard Disk Drivers”. Swap installation media only when prompted and keep it attached until all required copying finishes.
+6. After installation completes, shut down normally and clear media from both the installer CD and installer-disk slots in UTM. Boot the target disk, retaining the ROM, PRAM and system target; do not remove them with the installation media.
+
+参考 / References
+https://docs.getutm.app/guides/classic-macos/
+https://docs.getutm.app/settings-qemu/drive/drive/</string>
+	</dict>
+	<key>Input</key>
+	<dict>
+		<key>MaximumUsbShare</key>
+		<integer>3</integer>
+		<key>UsbBusSupport</key>
+		<string>Disabled</string>
+		<key>UsbSharing</key>
+		<false/>
+	</dict>
+	<key>Network</key>
+	<array/>
+	<key>QEMU</key>
+	<dict>
+		<key>AdditionalArguments</key>
+		<array/>
+		<key>BalloonDevice</key>
+		<false/>
+		<key>DebugLog</key>
+		<false/>
+		<key>Hypervisor</key>
+		<false/>
+		<key>PS2Controller</key>
+		<false/>
+		<key>RNGDevice</key>
+		<false/>
+		<key>RTCLocalTime</key>
+		<false/>
+		<key>TPMDevice</key>
+		<false/>
+		<key>TSO</key>
+		<false/>
+		<key>UEFIBoot</key>
+		<false/>
+	</dict>
+	<key>Serial</key>
+	<array/>
+	<key>Sharing</key>
+	<dict>
+		<key>ClipboardSharing</key>
+		<false/>
+		<key>DirectoryShareMode</key>
+		<string>None</string>
+		<key>DirectoryShareReadOnly</key>
+		<false/>
+	</dict>
+	<key>Sound</key>
+	<array/>
+	<key>System</key>
+	<dict>
+		<key>Architecture</key>
+		<string>m68k</string>
+		<key>CPU</key>
+		<string>default</string>
+		<key>CPUCount</key>
+		<integer>0</integer>
+		<key>CPUFlagsAdd</key>
+		<array/>
+		<key>CPUFlagsRemove</key>
+		<array/>
+		<key>ForceMulticore</key>
+		<false/>
+		<key>JITCacheSize</key>
+		<integer>0</integer>
+		<key>MemorySize</key>
+		<integer>64</integer>
+		<key>Target</key>
+		<string>q800</string>
+	</dict>
+</dict>
+</plist>

@@ -7,7 +7,7 @@ from pathlib import Path
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = 'dc4c4b92eaaf3d9a3172d8d5f4e3a1103acbbb24'
+REVISION = '9f1bafc068917592c284391e8fabf9d690d5cc02'
 REPOSITORY = 'https://gitee.com/liao-boxuan/UTM-Archive'
 
 

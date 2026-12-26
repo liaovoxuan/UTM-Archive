@@ -91,6 +91,11 @@ def main():
                           'Complete Linux 2 .utm bundle: original settings with bilingual notes, original empty ASIF target and EFI store.\n'
                           'The target matches a fresh native Apple ASIF image except for image UUIDs. No installer or installed OS.\n'
                           '128 GiB virtual capacity, currently a 4 MiB container; grows with writes. Requires Apple Silicon and macOS 26+.')
+        if m['architecture']=='m68k':
+            content_note=('本包包含配置、说明、上游许可、新建全零 QCOW2 目标盘与新建的 512 字节全零 PRAM 文件。\n'
+                          'ROM、安装 CD、安装硬盘和原目标盘均未复制。BIOS 和安装介质槽为空，需用户自行挂载。\n'
+                          'The bundle contains settings, instructions, upstream license, a new zero-data QCOW2 target and fresh zero-filled PRAM.\n'
+                          'No ROM, installer CD/disk or original target is copied. Attach your own authorized ROM and installation media to the empty slots.')
         readme=f"""# {m['name']} — UTM Archive
 
 {m['description']}

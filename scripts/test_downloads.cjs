@@ -50,12 +50,20 @@ test('initialization is idempotent and does not consult language or storage',asy
  const disabled=create({mirror:{...mirror,geolocationEnabled:false},fetchImpl:()=>{throw Error('must not request');}});await disabled.initialize();assert.equal(disabled.state().source,'gitee');
 });
 
-test('all active catalog ZIPs have verified matching mirror hashes',()=>{
+test('catalog ZIPs are either verified or explicitly blocked pending manual mirror sync',async()=>{
  const fs=require('node:fs'),vm=require('node:vm'),context={window:{}};
  vm.runInNewContext(fs.readFileSync(require.resolve('../assets/download-mirror.js'),'utf8'),context);
  const config=context.window.UTM_DOWNLOAD_MIRROR;
  for(const p of JSON.parse(fs.readFileSync(require.resolve('../catalog.json'),'utf8')).items){
-  if(p.download)assert.equal(config.files[p.download]?.sha256,p.sha256,p.id);
+  if(!p.download)continue;
+  if(config.files[p.download]){assert.equal(config.files[p.download].sha256,p.sha256,p.id);continue;}
+  assert.equal(config.pendingFiles[p.download]?.sha256,p.sha256,p.id);
+  assert.equal(config.pendingFiles[p.download].bytes,p.bytes,p.id);
+  assert.match(config.pendingRevision,/^[a-f0-9]{40}$/);
+  const router=create({mirror:config,fetchImpl:()=>response({country:'CN'})});await router.initialize();
+  assert.equal(router.href(p),null,'Pending mirrors must remain blocked');
+  const original=create({mirror:config,fetchImpl:()=>response({country:'JP'})});await original.initialize();
+  assert.equal(original.href(p),p.download,'Original source still serves the new package');
  }
  assert.match(config.revision,/^[a-f0-9]{40}$/);
 });

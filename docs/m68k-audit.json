@@ -1,0 +1,247 @@
+{
+  "date": "2026-12-26",
+  "source": "User-provided adespoton/utmconfigs local copy",
+  "sources_untouched": true,
+  "rom_bundled": false,
+  "installer_bundled": false,
+  "original_target_disks_copied": false,
+  "existing_pram_copied": false,
+  "targets_new_and_zero": true,
+  "items": [
+    {
+      "id": "mac-os-7-5-5-m68k",
+      "name": "Mac OS 7.5.5",
+      "source_archive": "Mac OS 7.5.5 (Config Only).utm.zip",
+      "source_config_sha256": "2c89b3289df8bba752ca610925fd8e411512aa5238765da338d40f82fb518363",
+      "source_user_tested": false,
+      "hardware_compared": [
+        "System",
+        "QEMU",
+        "Input",
+        "Display",
+        "Network",
+        "Sharing",
+        "Sound",
+        "Serial"
+      ],
+      "original_disk_names_excluded": [
+        "Quadra800.rom",
+        "pram.img",
+        "Mac OS 7.5.5 (Config Only).qcow2"
+      ],
+      "empty_target_bytes": 1073741824,
+      "pram_bytes": 512,
+      "rom_and_installers_supplied_by_user": true,
+      "installer_retested": false
+    },
+    {
+      "id": "mac-os-7-6-0-m68k",
+      "name": "Mac OS 7.6.0",
+      "source_archive": "Mac OS 7.6.0 (Config Only).utm.zip",
+      "source_config_sha256": "d3a53b4d4853ed2ccfb27af2c8ad0b643fe13b9ca9d20b59559ccf051ec0088e",
+      "source_user_tested": false,
+      "hardware_compared": [
+        "System",
+        "QEMU",
+        "Input",
+        "Display",
+        "Network",
+        "Sharing",
+        "Sound",
+        "Serial"
+      ],
+      "original_disk_names_excluded": [
+        "Quadra800.rom",
+        "pram.img",
+        "1GB-HFS-2.qcow2"
+      ],
+      "empty_target_bytes": 1073741824,
+      "pram_bytes": 512,
+      "rom_and_installers_supplied_by_user": true,
+      "installer_retested": false
+    },
+    {
+      "id": "mac-os-7-6-1-m68k",
+      "name": "Mac OS 7.6.1",
+      "source_archive": "Mac OS 7.6.1 (Config Only).utm.zip",
+      "source_config_sha256": "bc8052444c410b69e2041f9eb2e050c9e88eb98ac1f3cc08f658f19fbc363714",
+      "source_user_tested": false,
+      "hardware_compared": [
+        "System",
+        "QEMU",
+        "Input",
+        "Display",
+        "Network",
+        "Sharing",
+        "Sound",
+        "Serial"
+      ],
+      "original_disk_names_excluded": [
+        "Quadra800.rom",
+        "pram.img",
+        "1GB-HFS-2.qcow2"
+      ],
+      "empty_target_bytes": 1073741824,
+      "pram_bytes": 512,
+      "rom_and_installers_supplied_by_user": true,
+      "installer_retested": false
+    },
+    {
+      "id": "mac-os-8-0-m68k",
+      "name": "Mac OS 8.0",
+      "source_archive": "Mac OS 8.0 (Config Only).utm.zip",
+      "source_config_sha256": "7973d92afdee1e7ffd64b1b5899a59fc20ab14cda107729a3ba67d175f47ac57",
+      "source_user_tested": false,
+      "hardware_compared": [
+        "System",
+        "QEMU",
+        "Input",
+        "Display",
+        "Network",
+        "Sharing",
+        "Sound",
+        "Serial"
+      ],
+      "original_disk_names_excluded": [
+        "Quadra800.rom",
+        "pram.img",
+        "1GB-HFS-2.qcow2"
+      ],
+      "empty_target_bytes": 1073741824,
+      "pram_bytes": 512,
+      "rom_and_installers_supplied_by_user": true,
+      "installer_retested": false
+    },
+    {
+      "id": "mac-os-8-1-m68k",
+      "name": "Mac OS 8.1",
+      "source_archive": "Mac OS 8.1 (Config Only).utm.zip",
+      "source_config_sha256": "8a49d0b8d1f79d4c2dd66baec687bf73d72c1f7b43f12335cb8e7b9fbb250646",
+      "source_user_tested": false,
+      "hardware_compared": [
+        "System",
+        "QEMU",
+        "Input",
+        "Display",
+        "Network",
+        "Sharing",
+        "Sound",
+        "Serial"
+      ],
+      "original_disk_names_excluded": [
+        "Quadra800.rom",
+        "pram.img",
+        "1GB-HFS-2.qcow2"
+      ],
+      "empty_target_bytes": 1073741824,
+      "pram_bytes": 512,
+      "rom_and_installers_supplied_by_user": true,
+      "installer_retested": false
+    },
+    {
+      "id": "system-7-1-m68k",
+      "name": "System 7.1",
+      "source_archive": "System 7.1 (Installer).utm.zip",
+      "source_config_sha256": "f22318b386ec84fdf062edd71c431fccca1556edd000b1094908b7b0b38a27a0",
+      "source_user_tested": true,
+      "hardware_compared": [
+        "System",
+        "QEMU",
+        "Input",
+        "Display",
+        "Network",
+        "Sharing",
+        "Sound",
+        "Serial"
+      ],
+      "original_disk_names_excluded": [
+        "Quadra800.rom",
+        "pram.img",
+        "macos71_Install.img",
+        "1GB-HFS-2.qcow2"
+      ],
+      "empty_target_bytes": 1073741824,
+      "pram_bytes": 512,
+      "rom_and_installers_supplied_by_user": true,
+      "installer_retested": false
+    },
+    {
+      "id": "system-7-1-1-m68k",
+      "name": "System 7.1.1",
+      "source_archive": "System 7.1.1 (Config Only).utm.zip",
+      "source_config_sha256": "18cf18aeff43be8e11216c37b9582f4268e0eb1e15ee2e5613da1284a337e12e",
+      "source_user_tested": false,
+      "hardware_compared": [
+        "System",
+        "QEMU",
+        "Input",
+        "Display",
+        "Network",
+        "Sharing",
+        "Sound",
+        "Serial"
+      ],
+      "original_disk_names_excluded": [
+        "Quadra800.rom",
+        "pram.img",
+        "1GB-HFS.qcow2"
+      ],
+      "empty_target_bytes": 1073741824,
+      "pram_bytes": 512,
+      "rom_and_installers_supplied_by_user": true,
+      "installer_retested": false
+    },
+    {
+      "id": "system-7-1-2-m68k",
+      "name": "System 7.1.2",
+      "source_archive": "System 7.1.2 (Config Only).utm.zip",
+      "source_config_sha256": "a28ee12bcf77b372ee786c1b3a0c4b86dc14242591abd8dae88cb7cfacf3bda4",
+      "source_user_tested": false,
+      "hardware_compared": [
+        "System",
+        "QEMU",
+        "Input",
+        "Display",
+        "Network",
+        "Sharing",
+        "Sound",
+        "Serial"
+      ],
+      "original_disk_names_excluded": [
+        "Quadra800.rom",
+        "pram.img",
+        "1GB-HFS.qcow2"
+      ],
+      "empty_target_bytes": 1073741824,
+      "pram_bytes": 512,
+      "rom_and_installers_supplied_by_user": true,
+      "installer_retested": false
+    },
+    {
+      "id": "system-7-5-3-m68k",
+      "name": "System 7.5.3",
+      "source_archive": "System 7.5.3 (Config Only).utm.zip",
+      "source_config_sha256": "cd4adbf38e2ca581071a0817149a283ea47d38f3bba1e27b9d1c0efddcb5ecfd",
+      "source_user_tested": false,
+      "hardware_compared": [
+        "System",
+        "QEMU",
+        "Input",
+        "Display",
+        "Network",
+        "Sharing",
+        "Sound",
+        "Serial"
+      ],
+      "original_disk_names_excluded": [
+        "Quadra800.rom",
+        "pram.img",
+        "1GB-HFS-2.qcow2"
+      ],
+      "empty_target_bytes": 1073741824,
+      "pram_bytes": 512,
+      "rom_and_installers_supplied_by_user": true,
+      "installer_retested": false
+    }
+  ]
+}

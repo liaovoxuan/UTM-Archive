@@ -150,6 +150,25 @@ def guide_for(meta):
             en.append('Graphics acceleration is experimental. After reaching the desktop, use graphics drivers paired with this UTM version and restart as instructed; do not repeatedly change display hardware during base setup.')
         refs += ['https://docs.getutm.app/guides/windows/', 'https://docs.getutm.app/guest-support/windows/'] if modern else [CLASSIC_WINDOWS]
         media_policy = 'keep-iso-until-desktop-then-eject-tools-separately'
+    elif arch == 'm68k':
+        zh = [
+            '解压 ZIP，双击 .utm 导入 UTM 4.6.3 或更新版本。保持 m68k / Macintosh Quadra 800（q800）、64 MiB 内存和原输入设置；本包不含 Quadra 800 ROM 或安装介质。',
+            '在虚拟机关机时，为预留的 BIOS 映像槽选择自己有权使用的 Quadra 800 ROM；保持映像类型 BIOS，不要把 ROM 作为光盘或系统盘。保留新建的 512 字节 PRAM 文件。',
+            f'为 {name} 挂载兼容 Quadra 800 的可启动安装 CD 到 SCSI 光驱；若使用可启动的安装硬盘映像，挂载到另一个预留的 SCSI 安装盘槽。两种安装槽按实际介质选用，原始软盘集不能直接当作 ISO。',
+            '从自备安装介质启动，在该版本提供的 HD SC Setup / Drive Setup 等工具中，只初始化本包 1 GiB 空白目标盘。System 7.x 使用 Mac OS Standard（HFS）和 Apple 分区图；Mac OS 8.1 为兼容和首次安装也建议先用 HFS。这里没有预格式化或预装系统。',
+            '运行该版本安装器并选择新卷；有“Update Apple Hard Disk Drivers / 更新 Apple 硬盘驱动”选项时取消勾选。按照安装器提示更换光盘或安装盘，复制未完成前不要提前断开介质。',
+            '全部安装完成后正常关机，在 UTM 清除安装 CD 和安装硬盘槽的介质挂载，再从系统目标盘启动；保留 ROM、PRAM 与系统目标盘，不要把它们一起移除。',
+        ]
+        en = [
+            'Unzip and double-click .utm to import into UTM 4.6.3 or newer. Keep m68k / Macintosh Quadra 800 (q800), 64 MiB RAM and the preset input settings. The bundle contains no Quadra 800 ROM or installer media.',
+            'While the VM is shut down, select your own authorized Quadra 800 ROM for the reserved BIOS image slot. Keep its BIOS image type; do not mount the ROM as a CD or system disk. Retain the newly created 512-byte PRAM file.',
+            f'Attach a Quadra 800-compatible bootable {name} installation CD to the SCSI CD drive. If using a bootable installer hard-disk image instead, attach it to the separate reserved SCSI installer-disk slot. Use the slot matching your media; a floppy set is not an ISO.',
+            'Boot your installer and use that release’s HD SC Setup / Drive Setup or equivalent to initialize only the new 1 GiB target. Use Mac OS Standard (HFS) with an Apple Partition Map for System 7.x; HFS is also recommended for initial Mac OS 8.1 installation and compatibility. The target is neither preformatted nor preinstalled.',
+            'Run the matching installer and select the new volume. If offered, uncheck “Update Apple Hard Disk Drivers”. Swap installation media only when prompted and keep it attached until all required copying finishes.',
+            'After installation completes, shut down normally and clear media from both the installer CD and installer-disk slots in UTM. Boot the target disk, retaining the ROM, PRAM and system target; do not remove them with the installation media.',
+        ]
+        refs = [CLASSIC_MAC, UTM_DRIVES]
+        media_policy = 'm68k-own-rom-hfs-target-eject-cd-and-installer-disk-retain-pram'
     elif ident.startswith('mac-os-9-'):
         zh = [
             f'在可移动 IDE 光驱挂载可启动、适用于 PowerPC 的 {name} 安装光盘，并从光盘启动；不要使用 Intel Mac 或其他机型专用恢复盘。',

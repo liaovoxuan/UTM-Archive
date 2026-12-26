@@ -1,10 +1,10 @@
 # 当前目录验收与来源
 
-更新于 2026-12-06。
+更新于 2026-12-26。
 
-- Linux 的 QEMU 后端按架构合并为 **ARM64、x86_64 两个通用模板**，另提供一个 ARM64 Apple 创建预设。Ubuntu、Debian、Fedora、Kali、openSUSE、Alpine 等使用支持 UEFI / VirtIO 的对应架构介质；发行版名称仍可搜索。不以“通用”冒充每个发行版都已实测。
-- 当前目录 **41 项、40 个下载**，Sierra 一项暂停。
-- 已验证共 **10 项**：Puma、OS X 10.8、Windows XP 32 位与 Windows NT 4.0 保留用户可用确认；六项按用户授权对齐本机可用实例并逐字段对照，包括 Windows 3.11 / 98 i386、Windows 10 x86_64、Windows 11 ARM64 图形加速、Linux 通用 ARM64（覆盖本机 Debian）、Mac OS 9.2.2。**配置对照不冒充本轮安装器重测，不继承到其他架构、后端或未测试发行版。** 详见 [MacD 对照记录](macd-comparison.html)。
+- Linux 的 QEMU 后端按架构合并为 **ARM64、x86_64 两个通用模板**，另提供一个 ARM64 Apple .utm 完整配置。Ubuntu、Debian、Fedora、Kali、openSUSE、Alpine 等使用支持 UEFI / VirtIO 的对应架构介质；发行版名称仍可搜索。不以“通用”冒充每个发行版都已实测。
+- 当前目录 **50 项、49 个下载**，Sierra 一项暂停。
+- 已验证共 **12 项**：System 7.1、Linux Apple（Linux 2 参照）、Puma、OS X 10.8、Windows XP 32 位与 Windows NT 4.0 保留用户可用确认；六项按用户授权对齐本机可用实例并逐字段对照，包括 Windows 3.11 / 98 i386、Windows 10 x86_64、Windows 11 ARM64 图形加速、Linux 通用 ARM64（覆盖本机 Debian）、Mac OS 9.2.2。**配置对照不冒充本轮安装器重测，不继承到其他架构、后端或未测试发行版。** 详见 [MacD 对照记录](macd-comparison.html)。
 - Linux 原 18 个发行版/变体 recipe 移至 `archive/linux-v1/`，不再挤占目录。原 17 个可下载 ZIP 保留兼容旧链接，仍参与校验；暂停的 Arch ARM 不发布。旧版本初次报告保存在 [AUDIT-initial.md](../archive/AUDIT-initial.md)。
 - [上传入口](../submit.html) 使用 GitHub Issue Forms 的必填 ZIP 上传字段；投稿默认 `submission` / `needs-validation`，由维护者查看与验证。**没有从公开投稿自动发布正式下载的流程**。规则与操作见 [REVIEW.md](REVIEW.md)。
 
@@ -75,3 +75,10 @@ python3 scripts/test_review_submission.py
 全部 57 个下载包已更新安装概览，包括 38 个普通配置、17 个保留旧链接的 Linux 配置和 2 个 Apple 创建包。普通与历史配置写入 UTM 的 Info/Information.Notes；Apple 预设在 UTM 新建实例后把对应流程写入新实例注释。安装器启动、磁盘初始化、软盘/多光盘更换、阶段性重启和最终弹出时机按系统区分；macOS IPSW 没有 ISO 弹出步骤，10.8 保留独立 EFI 引导盘，NT/2000/XP 保留光盘直到图形安装完成。
 
 配置源共 58 份（含暂停的 Arch ARM 历史源），另有暂停下载的 Sierra 安装概览，共 59 条中英文流程。硬件、磁盘内容、引导文件和身份字节/字段保持不变；此次没有重新启动安装器，没有变更 10 项已验证状态。逐包对照见 [安装注释验收](installation-notes-audit.json)，流程与官方/上游依据见 [安装流程索引](installation-guides.json)。
+
+
+## System 7.1 至 Mac OS 8.1 补录（2026-12-26）
+
+新增 9 个 m68k / Quadra 800 标准 .utm 配置；System 7.1 按用户确认保留“原配置可用”记录，其他 8 项标为待验证。仅复制原 CPU、显示、输入等硬件设置及上游许可证；没有复制源 ROM、安装 CD、安装硬盘、原系统目标盘或 PRAM。重新生成 1 GiB 全零 QCOW2 与 512 字节全零 PRAM，BIOS、SCSI 光驱及安装硬盘为留空的外部介质槽。需用户自行提供 ROM 和匹配的安装介质。
+
+验证范围是 plist、官方外部驱动器表示、文件引用、许可证、全零存储、ZIP 校验与原配置字段对照。本轮未重跑安装器，也没有将用户对 System 7.1 的确认扩展到其他版本。见 [m68k 审计](m68k-audit.json)。上游本地副本中其他未处理的 Intel EFI 配置在 [覆盖清单](source-coverage.json) 明列，未混同为已发布或已验证。

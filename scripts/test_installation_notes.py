@@ -19,7 +19,7 @@ class InstallationNotesTests(unittest.TestCase):
 
     def test_every_download_and_source_has_two_readable_languages(self):
         entries=self.catalog['items']+self.catalog['legacyDownloads']
-        self.assertEqual(sum(bool(m.get('download')) for m in entries),57)
+        self.assertEqual(sum(bool(m.get('download')) for m in entries),66)
         for path,m in source_metadata(ROOT):
             with self.subTest(configuration=m['id']):
                 g=self.guides[m['id']]
@@ -72,7 +72,7 @@ class InstallationNotesTests(unittest.TestCase):
         current={m['id']:m for m in self.catalog['items']}
         self.assertEqual(current['sierra-10-12']['status'],'blocked')
         self.assertEqual(current['windows-xp-x86_64']['status'],'static')
-        self.assertEqual(sum(m['status']=='verified' for m in current.values()),11)
+        self.assertEqual(sum(m['status']=='verified' for m in current.values()),12)
 
 
 if __name__=='__main__':unittest.main()

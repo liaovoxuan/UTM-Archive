@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-26",
+  "source": "User-provided local adespoton/utmconfigs copy",
+  "m68k_published": [
+    "system-7-1-m68k",
+    "mac-os-7-5-5-m68k",
+    "mac-os-7-6-0-m68k",
+    "mac-os-7-6-1-m68k",
+    "mac-os-8-0-m68k",
+    "mac-os-8-1-m68k",
+    "system-7-1-1-m68k",
+    "system-7-1-2-m68k",
+    "system-7-5-3-m68k"
+  ],
+  "m68k_user_confirmed_original": [
+    "system-7-1-m68k"
+  ],
+  "other_source_entries_pending": [
+    {
+      "source_archive": "OS X 10.10 (config only).utm.zip",
+      "architecture": "x86_64",
+      "disposition": "not_published",
+      "reason": "Separate EFI/firmware payload content and installer boot path have not completed review."
+    },
+    {
+      "source_archive": "OS X 10.11 (config only).utm.zip",
+      "architecture": "x86_64",
+      "disposition": "not_published",
+      "reason": "Separate EFI/firmware payload content and installer boot path have not completed review."
+    },
+    {
+      "source_archive": "OS X 10.6 (config only).utm.zip",
+      "architecture": "x86_64",
+      "disposition": "not_published",
+      "reason": "Original recipe expects a preinstalled disk; installation-only conversion remains pending."
+    },
+    {
+      "source_archive": "OS X 10.7 (config only).utm.zip",
+      "architecture": "x86_64",
+      "disposition": "not_published",
+      "reason": "Separate EFI/firmware payload content and installer boot path have not completed review."
+    },
+    {
+      "source_archive": "OS X 10.9 (config only).utm.zip",
+      "architecture": "x86_64",
+      "disposition": "not_published",
+      "reason": "Separate EFI/firmware payload content and installer boot path have not completed review."
+    },
+    {
+      "source_archive": "macOS 10.13 (config only).utm.zip",
+      "architecture": "x86_64",
+      "disposition": "not_published",
+      "reason": "Separate EFI/firmware payload content and installer boot path have not completed review."
+    },
+    {
+      "source_archive": "macOS 10.14 (config only).utm.zip",
+      "architecture": "x86_64",
+      "disposition": "not_published",
+      "reason": "Separate EFI/firmware payload content and installer boot path have not completed review."
+    },
+    {
+      "source_archive": "macOS 10.15 (config only).utm.zip",
+      "architecture": "x86_64",
+      "disposition": "not_published",
+      "reason": "Separate EFI/firmware payload content and installer boot path have not completed review."
+    },
+    {
+      "source_archive": "macOS 11 X86-64 (config only).utm.zip",
+      "architecture": "x86_64",
+      "disposition": "not_published",
+      "reason": "Separate EFI/firmware payload content and installer boot path have not completed review."
+    },
+    {
+      "source_archive": "macOS 12 X86-64 (config only).utm.zip",
+      "architecture": "x86_64",
+      "disposition": "not_published",
+      "reason": "Separate EFI/firmware payload content and installer boot path have not completed review."
+    }
+  ],
+  "existing_sierra_disposition": "Still blocked; no working-installer claim",
+  "no_new_installer_media_or_rom_distributed": true
+}

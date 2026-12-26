@@ -745,6 +745,79 @@
       }
     },
     {
+      "id": "system-7-1-m68k",
+      "name": "System 7.1",
+      "family": "macOS",
+      "architecture": "m68k",
+      "backend": "QEMU / TCG",
+      "description": "经典 m68k / Quadra 800 配置，保留原 CPU、显示和输入；需自备 ROM 与安装介质。",
+      "note": "解压后双击 .utm 导入 UTM 4.6.3+。先为 BIOS 槽选择自备 Quadra 800 ROM，再向 SCSI 光驱或安装硬盘槽挂载匹配版本的启动介质；保留 1 GiB 新建空盘和全新 PRAM。安装器中初始化空盘为 HFS / Apple 分区图，完成安装并关机后清除安装介质挂载，保留 ROM、PRAM 和系统盘。本轮未重跑安装器。",
+      "status": "verified",
+      "statusText": "原配置可用（用户确认）；需自备 ROM 与介质",
+      "source": "adespoton/utmconfigs · 本地来源配置，UTM Archive 整理",
+      "sourceUrl": "https://github.com/adespoton/utmconfigs",
+      "license": "Unlicense",
+      "diskFile": "Data/disk-0.qcow2",
+      "diskBytes": 1073741824,
+      "memoryMiB": 64,
+      "cores": 1,
+      "configurationVersion": 4,
+      "minimumHost": "UTM 4.6.3+",
+      "requirements": [
+        "需自备 Quadra 800 ROM 与对应版本的 m68k 安装介质；下载不含 ROM、安装镜像或预装系统。"
+      ],
+      "fileDestinations": {
+        "pram.bin": "Data/pram.bin"
+      },
+      "changes": [
+        "补入遗漏的 m68k 配置，保留原 Quadra 800 CPU、内存、显示和输入设置",
+        "保留外部 BIOS、SCSI 光盘和 SCSI 安装硬盘槽；不复制 ROM 或安装介质",
+        "重新创建 1 GiB 全零目标盘和 512 字节全零 PRAM；独立虚拟机和驱动器标识",
+        "加入分系统中英文安装、HFS 初始化和安装后弹出介质说明"
+      ],
+      "updated": "2026-12-26",
+      "validation": {
+        "method": "user-confirmed-local-reference",
+        "date": "2026-12-26",
+        "guest_boot_retested": false,
+        "coverage": [
+          "用户确认本机 System 7.1 原配置已通过测试；分发版需自行挂载 ROM 和安装介质",
+          "仅沿用原硬件设置；目标盘和 PRAM 重新置空，未复测清理后的完整安装过程"
+        ]
+      },
+      "referenceComparison": {
+        "reference": "本机 System 7.1 原配置",
+        "report": "docs/m68k-audit.json",
+        "source_config_sha256": "f22318b386ec84fdf062edd71c431fccca1556edd000b1094908b7b0b38a27a0",
+        "compared": [
+          "System",
+          "QEMU",
+          "Input",
+          "Display",
+          "Network",
+          "Sharing",
+          "Sound",
+          "Serial"
+        ],
+        "excluded": [
+          "identity and notes",
+          "source ROM and installation media",
+          "original target disk and PRAM contents",
+          "extra empty installer-disk slot"
+        ],
+        "guest_boot_retested": false
+      },
+      "download": "downloads/system-7-1-m68k.utm.zip",
+      "sha256": "6eb09c0ffe1f240ef6a5f201ba4960e3b325286277925fd982067f9836577d03",
+      "bytes": 7837,
+      "checks": {
+        "plist": true,
+        "references": true,
+        "emptyDisk": true,
+        "archiveCRC": true
+      }
+    },
+    {
       "id": "freebsd-15-1-x86_64",
       "name": "FreeBSD 15.1",
       "family": "BSD",
@@ -1211,6 +1284,216 @@
       }
     },
     {
+      "id": "mac-os-7-5-5-m68k",
+      "name": "Mac OS 7.5.5",
+      "family": "macOS",
+      "architecture": "m68k",
+      "backend": "QEMU / TCG",
+      "description": "经典 m68k / Quadra 800 配置，保留原 CPU、显示和输入；需自备 ROM 与安装介质。",
+      "note": "解压后双击 .utm 导入 UTM 4.6.3+。先为 BIOS 槽选择自备 Quadra 800 ROM，再向 SCSI 光驱或安装硬盘槽挂载匹配版本的启动介质；保留 1 GiB 新建空盘和全新 PRAM。安装器中初始化空盘为 HFS / Apple 分区图，完成安装并关机后清除安装介质挂载，保留 ROM、PRAM 和系统盘。本轮未重跑安装器。",
+      "status": "static",
+      "statusText": "结构与空盘检查通过；安装器待实测",
+      "source": "adespoton/utmconfigs · 本地来源配置，UTM Archive 整理",
+      "sourceUrl": "https://github.com/adespoton/utmconfigs",
+      "license": "Unlicense",
+      "diskFile": "Data/disk-0.qcow2",
+      "diskBytes": 1073741824,
+      "memoryMiB": 64,
+      "cores": 1,
+      "configurationVersion": 4,
+      "minimumHost": "UTM 4.6.3+",
+      "requirements": [
+        "需自备 Quadra 800 ROM 与对应版本的 m68k 安装介质；下载不含 ROM、安装镜像或预装系统。"
+      ],
+      "fileDestinations": {
+        "pram.bin": "Data/pram.bin"
+      },
+      "changes": [
+        "补入遗漏的 m68k 配置，保留原 Quadra 800 CPU、内存、显示和输入设置",
+        "保留外部 BIOS、SCSI 光盘和 SCSI 安装硬盘槽；不复制 ROM 或安装介质",
+        "重新创建 1 GiB 全零目标盘和 512 字节全零 PRAM；独立虚拟机和驱动器标识",
+        "加入分系统中英文安装、HFS 初始化和安装后弹出介质说明"
+      ],
+      "updated": "2026-12-26",
+      "download": "downloads/mac-os-7-5-5-m68k.utm.zip",
+      "sha256": "4dcf2ed2cfa94922ddb78e29d16da6f2028c2ab006c50f0219ea4ceb5fbe287d",
+      "bytes": 7874,
+      "checks": {
+        "plist": true,
+        "references": true,
+        "emptyDisk": true,
+        "archiveCRC": true
+      }
+    },
+    {
+      "id": "mac-os-7-6-0-m68k",
+      "name": "Mac OS 7.6.0",
+      "family": "macOS",
+      "architecture": "m68k",
+      "backend": "QEMU / TCG",
+      "description": "经典 m68k / Quadra 800 配置，保留原 CPU、显示和输入；需自备 ROM 与安装介质。",
+      "note": "解压后双击 .utm 导入 UTM 4.6.3+。先为 BIOS 槽选择自备 Quadra 800 ROM，再向 SCSI 光驱或安装硬盘槽挂载匹配版本的启动介质；保留 1 GiB 新建空盘和全新 PRAM。安装器中初始化空盘为 HFS / Apple 分区图，完成安装并关机后清除安装介质挂载，保留 ROM、PRAM 和系统盘。本轮未重跑安装器。",
+      "status": "static",
+      "statusText": "结构与空盘检查通过；安装器待实测",
+      "source": "adespoton/utmconfigs · 本地来源配置，UTM Archive 整理",
+      "sourceUrl": "https://github.com/adespoton/utmconfigs",
+      "license": "Unlicense",
+      "diskFile": "Data/disk-0.qcow2",
+      "diskBytes": 1073741824,
+      "memoryMiB": 64,
+      "cores": 1,
+      "configurationVersion": 4,
+      "minimumHost": "UTM 4.6.3+",
+      "requirements": [
+        "需自备 Quadra 800 ROM 与对应版本的 m68k 安装介质；下载不含 ROM、安装镜像或预装系统。"
+      ],
+      "fileDestinations": {
+        "pram.bin": "Data/pram.bin"
+      },
+      "changes": [
+        "补入遗漏的 m68k 配置，保留原 Quadra 800 CPU、内存、显示和输入设置",
+        "保留外部 BIOS、SCSI 光盘和 SCSI 安装硬盘槽；不复制 ROM 或安装介质",
+        "重新创建 1 GiB 全零目标盘和 512 字节全零 PRAM；独立虚拟机和驱动器标识",
+        "加入分系统中英文安装、HFS 初始化和安装后弹出介质说明"
+      ],
+      "updated": "2026-12-26",
+      "download": "downloads/mac-os-7-6-0-m68k.utm.zip",
+      "sha256": "c1715ebd329806876ad4d20a2ad333ec718950b3308e55ea717106a632d3468f",
+      "bytes": 7871,
+      "checks": {
+        "plist": true,
+        "references": true,
+        "emptyDisk": true,
+        "archiveCRC": true
+      }
+    },
+    {
+      "id": "mac-os-7-6-1-m68k",
+      "name": "Mac OS 7.6.1",
+      "family": "macOS",
+      "architecture": "m68k",
+      "backend": "QEMU / TCG",
+      "description": "经典 m68k / Quadra 800 配置，保留原 CPU、显示和输入；需自备 ROM 与安装介质。",
+      "note": "解压后双击 .utm 导入 UTM 4.6.3+。先为 BIOS 槽选择自备 Quadra 800 ROM，再向 SCSI 光驱或安装硬盘槽挂载匹配版本的启动介质；保留 1 GiB 新建空盘和全新 PRAM。安装器中初始化空盘为 HFS / Apple 分区图，完成安装并关机后清除安装介质挂载，保留 ROM、PRAM 和系统盘。本轮未重跑安装器。",
+      "status": "static",
+      "statusText": "结构与空盘检查通过；安装器待实测",
+      "source": "adespoton/utmconfigs · 本地来源配置，UTM Archive 整理",
+      "sourceUrl": "https://github.com/adespoton/utmconfigs",
+      "license": "Unlicense",
+      "diskFile": "Data/disk-0.qcow2",
+      "diskBytes": 1073741824,
+      "memoryMiB": 64,
+      "cores": 1,
+      "configurationVersion": 4,
+      "minimumHost": "UTM 4.6.3+",
+      "requirements": [
+        "需自备 Quadra 800 ROM 与对应版本的 m68k 安装介质；下载不含 ROM、安装镜像或预装系统。"
+      ],
+      "fileDestinations": {
+        "pram.bin": "Data/pram.bin"
+      },
+      "changes": [
+        "补入遗漏的 m68k 配置，保留原 Quadra 800 CPU、内存、显示和输入设置",
+        "保留外部 BIOS、SCSI 光盘和 SCSI 安装硬盘槽；不复制 ROM 或安装介质",
+        "重新创建 1 GiB 全零目标盘和 512 字节全零 PRAM；独立虚拟机和驱动器标识",
+        "加入分系统中英文安装、HFS 初始化和安装后弹出介质说明"
+      ],
+      "updated": "2026-12-26",
+      "download": "downloads/mac-os-7-6-1-m68k.utm.zip",
+      "sha256": "d3cae97aa6986ebea46059c770d4c5881ba5fe7e9b2f24863aa5dc82549b6997",
+      "bytes": 7870,
+      "checks": {
+        "plist": true,
+        "references": true,
+        "emptyDisk": true,
+        "archiveCRC": true
+      }
+    },
+    {
+      "id": "mac-os-8-0-m68k",
+      "name": "Mac OS 8.0",
+      "family": "macOS",
+      "architecture": "m68k",
+      "backend": "QEMU / TCG",
+      "description": "经典 m68k / Quadra 800 配置，保留原 CPU、显示和输入；需自备 ROM 与安装介质。",
+      "note": "解压后双击 .utm 导入 UTM 4.6.3+。先为 BIOS 槽选择自备 Quadra 800 ROM，再向 SCSI 光驱或安装硬盘槽挂载匹配版本的启动介质；保留 1 GiB 新建空盘和全新 PRAM。安装器中初始化空盘为 HFS / Apple 分区图，完成安装并关机后清除安装介质挂载，保留 ROM、PRAM 和系统盘。本轮未重跑安装器。",
+      "status": "static",
+      "statusText": "结构与空盘检查通过；安装器待实测",
+      "source": "adespoton/utmconfigs · 本地来源配置，UTM Archive 整理",
+      "sourceUrl": "https://github.com/adespoton/utmconfigs",
+      "license": "Unlicense",
+      "diskFile": "Data/disk-0.qcow2",
+      "diskBytes": 1073741824,
+      "memoryMiB": 64,
+      "cores": 1,
+      "configurationVersion": 4,
+      "minimumHost": "UTM 4.6.3+",
+      "requirements": [
+        "需自备 Quadra 800 ROM 与对应版本的 m68k 安装介质；下载不含 ROM、安装镜像或预装系统。"
+      ],
+      "fileDestinations": {
+        "pram.bin": "Data/pram.bin"
+      },
+      "changes": [
+        "补入遗漏的 m68k 配置，保留原 Quadra 800 CPU、内存、显示和输入设置",
+        "保留外部 BIOS、SCSI 光盘和 SCSI 安装硬盘槽；不复制 ROM 或安装介质",
+        "重新创建 1 GiB 全零目标盘和 512 字节全零 PRAM；独立虚拟机和驱动器标识",
+        "加入分系统中英文安装、HFS 初始化和安装后弹出介质说明"
+      ],
+      "updated": "2026-12-26",
+      "download": "downloads/mac-os-8-0-m68k.utm.zip",
+      "sha256": "5954280e32e07022b718ada4a793ea780cb9dbb986c1b0cfe6f5b7d5f795bc70",
+      "bytes": 7844,
+      "checks": {
+        "plist": true,
+        "references": true,
+        "emptyDisk": true,
+        "archiveCRC": true
+      }
+    },
+    {
+      "id": "mac-os-8-1-m68k",
+      "name": "Mac OS 8.1",
+      "family": "macOS",
+      "architecture": "m68k",
+      "backend": "QEMU / TCG",
+      "description": "经典 m68k / Quadra 800 配置，保留原 CPU、显示和输入；需自备 ROM 与安装介质。",
+      "note": "解压后双击 .utm 导入 UTM 4.6.3+。先为 BIOS 槽选择自备 Quadra 800 ROM，再向 SCSI 光驱或安装硬盘槽挂载匹配版本的启动介质；保留 1 GiB 新建空盘和全新 PRAM。安装器中初始化空盘为 HFS / Apple 分区图，完成安装并关机后清除安装介质挂载，保留 ROM、PRAM 和系统盘。本轮未重跑安装器。",
+      "status": "static",
+      "statusText": "结构与空盘检查通过；安装器待实测",
+      "source": "adespoton/utmconfigs · 本地来源配置，UTM Archive 整理",
+      "sourceUrl": "https://github.com/adespoton/utmconfigs",
+      "license": "Unlicense",
+      "diskFile": "Data/disk-0.qcow2",
+      "diskBytes": 1073741824,
+      "memoryMiB": 64,
+      "cores": 1,
+      "configurationVersion": 4,
+      "minimumHost": "UTM 4.6.3+",
+      "requirements": [
+        "需自备 Quadra 800 ROM 与对应版本的 m68k 安装介质；下载不含 ROM、安装镜像或预装系统。"
+      ],
+      "fileDestinations": {
+        "pram.bin": "Data/pram.bin"
+      },
+      "changes": [
+        "补入遗漏的 m68k 配置，保留原 Quadra 800 CPU、内存、显示和输入设置",
+        "保留外部 BIOS、SCSI 光盘和 SCSI 安装硬盘槽；不复制 ROM 或安装介质",
+        "重新创建 1 GiB 全零目标盘和 512 字节全零 PRAM；独立虚拟机和驱动器标识",
+        "加入分系统中英文安装、HFS 初始化和安装后弹出介质说明"
+      ],
+      "updated": "2026-12-26",
+      "download": "downloads/mac-os-8-1-m68k.utm.zip",
+      "sha256": "1b1aa6818568b88dd313f44a475b099badc047ad4ee88e836f92ad567a83b60f",
+      "bytes": 7833,
+      "checks": {
+        "plist": true,
+        "references": true,
+        "emptyDisk": true,
+        "archiveCRC": true
+      }
+    },
+    {
       "id": "mac-os-9-1-ppc",
       "name": "Mac OS 9.1",
       "family": "macOS",
@@ -1651,6 +1934,132 @@
       "sha256": "db0de61a074cd019cde42d37101df609e1c2a9f21765b2ea6b633c37e31fa153",
       "bytes": 335863,
       "configurationVersion": 2,
+      "checks": {
+        "plist": true,
+        "references": true,
+        "emptyDisk": true,
+        "archiveCRC": true
+      }
+    },
+    {
+      "id": "system-7-1-1-m68k",
+      "name": "System 7.1.1",
+      "family": "macOS",
+      "architecture": "m68k",
+      "backend": "QEMU / TCG",
+      "description": "经典 m68k / Quadra 800 配置，保留原 CPU、显示和输入；需自备 ROM 与安装介质。",
+      "note": "解压后双击 .utm 导入 UTM 4.6.3+。先为 BIOS 槽选择自备 Quadra 800 ROM，再向 SCSI 光驱或安装硬盘槽挂载匹配版本的启动介质；保留 1 GiB 新建空盘和全新 PRAM。安装器中初始化空盘为 HFS / Apple 分区图，完成安装并关机后清除安装介质挂载，保留 ROM、PRAM 和系统盘。本轮未重跑安装器。",
+      "status": "static",
+      "statusText": "结构与空盘检查通过；安装器待实测",
+      "source": "adespoton/utmconfigs · 本地来源配置，UTM Archive 整理",
+      "sourceUrl": "https://github.com/adespoton/utmconfigs",
+      "license": "Unlicense",
+      "diskFile": "Data/disk-0.qcow2",
+      "diskBytes": 1073741824,
+      "memoryMiB": 64,
+      "cores": 1,
+      "configurationVersion": 4,
+      "minimumHost": "UTM 4.6.3+",
+      "requirements": [
+        "需自备 Quadra 800 ROM 与对应版本的 m68k 安装介质；下载不含 ROM、安装镜像或预装系统。"
+      ],
+      "fileDestinations": {
+        "pram.bin": "Data/pram.bin"
+      },
+      "changes": [
+        "补入遗漏的 m68k 配置，保留原 Quadra 800 CPU、内存、显示和输入设置",
+        "保留外部 BIOS、SCSI 光盘和 SCSI 安装硬盘槽；不复制 ROM 或安装介质",
+        "重新创建 1 GiB 全零目标盘和 512 字节全零 PRAM；独立虚拟机和驱动器标识",
+        "加入分系统中英文安装、HFS 初始化和安装后弹出介质说明"
+      ],
+      "updated": "2026-12-26",
+      "download": "downloads/system-7-1-1-m68k.utm.zip",
+      "sha256": "cade6c371969c718cae5744591d3547e488f253f51fc41514d77d458e713aadd",
+      "bytes": 7867,
+      "checks": {
+        "plist": true,
+        "references": true,
+        "emptyDisk": true,
+        "archiveCRC": true
+      }
+    },
+    {
+      "id": "system-7-1-2-m68k",
+      "name": "System 7.1.2",
+      "family": "macOS",
+      "architecture": "m68k",
+      "backend": "QEMU / TCG",
+      "description": "经典 m68k / Quadra 800 配置，保留原 CPU、显示和输入；需自备 ROM 与安装介质。",
+      "note": "解压后双击 .utm 导入 UTM 4.6.3+。先为 BIOS 槽选择自备 Quadra 800 ROM，再向 SCSI 光驱或安装硬盘槽挂载匹配版本的启动介质；保留 1 GiB 新建空盘和全新 PRAM。安装器中初始化空盘为 HFS / Apple 分区图，完成安装并关机后清除安装介质挂载，保留 ROM、PRAM 和系统盘。本轮未重跑安装器。",
+      "status": "static",
+      "statusText": "结构与空盘检查通过；安装器待实测",
+      "source": "adespoton/utmconfigs · 本地来源配置，UTM Archive 整理",
+      "sourceUrl": "https://github.com/adespoton/utmconfigs",
+      "license": "Unlicense",
+      "diskFile": "Data/disk-0.qcow2",
+      "diskBytes": 1073741824,
+      "memoryMiB": 64,
+      "cores": 1,
+      "configurationVersion": 4,
+      "minimumHost": "UTM 4.6.3+",
+      "requirements": [
+        "需自备 Quadra 800 ROM 与对应版本的 m68k 安装介质；下载不含 ROM、安装镜像或预装系统。"
+      ],
+      "fileDestinations": {
+        "pram.bin": "Data/pram.bin"
+      },
+      "changes": [
+        "补入遗漏的 m68k 配置，保留原 Quadra 800 CPU、内存、显示和输入设置",
+        "保留外部 BIOS、SCSI 光盘和 SCSI 安装硬盘槽；不复制 ROM 或安装介质",
+        "重新创建 1 GiB 全零目标盘和 512 字节全零 PRAM；独立虚拟机和驱动器标识",
+        "加入分系统中英文安装、HFS 初始化和安装后弹出介质说明"
+      ],
+      "updated": "2026-12-26",
+      "download": "downloads/system-7-1-2-m68k.utm.zip",
+      "sha256": "cced27412f538fd49935be3a88bd6faf07b6c97867bcbe90fb899b514cef902c",
+      "bytes": 7866,
+      "checks": {
+        "plist": true,
+        "references": true,
+        "emptyDisk": true,
+        "archiveCRC": true
+      }
+    },
+    {
+      "id": "system-7-5-3-m68k",
+      "name": "System 7.5.3",
+      "family": "macOS",
+      "architecture": "m68k",
+      "backend": "QEMU / TCG",
+      "description": "经典 m68k / Quadra 800 配置，保留原 CPU、显示和输入；需自备 ROM 与安装介质。",
+      "note": "解压后双击 .utm 导入 UTM 4.6.3+。先为 BIOS 槽选择自备 Quadra 800 ROM，再向 SCSI 光驱或安装硬盘槽挂载匹配版本的启动介质；保留 1 GiB 新建空盘和全新 PRAM。安装器中初始化空盘为 HFS / Apple 分区图，完成安装并关机后清除安装介质挂载，保留 ROM、PRAM 和系统盘。本轮未重跑安装器。",
+      "status": "static",
+      "statusText": "结构与空盘检查通过；安装器待实测",
+      "source": "adespoton/utmconfigs · 本地来源配置，UTM Archive 整理",
+      "sourceUrl": "https://github.com/adespoton/utmconfigs",
+      "license": "Unlicense",
+      "diskFile": "Data/disk-0.qcow2",
+      "diskBytes": 1073741824,
+      "memoryMiB": 64,
+      "cores": 1,
+      "configurationVersion": 4,
+      "minimumHost": "UTM 4.6.3+",
+      "requirements": [
+        "需自备 Quadra 800 ROM 与对应版本的 m68k 安装介质；下载不含 ROM、安装镜像或预装系统。"
+      ],
+      "fileDestinations": {
+        "pram.bin": "Data/pram.bin"
+      },
+      "changes": [
+        "补入遗漏的 m68k 配置，保留原 Quadra 800 CPU、内存、显示和输入设置",
+        "保留外部 BIOS、SCSI 光盘和 SCSI 安装硬盘槽；不复制 ROM 或安装介质",
+        "重新创建 1 GiB 全零目标盘和 512 字节全零 PRAM；独立虚拟机和驱动器标识",
+        "加入分系统中英文安装、HFS 初始化和安装后弹出介质说明"
+      ],
+      "updated": "2026-12-26",
+      "download": "downloads/system-7-5-3-m68k.utm.zip",
+      "sha256": "e257d19e11c44a8ced332267abfb5c736eb2051ee3a31b0c173971de331f24c8",
+      "bytes": 7867,
       "checks": {
         "plist": true,
         "references": true,

@@ -233,5 +233,45 @@ window.UTM_DOWNLOAD_MIRROR={
       "bytes": 6868
     }
   },
-  "geolocationEnabled": true
+  "geolocationEnabled": true,
+  "pendingRevision": "9f1bafc068917592c284391e8fabf9d690d5cc02",
+  "pendingFiles": {
+    "downloads/system-7-1-m68k.utm.zip": {
+      "sha256": "6eb09c0ffe1f240ef6a5f201ba4960e3b325286277925fd982067f9836577d03",
+      "bytes": 7837
+    },
+    "downloads/mac-os-7-5-5-m68k.utm.zip": {
+      "sha256": "4dcf2ed2cfa94922ddb78e29d16da6f2028c2ab006c50f0219ea4ceb5fbe287d",
+      "bytes": 7874
+    },
+    "downloads/mac-os-7-6-0-m68k.utm.zip": {
+      "sha256": "c1715ebd329806876ad4d20a2ad333ec718950b3308e55ea717106a632d3468f",
+      "bytes": 7871
+    },
+    "downloads/mac-os-7-6-1-m68k.utm.zip": {
+      "sha256": "d3cae97aa6986ebea46059c770d4c5881ba5fe7e9b2f24863aa5dc82549b6997",
+      "bytes": 7870
+    },
+    "downloads/mac-os-8-0-m68k.utm.zip": {
+      "sha256": "5954280e32e07022b718ada4a793ea780cb9dbb986c1b0cfe6f5b7d5f795bc70",
+      "bytes": 7844
+    },
+    "downloads/mac-os-8-1-m68k.utm.zip": {
+      "sha256": "1b1aa6818568b88dd313f44a475b099badc047ad4ee88e836f92ad567a83b60f",
+      "bytes": 7833
+    },
+    "downloads/system-7-1-1-m68k.utm.zip": {
+      "sha256": "cade6c371969c718cae5744591d3547e488f253f51fc41514d77d458e713aadd",
+      "bytes": 7867
+    },
+    "downloads/system-7-1-2-m68k.utm.zip": {
+      "sha256": "cced27412f538fd49935be3a88bd6faf07b6c97867bcbe90fb899b514cef902c",
+      "bytes": 7866
+    },
+    "downloads/system-7-5-3-m68k.utm.zip": {
+      "sha256": "e257d19e11c44a8ced332267abfb5c736eb2051ee3a31b0c173971de331f24c8",
+      "bytes": 7867
+    }
+  },
+  "pendingReason": "Awaiting maintainer manual Gitee sync and anonymous download verification; pending files are not allowed by the download router."
 };
